@@ -93,6 +93,10 @@ Future<void> runAndroid() async {
   );
   final dataDir = await AndroidCore.dataDir();
   final settings = await AppSettings.load(dataDir);
+  // The Electron engine has no iOS build; keep iOS on the Evolith core.
+  if (Platform.isIOS && settings.engineMode == EngineMode.electron) {
+    settings.update(engineMode: EngineMode.evolith);
+  }
   if (settings.firstRun) {
     settings.update(firstRun: false);
     await ensureSeedAccount(dataDir);

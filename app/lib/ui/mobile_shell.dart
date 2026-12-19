@@ -300,6 +300,7 @@ class _MobileShellState extends State<MobileShell> {
   void _onAppResume() => unawaited(_syncAfterResume());
 
   Future<void> _syncAfterResume() async {
+    if (Platform.isIOS) return;
     await _electron.refreshSnapshot(silent: true);
     if (!mounted || !_electron.initialized) return;
     if (_electron.snapshot.isConnected || _electron.snapshot.isTransitional) {
@@ -351,7 +352,7 @@ class _MobileShellState extends State<MobileShell> {
   }
 
   void _ensureElectronBootstrapped() {
-    if (_electronBootstrapped) return;
+    if (Platform.isIOS || _electronBootstrapped) return;
     _electronBootstrapped = true;
     unawaited(
       _electron.initialize().then((_) async {

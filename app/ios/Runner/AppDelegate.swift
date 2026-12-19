@@ -55,7 +55,7 @@ import Core
 
     case "isRunning":
       #if canImport(Core)
-      result(MobileIsOn())
+      result(MobileRunning())
       #else
       result(coreStarted)
       #endif
@@ -130,9 +130,20 @@ import Core
   private func startCore(result: @escaping FlutterResult) {
     let dir = dataDirectoryPath()
     #if canImport(Core)
+    if MobileRunning() {
+      result(nil)
+      return
+    }
     DispatchQueue.global(qos: .userInitiated).async {
       var err: NSError?
       let ok = MobileStart(dir, false, &err)
+      if ok {
+        // Wait until the core's local API has bound its port and written its token.
+        for _ in 0..<40 {
+          if !MobileDashboardAddress().isEmpty { break }
+          Thread.sleep(forTimeInterval: 0.1)
+        }
+      }
       DispatchQueue.main.async {
         if ok {
           self.coreStarted = true
@@ -153,7 +164,12 @@ import Core
 
   private func setVpnOn(_ on: Bool, result: @escaping FlutterResult) {
     #if canImport(Core)
-    MobileSetOn(on)
+    if on {
+      MobileConnect()
+      if !MobileIsOn() { MobileSetOn(true) }
+    } else {
+      MobileSetOn(false)
+    }
     #endif
     NETunnelProviderManager.loadAllFromPreferences { managers, error in
       if let error = error {

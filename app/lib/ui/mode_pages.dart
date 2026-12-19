@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 
@@ -348,7 +349,10 @@ class EngineModeSelector extends StatelessWidget {
     final l = AppLocalizations.of(context);
 
     final evAccess = account?.accessFor('evolith') ?? ModeAccess.full;
-    final elAccess = account?.accessFor('electron') ?? ModeAccess.full;
+    // The Electron engine (usque) exists only on Android.
+    final elAccess = Platform.isIOS
+        ? ModeAccess.hidden
+        : account?.accessFor('electron') ?? ModeAccess.full;
     final modes = <(EngineMode, String, IconData, bool)>[
       if (evAccess != ModeAccess.hidden)
         (
