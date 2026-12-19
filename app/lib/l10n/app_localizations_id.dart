@@ -10,7 +10,7 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
-  String get appTitle => 'spider firefox vpn';
+  String get appTitle => 'EvolithVPN';
 
   @override
   String get navOverview => 'Ringkasan';
@@ -231,7 +231,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reasonSignInConfirm =>
-      'Mozilla meminta konfirmasi masuk: tekan Masuk lagi (hanya perlu kode).';
+      'Evolith meminta konfirmasi masuk: tekan Masuk lagi (hanya perlu kode).';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -250,7 +250,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reasonNotEntitled =>
-      'Mozilla menolak akun ini; akan dicoba lagi nanti.';
+      'Evolith menolak akun ini; akan dicoba lagi nanti.';
 
   @override
   String get more => 'Lainnya';
@@ -340,7 +340,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'Mozilla mengirim kode ke $email. Masukkan di sini.';
+    return 'Evolith mengirim kode ke $email. Masukkan di sini.';
   }
 
   @override
@@ -348,7 +348,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'Mozilla menganggap upaya masuk ini tidak biasa dan mengirim kode buka blokir ke $email. Masukkan di sini.';
+    return 'Evolith menganggap upaya masuk ini tidak biasa dan mengirim kode buka blokir ke $email. Masukkan di sini.';
   }
 
   @override
@@ -356,7 +356,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return 'Buka tautan konfirmasi yang dikirim Mozilla ke $email. Proses akan berlanjut otomatis.';
+    return 'Buka tautan konfirmasi yang dikirim Evolith ke $email. Proses akan berlanjut otomatis.';
   }
 
   @override
@@ -370,7 +370,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get signInNoAccountHint =>
-      'Periksa emailnya, atau buat Firefox Account gratis dengan email ini di situs Mozilla, konfirmasi dari kotak masuk Anda, lalu tambahkan di sini.';
+      'Periksa emailnya, atau buat Firefox Account gratis dengan email ini di situs Evolith, konfirmasi dari kotak masuk Anda, lalu tambahkan di sini.';
 
   @override
   String get createAccountButton => 'Buat Firefox Account';
@@ -391,11 +391,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get signInUnblockRejected =>
-      'Kode pembuka blokir tidak diterima. Gunakan kode dari email terbaru Mozilla.';
+      'Kode pembuka blokir tidak diterima. Gunakan kode dari email terbaru Evolith.';
 
   @override
   String get signInWrongCode =>
-      'Kode salah atau kedaluwarsa. Gunakan kode dari email terbaru Mozilla; kode lama tidak berlaku lagi saat kode baru dikirim.';
+      'Kode salah atau kedaluwarsa. Gunakan kode dari email terbaru Evolith; kode lama tidak berlaku lagi saat kode baru dikirim.';
 
   @override
   String get signInWrongTotp =>
@@ -410,7 +410,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get signInNetwork =>
-      'Mozilla tidak dapat dihubungi. Periksa internet Anda lalu coba lagi.';
+      'Evolith tidak dapat dihubungi. Periksa internet Anda lalu coba lagi.';
 
   @override
   String get coreConnecting => 'Menghubungkan ke core…';
@@ -537,7 +537,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get unofficialNote =>
-      'Klien tidak resmi. Tidak berafiliasi dengan Mozilla.';
+      'Klien tidak resmi. Tidak berafiliasi dengan Evolith.';
 
   @override
   String get closeTitle => 'Tutup jendela?';
@@ -650,7 +650,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'Proxy Mozilla tidak bisa terhubung ke port $port. Hanya port 80, 443, 8080, dan 8443 yang bisa lewat VPN.';
+    return 'Proxy Evolith tidak bisa terhubung ke port $port. Hanya port 80, 443, 8080, dan 8443 yang bisa lewat VPN.';
   }
 
   @override
@@ -671,7 +671,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get modeFastest => 'Tercepat';
 
   @override
-  String get modeRecommendedHint => 'Mozilla memilihkan lokasi untuk Anda.';
+  String get modeRecommendedHint => 'Evolith memilihkan lokasi untuk Anda.';
 
   @override
   String get modeFastestHint =>
@@ -701,7 +701,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get noServers =>
-      'Belum ada server. Server akan muncul setelah core terhubung ke Mozilla.';
+      'Belum ada server. Server akan muncul setelah core terhubung ke Evolith.';
 
   @override
   String get levelAll => 'Semua';
@@ -748,7 +748,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get browserSignInBlocked =>
-      'Mozilla tidak menyelesaikan langkah terakhir untuk menambahkan akun (HTTP 406).';
+      'Evolith tidak menyelesaikan langkah terakhir untuk menambahkan akun (HTTP 406).';
 
   @override
   String get browserSignInFallback => 'Masuk dengan email dan kata sandi';
@@ -920,7 +920,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get portRefusedNote =>
-      'Proxy Mozilla tidak bisa terhubung ke port ini.';
+      'Proxy Evolith tidak bisa terhubung ke port ini.';
 
   @override
   String get sectionAdvanced => 'Lanjutan';
@@ -956,14 +956,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get tlsFragmentOffHint => 'Koneksi TLS biasa';
 
   @override
-  String get sectionBypass => 'Jika Mozilla diblokir';
+  String get sectionBypass => 'Jika Evolith diblokir';
 
   @override
   String get sharedRelay => 'Relai bersama';
 
   @override
   String get sharedRelayHint =>
-      'Gunakan relai bersama aplikasi jika Mozilla memblokir wilayah Anda. Relai pribadi yang aktif diprioritaskan.';
+      'Gunakan relai bersama aplikasi jika Evolith memblokir wilayah Anda. Relai pribadi yang aktif diprioritaskan.';
 
   @override
   String get personalRelay => 'Relai pribadi';
@@ -976,7 +976,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get apiRelayHint =>
-      'Cloudflare Worker milik Anda, atau relay.php di hosting Anda sendiri.\nHanya dipakai saat Mozilla tidak menjawab langsung: proses masuk, akun, dan daftar server melewatinya, bukan lalu lintas VPN.';
+      'Cloudflare Worker milik Anda, atau relay.php di hosting Anda sendiri.\nHanya dipakai saat Evolith tidak menjawab langsung: proses masuk, akun, dan daftar server melewatinya, bukan lalu lintas VPN.';
 
   @override
   String get upstreamProxy => 'Proxy upstream';
@@ -992,7 +992,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get upstreamProxyHint =>
-      'Koneksi ke Mozilla melewati proxy ini, untuk jaringan yang memblokir atau memperlambat Mozilla.\nJika proxy berjalan di perangkat ini, keluarkan dari VPN.';
+      'Koneksi ke Evolith melewati proxy ini, untuk jaringan yang memblokir atau memperlambat Evolith.\nJika proxy berjalan di perangkat ini, keluarkan dari VPN.';
 
   @override
   String get upstreamProxyInvalid =>
@@ -1249,11 +1249,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get failUnreachable =>
-      'Tidak dapat menjangkau server Mozilla. Coba koneksi internet lain.';
+      'Tidak dapat menjangkau server Evolith. Coba koneksi internet lain.';
 
   @override
   String get failUpstreamProxy =>
-      'Tidak dapat menjangkau Mozilla melalui proxy upstream. Pastikan proxy berjalan.';
+      'Tidak dapat menjangkau Evolith melalui proxy upstream. Pastikan proxy berjalan.';
 
   @override
   String get failInsideVpn =>
@@ -1261,7 +1261,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get failRefused =>
-      'Server Mozilla menolak koneksi. Coba lagi dalam beberapa menit.';
+      'Server Evolith menolak koneksi. Coba lagi dalam beberapa menit.';
 
   @override
   String get failLocationRefused =>
@@ -1284,15 +1284,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get failNotEntitled =>
-      'Mozilla tidak mengizinkan akun ini memakai VPN. Tambahkan akun lain.';
+      'Evolith tidak mengizinkan akun ini memakai VPN. Tambahkan akun lain.';
 
   @override
   String get failRegion =>
-      'Mozilla tidak menyediakan layanannya di negara Anda.';
+      'Evolith tidak menyediakan layanannya di negara Anda.';
 
   @override
   String get failServer =>
-      'Layanan Mozilla sedang bermasalah sementara. Aplikasi akan mencoba lagi sendiri.';
+      'Layanan Evolith sedang bermasalah sementara. Aplikasi akan mencoba lagi sendiri.';
 
   @override
   String get failNoAccount => 'Tidak ada akun yang siap. Buka halaman Akun.';
@@ -1519,7 +1519,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Layanan TUN lebih baru dari aplikasi ini. Perbarui aplikasi untuk memakai mode TUN.';
 
   @override
-  String get tunBusy => 'Salinan lain spider firefox vpn sedang memakai mode TUN.';
+  String get tunBusy => 'Salinan lain EvolithVPN sedang memakai mode TUN.';
 
   @override
   String get tunNoDriver =>
@@ -1546,10 +1546,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tunInstallPrompt =>
-      'spider firefox vpn ingin memasang layanan untuk mode TUN.';
+      'EvolithVPN ingin memasang layanan untuk mode TUN.';
 
   @override
-  String get tunRemovePrompt => 'spider firefox vpn ingin menghapus layanan mode TUN.';
+  String get tunRemovePrompt => 'EvolithVPN ingin menghapus layanan mode TUN.';
 
   @override
   String tunRemoveFailed(String error) {
@@ -1564,7 +1564,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tunProgramsHint =>
-      'Terhubung langsung, tidak lewat Mozilla. Hanya untuk program yang berfungsi tanpa VPN.';
+      'Terhubung langsung, tidak lewat Evolith. Hanya untuk program yang berfungsi tanpa VPN.';
 
   @override
   String get tunProgramsEmpty => 'Belum ada program.';
@@ -1676,7 +1676,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get relayTestHint =>
-      'Hanya memeriksa relai. Tidak mengirim permintaan Mozilla atau informasi akun.';
+      'Hanya memeriksa relai. Tidak mengirim permintaan Evolith atau informasi akun.';
 
   @override
   String get relayTestPassed => 'Relai siap';
@@ -1690,4 +1690,643 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get relayTestInterrupted =>
       'Pengujian berakhir sebelum hasil lengkap diterima.';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'Akun Firefox saat ini punya kuota tanpa batas.';
+
+  @override
+  String get delayFromLastTest => 'Dari tes sebelumnya';
+
+  @override
+  String get settingsNoMatch => 'Tidak ada yang cocok';
+
+  @override
+  String get dataUsage => 'Penggunaan data';
+
+  @override
+  String get usageToday => 'Hari ini';
+
+  @override
+  String get usageYesterday => 'Kemarin';
+
+  @override
+  String get usageNone => 'Belum ada yang digunakan.';
+
+  @override
+  String get usageDown => 'Unduh';
+
+  @override
+  String get usageUp => 'Unggah';
+
+  @override
+  String get usageVpn => 'Lalu lintas VPN';
+
+  @override
+  String get usageDirect => 'Lalu lintas langsung';
+
+  @override
+  String get usageReset => 'Atur ulang penggunaan data';
+
+  @override
+  String get usageResetTitle => 'Atur ulang penggunaan data';
+
+  @override
+  String get usageResetBody =>
+      'Statistik penggunaan semua hari akan dihapus dan tidak dapat dibatalkan.';
+
+  @override
+  String get usageResetConfirm => 'Atur ulang';
+
+  @override
+  String get usageTotal => 'Total';
+
+  @override
+  String get usageAll => 'Semua';
+
+  @override
+  String get usageWeek => '7 hari terakhir';
+
+  @override
+  String get usageMonth => '30 hari terakhir';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'Halaman $page dari $pages';
+  }
+
+  @override
+  String get usageNewer => 'Hari lebih baru';
+
+  @override
+  String get usageOlder => 'Hari lebih lama';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '$done dari $total diuji';
+  }
+
+  @override
+  String get stopDelayTest => 'Hentikan';
+
+  @override
+  String get tlsFragmentAuto => 'Otomatis';
+
+  @override
+  String get tlsFragmentAutoHint =>
+      'Mencoba cara lain jika koneksi biasa gagal.';
+
+  @override
+  String get showAppModeSwitch => 'Ganti mode VPN dengan cepat';
+
+  @override
+  String get autostartShowsWindow => 'Tampilkan jendela aplikasi';
+
+  @override
+  String get monthlyData => 'Kuota';
+
+  @override
+  String get appClipboardImport => 'Impor dari papan klip';
+
+  @override
+  String get appClipboardExport => 'Ekspor ke papan klip';
+
+  @override
+  String get appClipboardUnavailable => 'Papan klip tidak dapat diakses.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'Tidak ada aplikasi terinstal yang cocok dengan nama paket di papan klip.';
+
+  @override
+  String get appClipboardMerge => 'Gabungkan';
+
+  @override
+  String get appClipboardReplace => 'Ganti';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Ditemukan $count aplikasi terinstal yang cocok. Tambahkan ke pilihan saat ini atau ganti pilihan?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aplikasi diimpor.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nama paket disalin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'Semua aplikasi';
+
+  @override
+  String get modeAllAppsHint => 'Semua aplikasi lewat VPN';
+
+  @override
+  String get modeSelectedApps => 'Aplikasi terpilih';
+
+  @override
+  String get modeSelectedAppsHint => 'Hanya aplikasi terpilih';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Aplikasi terpilih  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'Semua lalu lintas ponsel lewat VPN.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Saat jaringan Anda memblokir Evolith, koneksi melewati WARP dari Cloudflare.';
+
+  @override
+  String get warpUnavailable => 'WARP tidak disertakan dalam versi ini.';
+
+  @override
+  String get warpServer => 'Server WARP';
+
+  @override
+  String get warpSitesSee => 'Yang dilihat situs';
+
+  @override
+  String get warpLog => 'Log WARP';
+
+  @override
+  String get warpHelped => 'Tersambung melalui WARP';
+
+  @override
+  String get warpNetwork => 'Jaringan Anda';
+
+  @override
+  String get warpTest => 'Uji WARP';
+
+  @override
+  String get warpTesting => 'Menguji…';
+
+  @override
+  String get warpTestFailed => 'Tidak berfungsi';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'Jalur keluar WARP sendiri';
+
+  @override
+  String get warpLogCopy => 'Salin log';
+
+  @override
+  String get warpLogClear => 'Hapus log';
+
+  @override
+  String get warpPath => 'Jalur koneksi';
+
+  @override
+  String get warpOnlyWarnTitle => 'Pakai WARP saja?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Evolith tidak akan dipakai, dan semua koneksi lewat WARP. Anda yakin?';
+
+  @override
+  String get warpOnlyConfirm => 'Nyalakan';
+
+  @override
+  String get failWarp => 'WARP sedang mencari jalur koneksi. Harap tunggu.';
+
+  @override
+  String get upstreamProxyTest => 'Uji';
+
+  @override
+  String get upstreamProxyWorks => 'Proxy berfungsi';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Tidak ada balasan melalui proxy ini. Periksa alamat, port, dan info masuknya.';
+
+  @override
+  String get warpMode => 'Mode WARP';
+
+  @override
+  String get warpModeAuto => 'Otomatis';
+
+  @override
+  String get warpModeAutoHint =>
+      'Terhubung langsung ke Evolith dulu, lalu lewat WARP jika gagal.';
+
+  @override
+  String get warpModeAlways => 'Selalu lewat WARP';
+
+  @override
+  String get warpModeAlwaysHint => 'Koneksi ke Evolith selalu lewat WARP.';
+
+  @override
+  String get warpModeOnly => 'Hanya WARP';
+
+  @override
+  String get warpModeOnlyHint => 'Evolith dilewati dan semuanya lewat WARP.';
+
+  @override
+  String get warpModeOff => 'Mati';
+
+  @override
+  String get warpModeOffHint => 'WARP tidak dipakai.';
+
+  @override
+  String get failWarpGaveUp => 'WARP gagal tersambung. Coba lagi.';
+
+  @override
+  String get engineEvolith => 'Evolith';
+
+  @override
+  String get engineElectron => 'Electron';
+
+  @override
+  String get switchEngineTitle => 'Ubah mode koneksi?';
+
+  @override
+  String switchEngineBody(String current, String next) {
+    return 'Anda saat ini terhubung melalui $current. Putuskan $current dan hubungkan melalui $next?';
+  }
+
+  @override
+  String get switchEngineConfirm => 'Ubah & Hubungkan';
+
+  @override
+  String get generalElectronSettings => 'Pengaturan Umum Electron';
+
+  @override
+  String get electronAccountTitle => 'Akun';
+
+  @override
+  String get electronSettingsGroup => 'Electron (WARP MASQUE)';
+
+  @override
+  String get splitTunneling => 'Split Tunneling';
+
+  @override
+  String get splitTunnelingHint =>
+      'Pilih aplikasi dan situs web yang melewati VPN';
+
+  @override
+  String get splitAppsTab => 'Aplikasi';
+
+  @override
+  String get splitWebsitesTab => 'Situs web';
+
+  @override
+  String get addWebsite => 'Tambah situs';
+
+  @override
+  String get addWebsiteHint => 'example.com';
+
+  @override
+  String get noWebsitesBypassed => 'Belum ada situs yang dilewati';
+
+  @override
+  String get infoChannel => 'Saluran informasi';
+
+  @override
+  String get joinChannel => 'Gabung saluran';
+
+  @override
+  String get navTools => 'Alat';
+
+  @override
+  String get connectionToolsTitle => 'Alat Koneksi';
+
+  @override
+  String get connectionToolsSubtitle =>
+      'Alat canggih untuk mengelola dan mengoptimalkan koneksi Anda';
+
+  @override
+  String get hotspotSharingTitle => 'Berbagi Hotspot';
+
+  @override
+  String get hotspotSharingDesc =>
+      'Bagikan koneksi VPN Anda ke perangkat yang terhubung ke hotspot ponsel';
+
+  @override
+  String get multiLinkTitle => 'NexaNet Mergeing';
+
+  @override
+  String get multiLinkDesc =>
+      'Gabungkan beberapa koneksi internet secara cerdas untuk mendistribusikan lalu lintas';
+
+  @override
+  String get moreSettings => 'Pengaturan lainnya';
+
+  @override
+  String get toolsStatusInactive => 'Tidak aktif';
+
+  @override
+  String get toolsStatusChecking => 'Memeriksa jaringan';
+
+  @override
+  String get toolsStatusPreparing => 'Menyiapkan';
+
+  @override
+  String get toolsStatusActive => 'Aktif';
+
+  @override
+  String get toolsStatusRunning => 'Berjalan';
+
+  @override
+  String get toolsStatusError => 'Kesalahan';
+
+  @override
+  String get hotspotOffTitle => 'Aktifkan Hotspot Terlebih Dahulu';
+
+  @override
+  String get hotspotOffBody =>
+      'Untuk berbagi Hotspot, nyalakan hotspot perangkat di pengaturan sistem terlebih dahulu.';
+
+  @override
+  String get hotspotOffGuide => 'Pengaturan Hotspot';
+
+  @override
+  String get understood => 'Mengerti';
+
+  @override
+  String get vpnRequiredTitle => 'VPN Tidak Terhubung';
+
+  @override
+  String get vpnRequiredBody =>
+      'Untuk membagikan koneksi VPN, hubungkan ke server Evolith terlebih dahulu.';
+
+  @override
+  String get goToHome => 'Ke Beranda';
+
+  @override
+  String get disableMultiLinkTitle =>
+      'Nonaktifkan NexaNet Mergeing Terlebih Dahulu';
+
+  @override
+  String get disableMultiLinkBody =>
+      'NexaNet Mergeing sedang aktif dan hanya berfungsi dengan mesin Evolith.';
+
+  @override
+  String get goToMultiLinkSettings => 'Pengaturan NexaNet Mergeing';
+
+  @override
+  String get multiLinkEvolithOnlyTitle => 'Kompatibel dengan Evolith';
+
+  @override
+  String get multiLinkEvolithOnlyBody =>
+      'Alihkan mesin koneksi ke Evolith terlebih dahulu untuk menggunakan NexaNet Mergeing.';
+
+  @override
+  String get multiLinkSecondNetTitle => 'Jaringan Kedua Tidak Ditemukan';
+
+  @override
+  String get multiLinkSecondNetBody =>
+      'NexaNet Mergeing memerlukan minimal dua koneksi internet aktif (mis. Wi-Fi + Data Seluler).';
+
+  @override
+  String get hotspotProxySettings => 'Pengaturan Proxy';
+
+  @override
+  String get hotspotSecuritySettings => 'Keamanan & Autentikasi';
+
+  @override
+  String get hotspotClients => 'Perangkat Terhubung';
+
+  @override
+  String get hotspotNoClients => 'Tidak ada klien proxy aktif';
+
+  @override
+  String get hotspotBehavior => 'Perilaku Layanan';
+
+  @override
+  String get hotspotAutoStopVpn => 'Hentikan otomatis saat VPN terputus';
+
+  @override
+  String get hotspotAutoStopHotspot => 'Hentikan otomatis saat Hotspot mati';
+
+  @override
+  String get hotspotManualProxyNote =>
+      'Mode non-root: atur IP dan port proxy di bawah ini pada perangkat target.';
+
+  @override
+  String get hotspotSocksPort => 'Port SOCKS5';
+
+  @override
+  String get hotspotHttpPort => 'Port HTTP CONNECT';
+
+  @override
+  String get hotspotAuthToggle => 'Wajibkan nama pengguna & kata sandi';
+
+  @override
+  String get hotspotRandomCreds => 'Buat acak';
+
+  @override
+  String get hotspotCopyInfo => 'Salin info koneksi';
+
+  @override
+  String get hotspotCopied => 'Info koneksi disalin';
+
+  @override
+  String get multiLinkNetworks => 'Jaringan Tersedia';
+
+  @override
+  String get multiLinkMode => 'Mode Distribusi';
+
+  @override
+  String get multiLinkModeSmart => 'Cerdas';
+
+  @override
+  String get multiLinkModeSmartHint =>
+      'Mendistribusikan koneksi baru berdasarkan latensi dan kesehatan tautan';
+
+  @override
+  String get multiLinkModeBalanced => 'Seimbang';
+
+  @override
+  String get multiLinkModeBalancedHint =>
+      'Mendistribusikan koneksi secara merata ke jaringan terpilih';
+
+  @override
+  String get multiLinkModePriority => 'Prioritas';
+
+  @override
+  String get multiLinkModePriorityHint =>
+      'Menggunakan jaringan utama dan beralih otomatis jika terputus';
+
+  @override
+  String get multiLinkMobileData => 'Manajemen Data Seluler';
+
+  @override
+  String get multiLinkUseMobileData =>
+      'Gunakan Data Seluler di NexaNet Mergeing';
+
+  @override
+  String get multiLinkMobileLimit =>
+      'Batas data seluler (MB, 0 = tak terbatas)';
+
+  @override
+  String get multiLinkPerConnectionNote =>
+      'NexaNet Mergeing mendistribusikan koneksi paralel independen ke seluruh tautan aktif.';
+
+  @override
+  String get pressBackAgainToExit => 'Tekan kembali lagi untuk keluar';
+
+  @override
+  String get userAccountSection => 'Akun Pengguna';
+
+  @override
+  String get accountCardTitle => 'Akun';
+
+  @override
+  String get setTokenLabel => 'Atur Token';
+
+  @override
+  String get buyTokenLabel => 'Beli Token';
+
+  @override
+  String get changeTokenLabel => 'Ubah Token';
+
+  @override
+  String get tokenIdLabel => 'ID Token';
+
+  @override
+  String get remainingTimeLabel => 'Sisa Waktu';
+
+  @override
+  String get timeLabel => 'Waktu';
+
+  @override
+  String get daysUnit => 'Hari';
+
+  @override
+  String get unlimitedLabel => 'Tak Terbatas';
+
+  @override
+  String get proUpgradeTitle => 'Langganan Pro Diperlukan';
+
+  @override
+  String get proUpgradeBody =>
+      'Untuk membuka semua server premium, mode Electron, dan NexaNet Mergeing, aktifkan token Pro di Pengaturan.';
+
+  @override
+  String get goToSettingsLabel => 'Ke Pengaturan';
+
+  @override
+  String get modeViewOnlyNotice =>
+      'Mode koneksi ini saat ini diatur hanya-lihat oleh administrator.';
+
+  @override
+  String get setTokenIdTitle => 'Masukkan ID Token';
+
+  @override
+  String get submitLabel => 'Kirim';
+
+  @override
+  String get changeTokenConfirmTitle => 'Ubah Token?';
+
+  @override
+  String get changeTokenConfirmBody =>
+      'Apakah Anda yakin ingin mengganti token aktif Anda?';
+
+  @override
+  String get confirmLabel => 'Konfirmasi';
+
+  @override
+  String get tokenNotFoundError => 'Token Tidak Ditemukan / Periksa Kode Token';
+
+  @override
+  String get tokenExpiredError => 'Token Ini Sudah Kedaluwarsa';
+
+  @override
+  String get tokenDisabledError => 'Token Ini Dinonaktifkan';
+
+  @override
+  String get tokenNetworkError =>
+      'Kesalahan koneksi — periksa internet Anda dan coba lagi';
+
+  @override
+  String get chooseLanguageTitle => 'Pilih Bahasa';
+
+  @override
+  String get chooseLanguageSubtitle =>
+      'Pilih bahasa pilihan Anda untuk Evolith VPN';
+
+  @override
+  String get hotspotIpLabel => 'IP Hotspot';
+
+  @override
+  String get hotspotUsernameLabel => 'Nama pengguna';
+
+  @override
+  String get hotspotPasswordLabel => 'Kata sandi';
+
+  @override
+  String get blockLabel => 'Blokir';
+
+  @override
+  String get unblockLabel => 'Buka blokir';
+
+  @override
+  String get multiLinkDualSimTitle => 'Gunakan Data Dual-SIM (SIM 1 & SIM 2)';
+
+  @override
+  String get multiLinkDualSimDesc =>
+      'Pertahankan SIM 1 dan SIM 2 aktif bersama Wi-Fi jika didukung';
+
+  @override
+  String get multiLinkAutoFailoverTitle => 'Failover Otomatis';
+
+  @override
+  String get multiLinkAutoFailoverDesc =>
+      'Alihkan rute secara otomatis dari jalur yang gagal atau terputus';
+
+  @override
+  String get multiLinkAutoRecoveryTitle => 'Pemulihan Jaringan Otomatis';
+
+  @override
+  String get multiLinkAutoRecoveryDesc =>
+      'Terima kembali jaringan yang pulih setelah masa jeda';
+
+  @override
+  String get dualSimDsdaTitle => 'Dual-SIM DSDA Aktif';
+
+  @override
+  String get dualSimDsdaDesc =>
+      'Data seluler bersamaan di SIM 1 + SIM 2 didukung bersama Wi-Fi.';
+
+  @override
+  String get dualSimDsdsTitle => 'Perangkat Keras Dual-SIM DSDS';
+
+  @override
+  String get dualSimDsdsDesc =>
+      'Perangkat keras mendukung 1 SIM data aktif bersama Wi-Fi.';
+
+  @override
+  String get singleSimMultiPathTitle => 'SIM Tunggal / Multi-Jalur Standar';
+
+  @override
+  String get singleSimMultiPathDesc =>
+      'Wi-Fi + Data Seluler aktif dapat berjalan bersamaan saat diaktifkan.';
 }

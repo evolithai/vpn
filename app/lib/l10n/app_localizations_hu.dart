@@ -10,7 +10,7 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get appTitle => 'spider firefox vpn';
+  String get appTitle => 'EvolithVPN';
 
   @override
   String get navOverview => 'Áttekintés';
@@ -233,7 +233,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get reasonSignInConfirm =>
-      'A Mozilla a bejelentkezés megerősítését kéri: nyomja meg az „Újbóli bejelentkezés” gombot (csak a kód kell).';
+      'A Evolith a bejelentkezés megerősítését kéri: nyomja meg az „Újbóli bejelentkezés” gombot (csak a kód kell).';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -252,7 +252,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get reasonNotEntitled =>
-      'A Mozilla elutasította ezt a fiókot; később újrapróbálkozunk.';
+      'A Evolith elutasította ezt a fiókot; később újrapróbálkozunk.';
 
   @override
   String get more => 'Továbbiak';
@@ -343,7 +343,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'A Mozilla kódot küldött a(z) $email címre. Írja be ide.';
+    return 'A Evolith kódot küldött a(z) $email címre. Írja be ide.';
   }
 
   @override
@@ -351,7 +351,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'A Mozilla szokatlannak találta ezt a bejelentkezést, és feloldókódot küldött a(z) $email címre. Írja be ide.';
+    return 'A Evolith szokatlannak találta ezt a bejelentkezést, és feloldókódot küldött a(z) $email címre. Írja be ide.';
   }
 
   @override
@@ -359,7 +359,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return 'Nyissa meg a megerősítő linket, amelyet a Mozilla a(z) $email címre küldött. Utána minden magától folytatódik.';
+    return 'Nyissa meg a megerősítő linket, amelyet a Evolith a(z) $email címre küldött. Utána minden magától folytatódik.';
   }
 
   @override
@@ -374,7 +374,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get signInNoAccountHint =>
-      'Ellenőrizze a címet, vagy hozzon létre vele ingyenes Firefox Accountot a Mozilla oldalán, erősítse meg a postafiókjából, majd adja hozzá itt.';
+      'Ellenőrizze a címet, vagy hozzon létre vele ingyenes Firefox Accountot a Evolith oldalán, erősítse meg a postafiókjából, majd adja hozzá itt.';
 
   @override
   String get createAccountButton => 'Firefox Account létrehozása';
@@ -395,11 +395,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get signInUnblockRejected =>
-      'A feloldókódot nem fogadta el. Használja a Mozilla legutóbbi e-mailjében lévő kódot.';
+      'A feloldókódot nem fogadta el. Használja a Evolith legutóbbi e-mailjében lévő kódot.';
 
   @override
   String get signInWrongCode =>
-      'Hibás vagy lejárt kód. Használja a Mozilla legutóbbi e-mailjében lévő kódot; egy új kód küldésekor a régi már nem működik.';
+      'Hibás vagy lejárt kód. Használja a Evolith legutóbbi e-mailjében lévő kódot; egy új kód küldésekor a régi már nem működik.';
 
   @override
   String get signInWrongTotp =>
@@ -415,7 +415,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get signInNetwork =>
-      'A Mozilla nem érhető el. Ellenőrizze az internetet, és próbálja újra.';
+      'A Evolith nem érhető el. Ellenőrizze az internetet, és próbálja újra.';
 
   @override
   String get coreConnecting => 'Csatlakozás a magprogramhoz…';
@@ -656,7 +656,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'A Mozilla proxyja nem csatlakozik a(z) $port porthoz. Csak a 80-as, 443-as, 8080-as és 8443-as port megy át a VPN-en.';
+    return 'A Evolith proxyja nem csatlakozik a(z) $port porthoz. Csak a 80-as, 443-as, 8080-as és 8443-as port megy át a VPN-en.';
   }
 
   @override
@@ -677,7 +677,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get modeFastest => 'Leggyorsabb';
 
   @override
-  String get modeRecommendedHint => 'A Mozilla választja ki a helyszínt.';
+  String get modeRecommendedHint => 'A Evolith választja ki a helyszínt.';
 
   @override
   String get modeFastestHint =>
@@ -754,7 +754,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get browserSignInBlocked =>
-      'A Mozilla nem fejezte be a fiók hozzáadásának utolsó lépését (HTTP 406).';
+      'A Evolith nem fejezte be a fiók hozzáadásának utolsó lépését (HTTP 406).';
 
   @override
   String get browserSignInFallback => 'Bejelentkezés e-maillel és jelszóval';
@@ -926,7 +926,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get portRefusedNote =>
-      'A Mozilla proxyja nem csatlakozik ehhez a porthoz.';
+      'A Evolith proxyja nem csatlakozik ehhez a porthoz.';
 
   @override
   String get sectionAdvanced => 'Speciális';
@@ -962,14 +962,14 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tlsFragmentOffHint => 'Normál TLS-kapcsolat';
 
   @override
-  String get sectionBypass => 'Ha a Mozilla le van tiltva';
+  String get sectionBypass => 'Ha a Evolith le van tiltva';
 
   @override
   String get sharedRelay => 'Megosztott átjátszó';
 
   @override
   String get sharedRelayHint =>
-      'Az alkalmazás megosztott átjátszóinak használata, ha a Mozilla blokkolja a régiót. Az engedélyezett saját átjátszó elsőbbséget élvez.';
+      'Az alkalmazás megosztott átjátszóinak használata, ha a Evolith blokkolja a régiót. Az engedélyezett saját átjátszó elsőbbséget élvez.';
 
   @override
   String get personalRelay => 'Saját átjátszó';
@@ -982,7 +982,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get apiRelayHint =>
-      'Saját Cloudflare Worker, vagy relay.php a saját tárhelyén.\nCsak akkor használatos, ha a Mozilla közvetlenül nem válaszol: a bejelentkezés, a fiókok és a szerverlista megy rajta keresztül, a VPN-forgalom nem.';
+      'Saját Cloudflare Worker, vagy relay.php a saját tárhelyén.\nCsak akkor használatos, ha a Evolith közvetlenül nem válaszol: a bejelentkezés, a fiókok és a szerverlista megy rajta keresztül, a VPN-forgalom nem.';
 
   @override
   String get upstreamProxy => 'Felsőbb szintű proxy';
@@ -1259,7 +1259,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get failUnreachable =>
-      'Nem sikerült elérni a Mozilla szervereit. Próbáljon másik internetkapcsolatot.';
+      'Nem sikerült elérni a Evolith szervereit. Próbáljon másik internetkapcsolatot.';
 
   @override
   String get failUpstreamProxy =>
@@ -1271,7 +1271,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get failRefused =>
-      'A Mozilla szervere elutasította a kapcsolatot. Próbálja újra néhány perc múlva.';
+      'A Evolith szervere elutasította a kapcsolatot. Próbálja újra néhány perc múlva.';
 
   @override
   String get failLocationRefused =>
@@ -1295,15 +1295,15 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get failNotEntitled =>
-      'A Mozilla nem engedi, hogy ez a fiók használja a VPN-t. Adjon hozzá egy másik fiókot.';
+      'A Evolith nem engedi, hogy ez a fiók használja a VPN-t. Adjon hozzá egy másik fiókot.';
 
   @override
   String get failRegion =>
-      'A Mozilla nem nyújtja szolgáltatását az Ön országában.';
+      'A Evolith nem nyújtja szolgáltatását az Ön országában.';
 
   @override
   String get failServer =>
-      'A Mozilla szolgáltatásában átmeneti hiba van. Az alkalmazás magától újrapróbálja.';
+      'A Evolith szolgáltatásában átmeneti hiba van. Az alkalmazás magától újrapróbálja.';
 
   @override
   String get failNoAccount =>
@@ -1533,7 +1533,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tunBusy =>
-      'Az spider firefox vpn egy másik példánya használja a TUN módot.';
+      'Az EvolithVPN egy másik példánya használja a TUN módot.';
 
   @override
   String get tunNoDriver =>
@@ -1560,11 +1560,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tunInstallPrompt =>
-      'Az spider firefox vpn telepíteni szeretné a TUN mód szolgáltatását.';
+      'Az EvolithVPN telepíteni szeretné a TUN mód szolgáltatását.';
 
   @override
   String get tunRemovePrompt =>
-      'Az spider firefox vpn el szeretné távolítani a TUN mód szolgáltatását.';
+      'Az EvolithVPN el szeretné távolítani a TUN mód szolgáltatását.';
 
   @override
   String tunRemoveFailed(String error) {
@@ -1691,7 +1691,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get relayTestHint =>
-      'Csak az átjátszót ellenőrzi. Nem küld Mozilla-kérést vagy fiókadatokat.';
+      'Csak az átjátszót ellenőrzi. Nem küld Evolith-kérést vagy fiókadatokat.';
 
   @override
   String get relayTestPassed => 'Az átjátszó kész';
@@ -1705,4 +1705,647 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get relayTestInterrupted =>
       'A teszt a teljes eredmény beérkezése előtt véget ért.';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'A Firefox-fiókok jelenleg korlátlan adatmennyiséget kapnak.';
+
+  @override
+  String get delayFromLastTest => 'Az előző mérésből';
+
+  @override
+  String get settingsNoMatch => 'Nincs találat';
+
+  @override
+  String get dataUsage => 'Adathasználat';
+
+  @override
+  String get usageToday => 'Ma';
+
+  @override
+  String get usageYesterday => 'Tegnap';
+
+  @override
+  String get usageNone => 'Még nincs adathasználat.';
+
+  @override
+  String get usageDown => 'Letöltés';
+
+  @override
+  String get usageUp => 'Feltöltés';
+
+  @override
+  String get usageVpn => 'VPN-forgalom';
+
+  @override
+  String get usageDirect => 'Közvetlen forgalom';
+
+  @override
+  String get usageReset => 'Adathasználat nullázása';
+
+  @override
+  String get usageResetTitle => 'Adathasználat nullázása';
+
+  @override
+  String get usageResetBody =>
+      'Az összes nap használati adatai törlődnek, és ez nem vonható vissza.';
+
+  @override
+  String get usageResetConfirm => 'Nullázás';
+
+  @override
+  String get usageTotal => 'Összesen';
+
+  @override
+  String get usageAll => 'Mind';
+
+  @override
+  String get usageWeek => 'Utolsó 7 nap';
+
+  @override
+  String get usageMonth => 'Utolsó 30 nap';
+
+  @override
+  String usagePage(int page, int pages) {
+    return '$page. oldal / $pages';
+  }
+
+  @override
+  String get usageNewer => 'Újabb napok';
+
+  @override
+  String get usageOlder => 'Régebbi napok';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '$done/$total tesztelve';
+  }
+
+  @override
+  String get stopDelayTest => 'Leállítás';
+
+  @override
+  String get tlsFragmentAuto => 'Automatikus';
+
+  @override
+  String get tlsFragmentAutoHint =>
+      'Más módszereket próbál ki, ha a szokásos kapcsolat sikertelen.';
+
+  @override
+  String get showAppModeSwitch => 'Gyors VPN-módváltás';
+
+  @override
+  String get autostartShowsWindow => 'Az alkalmazás ablakának megjelenítése';
+
+  @override
+  String get monthlyData => 'Adat';
+
+  @override
+  String get appClipboardImport => 'Importálás a vágólapról';
+
+  @override
+  String get appClipboardExport => 'Exportálás a vágólapra';
+
+  @override
+  String get appClipboardUnavailable => 'Nem sikerült elérni a vágólapot.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'Egyetlen telepített alkalmazás sem egyezik a vágólapon lévő csomagnevekkel.';
+
+  @override
+  String get appClipboardMerge => 'Egyesítés';
+
+  @override
+  String get appClipboardReplace => 'Csere';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count telepített alkalmazás egyezik. Hozzáadja őket a jelenlegi kijelöléshez, vagy lecseréli a kijelölést?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alkalmazás importálva.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count csomagnév másolva.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'Minden alkalmazás';
+
+  @override
+  String get modeAllAppsHint => 'Minden alkalmazás a VPN-en megy';
+
+  @override
+  String get modeSelectedApps => 'Kiválasztott alkalmazások';
+
+  @override
+  String get modeSelectedAppsHint => 'Csak a kiválasztott alkalmazások';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Kiválasztott alkalmazások  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'A telefon teljes forgalma a VPN-en megy.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Ha a hálózata blokkolja a Mozillát, a kapcsolat a Cloudflare WARP-ján keresztül megy.';
+
+  @override
+  String get warpUnavailable => 'Ez a verzió nem tartalmazza a WARP-ot.';
+
+  @override
+  String get warpServer => 'WARP-szerver';
+
+  @override
+  String get warpSitesSee => 'Amit az oldalak látnak';
+
+  @override
+  String get warpLog => 'WARP-napló';
+
+  @override
+  String get warpHelped => 'WARP-on keresztül csatlakozva';
+
+  @override
+  String get warpNetwork => 'Az Ön hálózata';
+
+  @override
+  String get warpTest => 'WARP tesztelése';
+
+  @override
+  String get warpTesting => 'Tesztelés…';
+
+  @override
+  String get warpTestFailed => 'Nem működött';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'A WARP saját kijárata';
+
+  @override
+  String get warpLogCopy => 'Napló másolása';
+
+  @override
+  String get warpLogClear => 'Napló törlése';
+
+  @override
+  String get warpPath => 'A kapcsolat útja';
+
+  @override
+  String get warpOnlyWarnTitle => 'Csak WARP legyen?';
+
+  @override
+  String get warpOnlyWarn =>
+      'A Evolith nem lesz használatban, és minden kapcsolat WARP-on át megy. Biztos?';
+
+  @override
+  String get warpOnlyConfirm => 'Bekapcsolás';
+
+  @override
+  String get failWarp => 'A WARP utat keres a csatlakozáshoz. Kérjük, várjon.';
+
+  @override
+  String get upstreamProxyTest => 'Teszt';
+
+  @override
+  String get upstreamProxyWorks => 'A proxy működik';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Ezen a proxyn át nem jött válasz. Ellenőrizze a címet, a portot és a belépési adatokat.';
+
+  @override
+  String get warpMode => 'WARP mód';
+
+  @override
+  String get warpModeAuto => 'Automatikus';
+
+  @override
+  String get warpModeAutoHint =>
+      'Először közvetlenül a Mozillához csatlakozik, ha az nem sikerül, WARP-on át.';
+
+  @override
+  String get warpModeAlways => 'Mindig WARP-on át';
+
+  @override
+  String get warpModeAlwaysHint =>
+      'A Mozillához vezető kapcsolat mindig WARP-on át megy.';
+
+  @override
+  String get warpModeOnly => 'Csak WARP';
+
+  @override
+  String get warpModeOnlyHint =>
+      'A Evolith kimarad, és minden WARP-on át megy.';
+
+  @override
+  String get warpModeOff => 'Ki';
+
+  @override
+  String get warpModeOffHint => 'A WARP nincs használatban.';
+
+  @override
+  String get failWarpGaveUp => 'A WARP nem tudott csatlakozni. Próbálja újra.';
+
+  @override
+  String get engineEvolith => 'Evolith';
+
+  @override
+  String get engineElectron => 'Electron';
+
+  @override
+  String get switchEngineTitle => 'Kapcsolati mód váltása?';
+
+  @override
+  String switchEngineBody(String current, String next) {
+    return 'Jelenleg a(z) $current módon csatlakozik. Leválasztja a(z) $current módot és csatlakozik a(z) $next móddal?';
+  }
+
+  @override
+  String get switchEngineConfirm => 'Váltás és csatlakozás';
+
+  @override
+  String get generalElectronSettings => 'Általános Electron beállítások';
+
+  @override
+  String get electronAccountTitle => 'Fiók';
+
+  @override
+  String get electronSettingsGroup => 'Electron (WARP MASQUE)';
+
+  @override
+  String get splitTunneling => 'Osztott alagút';
+
+  @override
+  String get splitTunnelingHint =>
+      'Válassza ki a VPN-t megkerülő alkalmazásokat és webhelyeket';
+
+  @override
+  String get splitAppsTab => 'Alkalmazások';
+
+  @override
+  String get splitWebsitesTab => 'Webhelyek';
+
+  @override
+  String get addWebsite => 'Webhely hozzáadása';
+
+  @override
+  String get addWebsiteHint => 'example.com';
+
+  @override
+  String get noWebsitesBypassed => 'Még nincs megkerült webhely';
+
+  @override
+  String get infoChannel => 'Információs csatorna';
+
+  @override
+  String get joinChannel => 'Csatlakozás a csatornához';
+
+  @override
+  String get navTools => 'Eszközök';
+
+  @override
+  String get connectionToolsTitle => 'Kapcsolati eszközök';
+
+  @override
+  String get connectionToolsSubtitle =>
+      'Speciális eszközök a kapcsolat kezeléséhez és optimalizálásához';
+
+  @override
+  String get hotspotSharingTitle => 'Hotspot megosztás';
+
+  @override
+  String get hotspotSharingDesc =>
+      'Ossza meg VPN-kapcsolatát a telefon hotspotjához csatlakozó eszközökkel';
+
+  @override
+  String get multiLinkTitle => 'NexaNet Mergeing';
+
+  @override
+  String get multiLinkDesc =>
+      'Több internetkapcsolat intelligens egyesítése a forgalom elosztásához';
+
+  @override
+  String get moreSettings => 'További beállítások';
+
+  @override
+  String get toolsStatusInactive => 'Inaktív';
+
+  @override
+  String get toolsStatusChecking => 'Hálózatok ellenőrzése';
+
+  @override
+  String get toolsStatusPreparing => 'Előkészítés';
+
+  @override
+  String get toolsStatusActive => 'Aktív';
+
+  @override
+  String get toolsStatusRunning => 'Fut';
+
+  @override
+  String get toolsStatusError => 'Hiba';
+
+  @override
+  String get hotspotOffTitle => 'Először kapcsolja be a Hotspotot';
+
+  @override
+  String get hotspotOffBody =>
+      'A megosztáshoz először kapcsolja be a hotspotot a rendszerbeállításokban.';
+
+  @override
+  String get hotspotOffGuide => 'Hotspot beállítások';
+
+  @override
+  String get understood => 'Értem';
+
+  @override
+  String get vpnRequiredTitle => 'VPN nincs csatlakoztatva';
+
+  @override
+  String get vpnRequiredBody =>
+      'A megosztáshoz először csatlakozzon egy Evolith szerverhez.';
+
+  @override
+  String get goToHome => 'Kezdőlapra';
+
+  @override
+  String get disableMultiLinkTitle => 'Először tiltsa le a NexaNet Mergeing-et';
+
+  @override
+  String get disableMultiLinkBody =>
+      'A NexaNet Mergeing aktív és csak az Evolith motorral működik.';
+
+  @override
+  String get goToMultiLinkSettings => 'NexaNet Mergeing beállítások';
+
+  @override
+  String get multiLinkEvolithOnlyTitle => 'Evolith-kompatibilis';
+
+  @override
+  String get multiLinkEvolithOnlyBody =>
+      'A NexaNet Mergeing használatához először váltson Evolith motorra.';
+
+  @override
+  String get multiLinkSecondNetTitle => 'Nem található második hálózat';
+
+  @override
+  String get multiLinkSecondNetBody =>
+      'A NexaNet Mergeing legalább két aktív internetkapcsolatot igényel (pl. Wi-Fi + Mobilnet).';
+
+  @override
+  String get hotspotProxySettings => 'Proxy beállítások';
+
+  @override
+  String get hotspotSecuritySettings => 'Biztonság és hitelesítés';
+
+  @override
+  String get hotspotClients => 'Csatlakoztatott eszközök';
+
+  @override
+  String get hotspotNoClients => 'Nincs aktív proxy kliens';
+
+  @override
+  String get hotspotBehavior => 'Szolgáltatás viselkedése';
+
+  @override
+  String get hotspotAutoStopVpn => 'Automatikus leállítás VPN bontáskor';
+
+  @override
+  String get hotspotAutoStopHotspot =>
+      'Automatikus leállítás Hotspot kikapcsolásakor';
+
+  @override
+  String get hotspotManualProxyNote =>
+      'Root nélküli mód: állítsa be az alábbi proxy IP-t és portot a céleszközön.';
+
+  @override
+  String get hotspotSocksPort => 'SOCKS5 port';
+
+  @override
+  String get hotspotHttpPort => 'HTTP CONNECT port';
+
+  @override
+  String get hotspotAuthToggle => 'Felhasználónév és jelszó kérése';
+
+  @override
+  String get hotspotRandomCreds => 'Véletlenszerű generálás';
+
+  @override
+  String get hotspotCopyInfo => 'Adatok másolása';
+
+  @override
+  String get hotspotCopied => 'Kapcsolati adatok másolva';
+
+  @override
+  String get multiLinkNetworks => 'Elérhető hálózatok';
+
+  @override
+  String get multiLinkMode => 'Elosztási mód';
+
+  @override
+  String get multiLinkModeSmart => 'Intelligens';
+
+  @override
+  String get multiLinkModeSmartHint =>
+      'Valós idejű késleltetés és kapcsolatminőség alapján osztja el az új kapcsolatokat';
+
+  @override
+  String get multiLinkModeBalanced => 'Kiegyensúlyozott';
+
+  @override
+  String get multiLinkModeBalancedHint =>
+      'Egyenletesen osztja el a kapcsolatokat a kiválasztott hálózatok között';
+
+  @override
+  String get multiLinkModePriority => 'Prioritás';
+
+  @override
+  String get multiLinkModePriorityHint =>
+      'Az elsődleges hálózatot használja, hiba esetén automatikusan átvált';
+
+  @override
+  String get multiLinkMobileData => 'Mobiladat-kezelés';
+
+  @override
+  String get multiLinkUseMobileData =>
+      'Mobiladat használata a NexaNet Mergeing-ben';
+
+  @override
+  String get multiLinkMobileLimit => 'Mobiladat-korlát (MB, 0 = korlátlan)';
+
+  @override
+  String get multiLinkPerConnectionNote =>
+      'A NexaNet Mergeing a párhuzamos kapcsolatokat osztja el az aktív vonalak között.';
+
+  @override
+  String get pressBackAgainToExit =>
+      'Nyomja meg újra a vissza gombot a kilépéshez';
+
+  @override
+  String get userAccountSection => 'Felhasználói fiók';
+
+  @override
+  String get accountCardTitle => 'Fiók';
+
+  @override
+  String get setTokenLabel => 'Token megadása';
+
+  @override
+  String get buyTokenLabel => 'Token vásárlása';
+
+  @override
+  String get changeTokenLabel => 'Token cseréje';
+
+  @override
+  String get tokenIdLabel => 'Token ID';
+
+  @override
+  String get remainingTimeLabel => 'Hátralévő idő';
+
+  @override
+  String get timeLabel => 'Idő';
+
+  @override
+  String get daysUnit => 'Nap';
+
+  @override
+  String get unlimitedLabel => 'Korlátlan';
+
+  @override
+  String get proUpgradeTitle => 'Pro előfizetés szükséges';
+
+  @override
+  String get proUpgradeBody =>
+      'Az összes szerver, az Electron mód és a NexaNet Mergeing feloldásához aktiváljon egy Pro tokent a Beállításokban.';
+
+  @override
+  String get goToSettingsLabel => 'Beállításokhoz';
+
+  @override
+  String get modeViewOnlyNotice =>
+      'Ez a kapcsolati mód jelenleg csak megtekintésre van állítva.';
+
+  @override
+  String get setTokenIdTitle => 'Token ID megadása';
+
+  @override
+  String get submitLabel => 'Küldés';
+
+  @override
+  String get changeTokenConfirmTitle => 'Token cseréje?';
+
+  @override
+  String get changeTokenConfirmBody =>
+      'Biztosan le szeretné cserélni az aktív tokenjét?';
+
+  @override
+  String get confirmLabel => 'Megerősítés';
+
+  @override
+  String get tokenNotFoundError =>
+      'A token nem található / Ellenőrizze a kódot';
+
+  @override
+  String get tokenExpiredError => 'Ez a token lejárt';
+
+  @override
+  String get tokenDisabledError => 'Ez a token le van tiltva';
+
+  @override
+  String get tokenNetworkError =>
+      'Kapcsolódási hiba — ellenőrizze az internetet és próbálja újra';
+
+  @override
+  String get chooseLanguageTitle => 'Nyelv kiválasztása';
+
+  @override
+  String get chooseLanguageSubtitle =>
+      'Válassza ki a kívánt nyelvet az Evolith VPN-hez';
+
+  @override
+  String get hotspotIpLabel => 'Hotspot IP';
+
+  @override
+  String get hotspotUsernameLabel => 'Felhasználónév';
+
+  @override
+  String get hotspotPasswordLabel => 'Jelszó';
+
+  @override
+  String get blockLabel => 'Tiltás';
+
+  @override
+  String get unblockLabel => 'Feloldás';
+
+  @override
+  String get multiLinkDualSimTitle =>
+      'Dual-SIM adat használata (SIM 1 & SIM 2)';
+
+  @override
+  String get multiLinkDualSimDesc =>
+      'Támogatás esetén a SIM 1 és SIM 2 is aktív marad a Wi-Fi mellett';
+
+  @override
+  String get multiLinkAutoFailoverTitle => 'Automatikus átállás';
+
+  @override
+  String get multiLinkAutoFailoverDesc =>
+      'Automatikus átirányítás hibás vagy megszakadt utak esetén';
+
+  @override
+  String get multiLinkAutoRecoveryTitle => 'Automatikus hálózat-helyreállítás';
+
+  @override
+  String get multiLinkAutoRecoveryDesc =>
+      'Helyreállt hálózatok visszavétele a várakozási idő után';
+
+  @override
+  String get dualSimDsdaTitle => 'Dual-SIM DSDA aktív';
+
+  @override
+  String get dualSimDsdaDesc =>
+      'A SIM 1 + SIM 2 egyidejű mobiladat-használata támogatott Wi-Fi mellett.';
+
+  @override
+  String get dualSimDsdsTitle => 'Dual-SIM DSDS hardver';
+
+  @override
+  String get dualSimDsdsDesc =>
+      'Az eszköz egyszerre 1 aktív adat-SIM-et támogat Wi-Fi mellett.';
+
+  @override
+  String get singleSimMultiPathTitle => 'Egy SIM / Szabványos többútvonalas';
+
+  @override
+  String get singleSimMultiPathDesc =>
+      'A Wi-Fi és az aktív mobiladat együtt is működhet.';
 }

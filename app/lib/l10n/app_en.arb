@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "spider firefox vpn",
+  "appTitle": "EvolithVPN",
   "navOverview": "Overview",
   "navAccounts": "Accounts",
   "navSettings": "Settings",
@@ -192,11 +192,15 @@
   "reasonQuotaThreshold": "Used {percent}% of its data, so the next account took over.",
   "@reasonQuotaThreshold": {
     "description": "An account set aside at the switch threshold (percent, the setting) while the next account is used.",
-    "placeholders": {"percent": {"type": "int"}}
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
   "reasonQuotaExhausted": "This month's data is used up; it is used again after the monthly reset.",
   "reasonSignInRequired": "Sign in again to use this account.",
-  "reasonSignInConfirm": "Mozilla asks to confirm the sign-in: press Sign in again (only the code is needed).",
+  "reasonSignInConfirm": "Evolith asks to confirm the sign-in: press Sign in again (only the code is needed).",
   "reasonSignInFailed": "Automatic sign-in failed ({detail}). Sign in again.",
   "@reasonSignInFailed": {
     "placeholders": {
@@ -224,7 +228,7 @@
       }
     }
   },
-  "reasonNotEntitled": "Mozilla refused this account; trying again later.",
+  "reasonNotEntitled": "Evolith refused this account; trying again later.",
   "more": "More",
   "refreshQuota": "Refresh quota",
   "remove": "Remove",
@@ -260,7 +264,7 @@
   "captchaLabel": "Characters in the image",
   "codeLabel": "Code",
   "captchaBroken": "The CAPTCHA image could not be shown.",
-  "stepEmailCode": "Mozilla emailed a code to {email}. Enter it here.",
+  "stepEmailCode": "Evolith emailed a code to {email}. Enter it here.",
   "@stepEmailCode": {
     "placeholders": {
       "email": {
@@ -269,7 +273,7 @@
     }
   },
   "stepTotp": "Enter the code from your authenticator app.",
-  "stepUnblockCode": "Mozilla finds this sign-in unusual and emailed an unblock code to {email}. Enter it here.",
+  "stepUnblockCode": "Evolith finds this sign-in unusual and emailed an unblock code to {email}. Enter it here.",
   "@stepUnblockCode": {
     "placeholders": {
       "email": {
@@ -278,7 +282,7 @@
     }
   },
   "stepCaptcha": "Type the characters in the image.",
-  "stepEmailLink": "Open the confirmation link Mozilla emailed to {email}. This continues by itself.",
+  "stepEmailLink": "Open the confirmation link Evolith emailed to {email}. This continues by itself.",
   "@stepEmailLink": {
     "placeholders": {
       "email": {
@@ -289,7 +293,7 @@
   "signInFailed": "The account was not added.",
   "signInCancelled": "Sign-in cancelled.",
   "signInNoAccount": "No Firefox Account exists for this email.",
-  "signInNoAccountHint": "Check the email, or create a free Firefox Account with it on Mozilla's site, confirm it from your inbox, then add it here.",
+  "signInNoAccountHint": "Check the email, or create a free Firefox Account with it on Evolith's site, confirm it from your inbox, then add it here.",
   "createAccountButton": "Create a Firefox Account",
   "signInWrongPassword": "Incorrect password.",
   "signInNoPassword": "This account has no password: it was made with Google or Apple sign-in. Set a password, then sign in here with it.",
@@ -298,15 +302,15 @@
   },
   "setPasswordButton": "Set a password",
   "@setPasswordButton": {
-    "description": "Button in place of Try again after signInNoPassword; opens Mozilla's page to set a password."
+    "description": "Button in place of Try again after signInNoPassword; opens Evolith's page to set a password."
   },
   "signInTooManyAttempts": "Too many attempts. Wait a while and try again.",
-  "signInUnblockRejected": "The unblock code was not accepted. Use the code from the latest email from Mozilla.",
-  "signInWrongCode": "Wrong or expired code. Use the code from the latest email from Mozilla; an older code stops working when a new one is sent.",
+  "signInUnblockRejected": "The unblock code was not accepted. Use the code from the latest email from Evolith.",
+  "signInWrongCode": "Wrong or expired code. Use the code from the latest email from Evolith; an older code stops working when a new one is sent.",
   "signInWrongTotp": "Wrong code. Enter the code the authenticator app shows now.",
   "signInTooManyCodes": "Too many wrong codes. Start the sign-in again.",
   "signInTimedOut": "The sign-in took too long. Start it again.",
-  "signInNetwork": "Mozilla could not be reached. Check your internet and try again.",
+  "signInNetwork": "Evolith could not be reached. Check your internet and try again.",
   "coreConnecting": "Connecting to the core…",
   "coreLost": "Lost the connection to the core. Retrying…",
   "cantReachCore": "Can't reach the core",
@@ -360,7 +364,7 @@
   "saved": "Saved",
   "dataFolder": "Data folder",
   "openFolder": "Open folder",
-  "unofficialNote": "Unofficial client. Not affiliated with Mozilla.",
+  "unofficialNote": "Secure, independent VPN client.",
   "closeTitle": "Close the window?",
   "closeBody": "In the tray, the VPN stays connected. Quitting turns it off.",
   "rememberChoice": "Remember my choice",
@@ -428,7 +432,7 @@
   "navServers": "Servers",
   "navLogs": "Logs",
   "realDelay": "Real delay",
-  "noticePort": "Mozilla's proxy does not connect to port {port}. Only ports 80, 443, 8080 and 8443 go through the VPN.",
+  "noticePort": "Evolith's proxy does not connect to port {port}. Only ports 80, 443, 8080 and 8443 go through the VPN.",
   "@noticePort": {
     "placeholders": {
       "port": {
@@ -451,8 +455,8 @@
   "dismiss": "Dismiss",
   "modeRecommended": "Recommended",
   "modeFastest": "Fastest",
-  "modeRecommendedHint": "Mozilla picks the location for you.",
-  "modeFastestHint": "The location with the lowest delay at each connection.",
+  "modeRecommendedHint": "Evolith picks the location for you.",
+  "modeFastestHint": "Lowest delay server.",
   "testDelay": "Test real delay",
   "testingDelay": "Testing… this can take a minute",
   "search": "Search",
@@ -476,7 +480,7 @@
       }
     }
   },
-  "noServers": "No servers yet. They appear once the core reaches Mozilla.",
+  "noServers": "No servers yet. They appear once the core reaches Evolith.",
   "levelAll": "All",
   "filter": "Filter",
   "follow": "Auto-scroll",
@@ -491,7 +495,7 @@
   "signInMethodBrowser": "Sign in with the browser",
   "signInMethodApi": "Sign in directly",
   "browserSignInBroken": "The sign-in page could not be opened.",
-  "browserSignInBlocked": "Mozilla did not complete the final step of adding the account (HTTP 406).",
+  "browserSignInBlocked": "Evolith did not complete the final step of adding the account (HTTP 406).",
   "browserSignInFallback": "Sign in with email and password",
   "backupExport": "Save a backup",
   "backupImport": "Import a backup",
@@ -570,7 +574,7 @@
       }
     }
   },
-  "portRefusedNote": "Mozilla's proxy does not connect to this port.",
+  "portRefusedNote": "Evolith's proxy does not connect to this port.",
   "sectionAdvanced": "Advanced",
   "tlsFragment": "TLS fragmentation",
   "tlsFragmentOff": "Off",
@@ -581,18 +585,18 @@
   "tlsFragmentRecord": "TLS record",
   "tlsFragmentRecordHint": "Splits the server name (SNI) across two TLS records",
   "tlsFragmentOffHint": "Normal TLS connection",
-  "sectionBypass": "If Mozilla is blocked",
+  "sectionBypass": "If Evolith is blocked",
   "sharedRelay": "Shared relay",
-  "sharedRelayHint": "Use the app's shared relays if Mozilla blocks your region. An enabled personal relay takes priority.",
+  "sharedRelayHint": "Use the app's shared relays if Evolith blocks your region. An enabled personal relay takes priority.",
   "personalRelay": "Personal relay",
   "apiRelay": "Relay server",
   "apiRelayUse": "Use the relay server",
-  "apiRelayHint": "Your own Cloudflare Worker, or relay.php on your own host.\nUsed only when Mozilla doesn't answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.",
+  "apiRelayHint": "Your own Cloudflare Worker, or relay.php on your own host.\nUsed only when Evolith doesn't answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.",
   "upstreamProxy": "Upstream proxy",
   "upstreamProxyOn": "Upstream proxy is on",
   "upstreamProxyAddress": "SOCKS5 proxy address",
   "upstreamProxyPort": "Port",
-  "upstreamProxyHint": "The connection to Mozilla goes through this proxy, for networks that block or slow Mozilla.\nIf the proxy runs on this device, leave it out of the VPN.",
+  "upstreamProxyHint": "The connection to Evolith goes through this proxy, for networks that block or slow Evolith.\nIf the proxy runs on this device, leave it out of the VPN.",
   "upstreamProxyInvalid": "Enter the proxy's address, such as 127.0.0.1.",
   "upstreamProxyInvalidPort": "Enter a port from 1 to 65535.",
   "upstreamProxyOwn": "That's this app's own proxy. Enter another one.",
@@ -656,7 +660,9 @@
   "updateRequired": "Please update to version {version}. This update is required.",
   "@updateRequired": {
     "placeholders": {
-      "version": { "type": "String" }
+      "version": {
+        "type": "String"
+      }
     }
   },
   "@updateAvailable": {
@@ -771,10 +777,10 @@
   "dataUsedTitle": "Data used",
   "bypassApps": "Per-app proxy",
   "connectRetrying": "Couldn't connect. Check your internet.",
-  "failUnreachable": "Couldn't reach Mozilla's servers. Try another internet connection.",
-  "failUpstreamProxy": "Couldn't reach Mozilla through your upstream proxy. Check that it's running.",
+  "failUnreachable": "Couldn't reach Evolith's servers. Try another internet connection.",
+  "failUpstreamProxy": "Couldn't reach Evolith through your upstream proxy. Check that it's running.",
   "failInsideVpn": "This internet already goes through a VPN. Turn it off.",
-  "failRefused": "Mozilla's server refused the connection. Try again in a few minutes.",
+  "failRefused": "Evolith's server refused the connection. Try again in a few minutes.",
   "failLocationRefused": "This country isn't open to your account. Choose another country.",
   "useRecommendedLocation": "Use the recommended location",
   "exitMismatch": "You chose {chosen}, but your IP is in {exit}.",
@@ -790,9 +796,9 @@
   },
   "failSignIn": "This account's sign-in has expired. Sign in again on the Accounts page.",
   "failQuota": "This month's data is used up. Add another account.",
-  "failNotEntitled": "Mozilla doesn't let this account use the VPN. Add another account.",
-  "failRegion": "Mozilla doesn't offer its service in your country.",
-  "failServer": "Mozilla's service has a temporary problem. The app tries again by itself.",
+  "failNotEntitled": "Evolith doesn't let this account use the VPN. Add another account.",
+  "failRegion": "Evolith doesn't offer its service in your country.",
+  "failServer": "Evolith's service has a temporary problem. The app tries again by itself.",
   "failNoAccount": "No account is ready. Open the Accounts page.",
   "failTestSite": "Connected to the server, but sites don't open. Try another country.",
   "failOther": "Couldn't connect. Try again.",
@@ -932,7 +938,7 @@
   "tunMissing": "The TUN service isn't installed.",
   "tunOutdated": "The TUN service is older than this app. Install it again to use TUN mode.",
   "tunAppOutdated": "The TUN service is newer than this app. Update the app to use TUN mode.",
-  "tunBusy": "Another copy of spider firefox vpn is using TUN mode.",
+  "tunBusy": "Another copy of EvolithVPN is using TUN mode.",
   "tunNoDriver": "The system's TUN driver isn't available. Restart the computer and try again.",
   "tunInstall": "Install",
   "tunInstallAgain": "Install again",
@@ -940,11 +946,11 @@
   "removeTunService": "Remove the TUN service",
   "removeTunServiceHint": "Removes the system service that TUN mode uses. Choosing TUN again installs it again.",
   "tunServiceRemoved": "The TUN service was removed.",
-  "tunInstallPrompt": "spider firefox vpn wants to install the service for TUN mode.",
+  "tunInstallPrompt": "EvolithVPN wants to install the service for TUN mode.",
   "@tunInstallPrompt": {
     "description": "macOS: the reason its administrator password prompt shows when the app installs the TUN mode's service."
   },
-  "tunRemovePrompt": "spider firefox vpn wants to remove the service for TUN mode.",
+  "tunRemovePrompt": "EvolithVPN wants to remove the service for TUN mode.",
   "@tunRemovePrompt": {
     "description": "macOS: the reason its administrator password prompt shows when the app removes the TUN mode's service while the service does not run."
   },
@@ -961,7 +967,7 @@
     "description": "The computer's settings section for TUN mode, after Routing."
   },
   "tunPrograms": "Programs that bypass the VPN",
-  "tunProgramsHint": "They connect directly, not through Mozilla. Only for programs that work without a VPN.",
+  "tunProgramsHint": "They connect directly, not through Evolith. Only for programs that work without a VPN.",
   "tunProgramsEmpty": "No programs yet.",
   "addProgram": "Add program",
   "programFiles": "Programs",
@@ -1025,14 +1031,335 @@
   "connRouteBlocked": "Blocked",
   "connRoutePort": "Port refused",
   "@connRoutePort": {
-    "description": "Mozilla's proxy connects to ports 80, 443, 8080, and 8443 only."
+    "description": "Evolith's proxy connects to ports 80, 443, 8080, and 8443 only."
   },
   "connRouteFailed": "Failed",
   "testRelay": "Test relay health",
   "relayTestTitle": "Relay health test",
-  "relayTestHint": "Checks only the relay. No Mozilla request or account information is sent.",
+  "relayTestHint": "Checks only the relay. No Evolith request or account information is sent.",
   "relayTestPassed": "Relay is ready",
   "relayTestFailed": "Relay health could not be confirmed",
   "relayTestCopy": "Copy report",
-  "relayTestInterrupted": "The test ended before a complete result was received."
+  "relayTestInterrupted": "The test ended before a complete result was received.",
+  "accountsGuideUnlimited": "Firefox Accounts have unlimited data at the moment.",
+  "delayFromLastTest": "From the last test",
+  "settingsNoMatch": "Nothing matches that",
+  "dataUsage": "Data usage",
+  "usageToday": "Today",
+  "usageYesterday": "Yesterday",
+  "usageNone": "Nothing used yet.",
+  "usageDown": "Download",
+  "usageUp": "Upload",
+  "usageVpn": "VPN traffic",
+  "usageDirect": "Direct traffic",
+  "usageReset": "Reset data usage",
+  "usageResetTitle": "Reset data usage",
+  "usageResetBody": "All data usage history will be deleted. This cannot be undone.",
+  "usageResetConfirm": "Reset",
+  "usageTotal": "Total",
+  "usageAll": "All",
+  "usageWeek": "Last 7 days",
+  "usageMonth": "Last 30 days",
+  "usagePage": "Page {page} of {pages}",
+  "@usagePage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "usageNewer": "Newer days",
+  "usageOlder": "Older days",
+  "delayProgress": "{done} of {total} tested",
+  "@delayProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stopDelayTest": "Stop",
+  "tlsFragmentAuto": "Automatic",
+  "tlsFragmentAutoHint": "Tries other methods if the normal connection fails.",
+  "showAppModeSwitch": "Quick VPN mode switch",
+  "autostartShowsWindow": "Show the app's window",
+  "monthlyData": "Data",
+  "appClipboardImport": "Import from Clipboard",
+  "appClipboardExport": "Export to Clipboard",
+  "appClipboardUnavailable": "Couldn't access the clipboard.",
+  "appClipboardNoMatches": "No installed apps match the package names in the clipboard.",
+  "appClipboardMerge": "Merge",
+  "appClipboardReplace": "Replace",
+  "appClipboardImportPrompt": "{count, plural, one{Found 1 installed app.} other{Found {count} installed apps.}} Add the matches to the current selection or replace it?",
+  "@appClipboardImportPrompt": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appClipboardImported": "{count, plural, one{Imported 1 app.} other{Imported {count} apps.}}",
+  "@appClipboardImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appClipboardExported": "{count, plural, one{Copied 1 package name.} other{Copied {count} package names.}}",
+  "@appClipboardExported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modeAllApps": "All apps",
+  "modeAllAppsHint": "All apps go through the VPN",
+  "modeSelectedApps": "Selected apps",
+  "modeSelectedAppsHint": "Only the selected apps",
+  "selectedAppsCount": "Selected apps  {count}",
+  "@selectedAppsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "allTrafficThroughVpn": "All of the phone's traffic goes through the VPN.",
+  "warp": "WARP",
+  "@warp": {
+    "description": "Settings section: Cloudflare's WARP as the way to Evolith."
+  },
+  "warpHint": "When your network blocks Evolith, the connection goes through Cloudflare's WARP.",
+  "@warpHint": {
+    "description": "What WARP does, under the switch."
+  },
+  "warpUnavailable": "WARP is not included in this build.",
+  "@warpUnavailable": {
+    "description": "This build has no WARP engine."
+  },
+  "warpServer": "WARP server",
+  "@warpServer": {
+    "description": "Label before the Cloudflare address WARP uses."
+  },
+  "warpSitesSee": "Sites see",
+  "@warpSitesSee": {
+    "description": "Label before the exit country's flag and name."
+  },
+  "warpLog": "WARP log",
+  "@warpLog": {
+    "description": "Expandable list of the WARP engine's log lines."
+  },
+  "warpHelped": "Connected through WARP",
+  "@warpHelped": {
+    "description": "Home page, under the location: the connection goes through WARP."
+  },
+  "warpNetwork": "Your network",
+  "@warpNetwork": {
+    "description": "Label before this network's operator, e.g. AS44244 Irancell."
+  },
+  "warpTest": "Test WARP",
+  "@warpTest": {
+    "description": "Button: send one request through WARP."
+  },
+  "warpTesting": "Testing…",
+  "@warpTesting": {
+    "description": "The WARP test is running."
+  },
+  "warpTestFailed": "Did not work",
+  "@warpTestFailed": {
+    "description": "WARP page: the WARP test failed; why is said under it."
+  },
+  "connRouteWarp": "WARP",
+  "@connRouteWarp": {
+    "description": "Connections list: a routing rule sent it through WARP alone."
+  },
+  "warpExit": "WARP's own exit",
+  "@warpExit": {
+    "description": "Label before where WARP itself comes out (its flag, data center, address)."
+  },
+  "warpLogCopy": "Copy the log",
+  "@warpLogCopy": {
+    "description": "Button: copy the WARP log."
+  },
+  "warpLogClear": "Clear the log",
+  "@warpLogClear": {
+    "description": "Button: clear the WARP log."
+  },
+  "warpPath": "Connection path",
+  "@warpPath": {
+    "description": "Title of the steps the connection takes: network, WARP, exit."
+  },
+  "warpOnlyWarnTitle": "Use WARP only?",
+  "@warpOnlyWarnTitle": {
+    "description": "Warning dialog title before turning WARP-only on."
+  },
+  "warpOnlyWarn": "Evolith won't be used, and all connections will go through WARP. Are you sure?",
+  "@warpOnlyWarn": {
+    "description": "Warning dialog text before turning WARP-only on."
+  },
+  "warpOnlyConfirm": "Turn on",
+  "@warpOnlyConfirm": {
+    "description": "Warning dialog button that turns WARP-only on."
+  },
+  "failWarp": "WARP is finding a way through. Please wait.",
+  "@failWarp": {
+    "description": "A connection through WARP failed: WARP is not up yet, or refused it."
+  },
+  "upstreamProxyTest": "Test",
+  "@upstreamProxyTest": {
+    "description": "Upstream proxy: the button that tests the proxy as the form holds it."
+  },
+  "upstreamProxyWorks": "The proxy works",
+  "@upstreamProxyWorks": {
+    "description": "Upstream proxy test: traffic came back through the proxy."
+  },
+  "upstreamProxyNoAnswer": "Nothing came back through this proxy. Check the address, the port, and the login.",
+  "@upstreamProxyNoAnswer": {
+    "description": "Upstream proxy test: nothing came back through the proxy."
+  },
+  "warpMode": "WARP mode",
+  "@warpMode": {
+    "description": "WARP settings: the choice of how WARP is used (network.warp_enabled, warp_always, warp_only)."
+  },
+  "warpModeAuto": "Automatic",
+  "warpModeAutoHint": "Connects to Evolith directly first, and through WARP if that fails.",
+  "warpModeAlways": "Always through WARP",
+  "warpModeAlwaysHint": "The connection to Evolith always goes through WARP.",
+  "warpModeOnly": "WARP only",
+  "warpModeOnlyHint": "Evolith is skipped and everything goes through WARP.",
+  "warpModeOff": "Off",
+  "warpModeOffHint": "WARP isn't used.",
+  "failWarpGaveUp": "WARP couldn't connect. Try again.",
+  "@failWarpGaveUp": {
+    "description": "Home page, after a connect through WARP was given up (the proxy is off again)."
+  },
+  "engineEvolith": "Evolith",
+  "engineElectron": "Electron",
+  "switchEngineTitle": "Switch connection mode?",
+  "switchEngineBody": "You are currently connected via {current}. Do you want to disconnect from {current} and connect via {next}?",
+  "@switchEngineBody": {
+    "placeholders": {
+      "current": { "type": "String" },
+      "next": { "type": "String" }
+    }
+  },
+  "switchEngineConfirm": "Switch & Connect",
+  "generalElectronSettings": "General Electron Settings",
+  "electronAccountTitle": "Account",
+  "electronSettingsGroup": "Electron (WARP MASQUE)",
+  "splitTunneling": "Split Tunneling",
+  "splitTunnelingHint": "Choose apps and websites that bypass the VPN",
+  "splitAppsTab": "Apps",
+  "splitWebsitesTab": "Websites",
+  "addWebsite": "Add website",
+  "addWebsiteHint": "example.com",
+  "noWebsitesBypassed": "No websites bypassed yet",
+  "infoChannel": "Information channel",
+  "joinChannel": "Join channel",
+  "navTools": "Tools",
+  "connectionToolsTitle": "Connection Tools",
+  "connectionToolsSubtitle": "Advanced tools to manage and optimize your connection",
+  "hotspotSharingTitle": "Hotspot Sharing",
+  "hotspotSharingDesc": "Share your VPN connection with devices connected to your phone hotspot",
+  "multiLinkTitle": "NexaNet Mergeing",
+  "multiLinkDesc": "Smartly combine multiple internet connections to distribute traffic",
+  "moreSettings": "More settings",
+  "toolsStatusInactive": "Inactive",
+  "toolsStatusChecking": "Checking networks",
+  "toolsStatusPreparing": "Preparing",
+  "toolsStatusActive": "Active",
+  "toolsStatusRunning": "Running",
+  "toolsStatusError": "Error",
+  "hotspotOffTitle": "Enable Hotspot First",
+  "hotspotOffBody": "To use Hotspot Sharing, first turn on your device hotspot in system settings, then enable this feature in Evolith.",
+  "hotspotOffGuide": "Hotspot Settings",
+  "understood": "Got it",
+  "vpnRequiredTitle": "VPN Not Connected",
+  "vpnRequiredBody": "To share your VPN connection, connect to an Evolith server first.",
+  "goToHome": "Go to Home",
+  "disableMultiLinkTitle": "Disable NexaNet Mergeing First",
+  "disableMultiLinkBody": "NexaNet Mergeing is currently active and only works with the Evolith engine. Disable NexaNet Mergeing first to use Electron.",
+  "goToMultiLinkSettings": "Go to NexaNet Mergeing Settings",
+  "multiLinkEvolithOnlyTitle": "Compatible with Evolith",
+  "multiLinkEvolithOnlyBody": "Switch your connection engine to Evolith first to use NexaNet Mergeing.",
+  "multiLinkSecondNetTitle": "No Second Network Found",
+  "multiLinkSecondNetBody": "NexaNet Mergeing requires at least two usable internet connections. Please enable another connection (e.g. Wi-Fi + Mobile Data).",
+  "hotspotProxySettings": "Proxy Settings",
+  "hotspotSecuritySettings": "Security & Authentication",
+  "hotspotClients": "Connected Devices",
+  "hotspotNoClients": "No active proxy clients connected",
+  "hotspotBehavior": "Service Behavior",
+  "hotspotAutoStopVpn": "Auto-stop when VPN disconnects",
+  "hotspotAutoStopHotspot": "Auto-stop when Hotspot turns off",
+  "hotspotManualProxyNote": "Non-root mode: configure the proxy IP and port below on your target device.",
+  "hotspotSocksPort": "SOCKS5 Port",
+  "hotspotHttpPort": "HTTP CONNECT Port",
+  "hotspotAuthToggle": "Require username & password",
+  "hotspotRandomCreds": "Generate random",
+  "hotspotCopyInfo": "Copy connection info",
+  "hotspotCopied": "Connection info copied",
+  "multiLinkNetworks": "Available Networks",
+  "multiLinkMode": "Distribution Mode",
+  "multiLinkModeSmart": "Smart",
+  "multiLinkModeSmartHint": "Distributes new connections based on live latency and link health",
+  "multiLinkModeBalanced": "Balanced",
+  "multiLinkModeBalancedHint": "Evenly distributes connections across selected networks",
+  "multiLinkModePriority": "Priority",
+  "multiLinkModePriorityHint": "Uses the primary network and fails over automatically if it drops",
+  "multiLinkMobileData": "Mobile Data Management",
+  "multiLinkUseMobileData": "Use Mobile Data in NexaNet Mergeing",
+  "multiLinkMobileLimit": "Mobile data limit (MB, 0 = unlimited)",
+  "multiLinkPerConnectionNote": "NexaNet Mergeing distributes independent parallel connections across active links (single-stream transfers use one link).",
+  "pressBackAgainToExit": "Press back again to exit",
+  "userAccountSection": "User Account",
+  "accountCardTitle": "Account",
+  "setTokenLabel": "Set Token",
+  "buyTokenLabel": "Buy Token",
+  "changeTokenLabel": "Change Token",
+  "tokenIdLabel": "Token ID",
+  "remainingTimeLabel": "Remaining Time",
+  "timeLabel": "Time",
+  "daysUnit": "Days",
+  "unlimitedLabel": "Unlimited",
+  "proUpgradeTitle": "Pro Subscription Required",
+  "proUpgradeBody": "To unlock all premium servers, Electron mode, and NexaNet Mergeing, please activate a Pro token in Settings.",
+  "goToSettingsLabel": "Go to Settings",
+  "modeViewOnlyNotice": "This connection mode is currently set to view-only by the administrator.",
+  "setTokenIdTitle": "Set Token ID",
+  "submitLabel": "Submit",
+  "changeTokenConfirmTitle": "Change Token?",
+  "changeTokenConfirmBody": "Are you sure you want to replace your active token?",
+  "confirmLabel": "Confirm",
+  "tokenNotFoundError": "The Desired Token Was Not Found / Check The Token Code",
+  "tokenExpiredError": "This Token Has Expired",
+  "tokenDisabledError": "This Token Is Disabled",
+  "tokenNetworkError": "Connection error — please check your internet and try again",
+  "chooseLanguageTitle": "Choose Language",
+  "chooseLanguageSubtitle": "Select your preferred language for Evolith VPN",
+  "continueLabel": "Continue",
+  "hotspotIpLabel": "Hotspot IP",
+  "hotspotUsernameLabel": "Username",
+  "hotspotPasswordLabel": "Password",
+  "blockLabel": "Block",
+  "unblockLabel": "Unblock",
+  "multiLinkDualSimTitle": "Use Dual-SIM Data (SIM 1 & SIM 2)",
+  "multiLinkDualSimDesc": "Keep both SIM 1 and SIM 2 active alongside Wi-Fi when supported",
+  "multiLinkAutoFailoverTitle": "Automatic Failover",
+  "multiLinkAutoFailoverDesc": "Automatically route around failing or disconnected paths",
+  "multiLinkAutoRecoveryTitle": "Auto Network Recovery",
+  "multiLinkAutoRecoveryDesc": "Re-admit recovered networks after cooldown",
+  "dualSimDsdaTitle": "Dual-SIM DSDA Active",
+  "dualSimDsdaDesc": "Concurrent mobile data across SIM 1 + SIM 2 is supported alongside Wi-Fi.",
+  "dualSimDsdsTitle": "Dual-SIM DSDS Hardware",
+  "dualSimDsdsDesc": "Device hardware supports 1 active mobile data SIM at a time alongside Wi-Fi.",
+  "singleSimMultiPathTitle": "Single-SIM / Standard Multi-Path",
+  "singleSimMultiPathDesc": "Wi-Fi + active Mobile Data can operate concurrently when both are enabled."
 }

@@ -21,6 +21,8 @@ import (
 	"sync/atomic"
 	"syscall"
 	"time"
+
+	"github.com/armanlife/arman-vpn-client/core/internal/multilink"
 )
 
 // tunState is the running TUN adapter.
@@ -210,14 +212,57 @@ func ownKey(address string) string {
 	return strings.ToLower(address)
 }
 
-// DialContext connects with Dialer(0).
+// DialContext connects with Dialer(0), distributing across Multi-Link physical
+// interfaces when Multi-Link is enabled.
 func DialContext(ctx context.Context, network, address string) (net.Conn, error) {
+	if multilink.Enabled() && !isLocalhostAddress(address) {
+		if linkID, localIP, ok := multilink.PickLink(); ok {
+			d := Dialer(0)
+			if localIP != "" {
+				if ip := net.ParseIP(localIP); ip != nil {
+					if strings.HasPrefix(network, "udp") {
+						d.LocalAddr = &net.UDPAddr{IP: ip}
+					} else {
+						d.LocalAddr = &net.TCPAddr{IP: ip}
+					}
+				}
+			}
+			origCtrl := d.Control
+			d.Control = func(nw, addr string, c syscall.RawConn) error {
+				if origCtrl != nil {
+					if err := origCtrl(nw, addr, c); err != nil {
+						return err
+					}
+				}
+				return multilink.BindRawConn(c, linkID)
+			}
+			started := time.Now()
+			conn, err := d.DialContext(ctx, network, address)
+			if err == nil {
+				multilink.RecordSuccess(linkID, time.Since(started))
+				return multilink.WrapConn(conn, linkID), nil
+			}
+			multilink.RecordFailure(linkID)
+		}
+	}
 	return Dialer(0).DialContext(ctx, network, address)
+}
+
+func isLocalhostAddress(address string) bool {
+	if ap, err := netip.ParseAddrPort(address); err == nil {
+		a := ap.Addr().Unmap()
+		return a.IsLoopback() || local(a)
+	}
+	host, _, err := net.SplitHostPort(address)
+	return err == nil && isLocalhost(host)
 }
 
 // LookupNetIP resolves host as the system's resolver does; while a TUN
 // runs, by asking the physical network's DNS servers.
 func LookupNetIP(ctx context.Context, host string) ([]netip.Addr, error) {
+	if isLocalhost(host) {
+		return []netip.Addr{netip.MustParseAddr("127.0.0.1"), netip.IPv6Loopback()}, nil
+	}
 	r := net.DefaultResolver
 	if current.Load() != nil {
 		r = physicalResolver
@@ -263,4 +308,14 @@ func dialDNS(ctx context.Context, network, _ string) (net.Conn, error) {
 	server := servers[int(dnsTurn.Add(1))%len(servers)]
 	d := net.Dialer{Control: Control}
 	return d.DialContext(ctx, network, server.String())
+}
+
+// isLocalhost reports whether host is localhost or a name under it, which
+// is this computer and is never asked of a DNS server (RFC 6761, 6.3), as
+// the system's own resolver does too: Go's resolver reads the hosts file,
+// where Windows leaves localhost out, and then asks the network's DNS
+// servers, some of which answer that there is no such name.
+func isLocalhost(host string) bool {
+	host = strings.ToLower(strings.TrimSuffix(host, "."))
+	return host == "localhost" || strings.HasSuffix(host, ".localhost")
 }

@@ -45,6 +45,15 @@ if [[ ! -d "$APP_PATH" ]]; then
   exit 1
 fi
 
+if [[ ! -d "$APP_PATH/PlugIns/PacketTunnel.appex" ]]; then
+  echo "Error: the PacketTunnel extension is missing from $APP_PATH/PlugIns." >&2
+  exit 1
+fi
+if [[ ! -d "$APP_PATH/Frameworks/Core.framework" ]]; then
+  echo "Error: Core.framework is missing from $APP_PATH/Frameworks." >&2
+  exit 1
+fi
+
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 mkdir -p "$WORK_DIR/Payload"

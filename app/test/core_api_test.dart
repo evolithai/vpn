@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arman_vpn/core/core_api.dart';
+import 'package:evolith_vpn/core/core_api.dart';
 
 void main() {
   group('CoreApi', () {
@@ -322,7 +322,7 @@ void main() {
       );
       expect(
         dir(os: 'linux', env: {'HOME': '/home/u'}),
-        '/home/u/.local/share/arman-vpn',
+        '/home/u/.local/share/evolith-vpn',
       );
     });
 
@@ -342,7 +342,7 @@ void main() {
       final sep = Platform.pathSeparator;
       for (final names in [
         ['Firefox VPN Client', 'Arman VPN'],
-        ['firefox-vpn-client', 'arman-vpn'],
+        ['firefox-vpn-client', 'evolith-vpn'],
       ]) {
         final base = Directory.systemTemp.createTempSync('legacy');
         addTearDown(() => base.deleteSync(recursive: true));

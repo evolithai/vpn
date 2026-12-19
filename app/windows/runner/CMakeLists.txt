@@ -8,6 +8,7 @@ project(runner LANGUAGES CXX)
 # Any new source files that you add to the application should be added here.
 add_executable(${BINARY_NAME} WIN32
   "desktop_bridge.cpp"
+  "usque_pipe_bridge.cpp"
   "legacy.cpp"
   "flutter_window.cpp"
   "gpu.cpp"

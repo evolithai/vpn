@@ -8,6 +8,7 @@ import '../core/core_controller.dart';
 import '../core/updates.dart';
 import '../l10n/app_localizations.dart';
 import '../platform.dart';
+import 'uicons.dart';
 import 'widgets.dart';
 
 /// The versions, the update check, the source link, and the data folder.
@@ -91,8 +92,16 @@ class _AboutPageState extends State<AboutPage> {
         Panel(
           child: Column(
             children: [
-              const AppLogo(size: 72),
-              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Image.asset(
+                  'assets/logo.png',
+                  width: 68,
+                  height: 68,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              const SizedBox(height: 12),
               Text(l.appTitle, style: theme.textTheme.titleLarge),
               const SizedBox(height: 4),
               Text(l.unofficialNote, style: muted, textAlign: TextAlign.center),
@@ -137,35 +146,34 @@ class _AboutPageState extends State<AboutPage> {
                   _UpdateAction(core: widget.core, release: release),
                 ],
               ],
-              if (Platform.isAndroid) ...[
-                const Divider(height: 24),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l.webDashboard,
-                            style: theme.textTheme.titleSmall,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(l.webDashboardHint, style: muted),
-                        ],
+              const Divider(height: 24),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l.infoChannel,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                  ),
+                  FilledButton.icon(
+                    onPressed: () => runShowingErrors(
+                      context,
+                      () => openUrl('https://t.me/evolithvpn'),
+                    ),
+                    icon: UIcon(UIcons.send, size: 15, color: Colors.white),
+                    label: Text(l.joinChannel),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
                       ),
                     ),
-                    OutlinedButton.icon(
-                      onPressed: () => runShowingErrors(
-                        context,
-                        () async =>
-                            openUrl('${await widget.core.dashboardLink()}'),
-                      ),
-                      icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                      label: Text(l.webDashboardOpen),
-                    ),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
               // The data folder: not on a phone, where it is the app's
               // private storage, which nobody can open.
               if (!Platform.isAndroid &&

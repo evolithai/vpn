@@ -4,24 +4,24 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arman_vpn/app_info.dart';
-import 'package:arman_vpn/app_settings.dart';
-import 'package:arman_vpn/core/core_api.dart';
-import 'package:arman_vpn/core/core_controller.dart';
-import 'package:arman_vpn/core/models.dart';
-import 'package:arman_vpn/core/relay_test.dart';
-import 'package:arman_vpn/core/tun_service.dart';
-import 'package:arman_vpn/core/updates.dart';
-import 'package:arman_vpn/core/announcements.dart';
-import 'package:arman_vpn/core/android_core.dart';
-import 'package:arman_vpn/desktop/close_dialog.dart';
-import 'package:arman_vpn/l10n/app_localizations.dart';
-import 'package:arman_vpn/ui/app.dart';
-import 'package:arman_vpn/ui/pill_nav.dart';
-import 'package:arman_vpn/ui/settings_page.dart'
+import 'package:evolith_vpn/app_info.dart';
+import 'package:evolith_vpn/app_settings.dart';
+import 'package:evolith_vpn/core/core_api.dart';
+import 'package:evolith_vpn/core/core_controller.dart';
+import 'package:evolith_vpn/core/models.dart';
+import 'package:evolith_vpn/core/relay_test.dart';
+import 'package:evolith_vpn/core/tun_service.dart';
+import 'package:evolith_vpn/core/updates.dart';
+import 'package:evolith_vpn/core/announcements.dart';
+import 'package:evolith_vpn/core/android_core.dart';
+import 'package:evolith_vpn/desktop/close_dialog.dart';
+import 'package:evolith_vpn/l10n/app_localizations.dart';
+import 'package:evolith_vpn/ui/app.dart';
+import 'package:evolith_vpn/ui/pill_nav.dart';
+import 'package:evolith_vpn/ui/settings_page.dart'
     show SettingsGroup, pickProgramFile;
-import 'package:arman_vpn/ui/signin_dialog.dart';
-import 'package:arman_vpn/ui/widgets.dart';
+import 'package:evolith_vpn/ui/signin_dialog.dart';
+import 'package:evolith_vpn/ui/widgets.dart';
 
 Map<String, Object?> _account(
   String id,

@@ -73,6 +73,18 @@ class DesktopBridge {
 
   static const _channel = MethodChannel('app/desktop');
 
+  static Future<void> startDrag() =>
+      _channel.invokeMethod<void>('windowDrag').catchError((_) {});
+
+  static Future<void> minimizeWindow() =>
+      _channel.invokeMethod<void>('windowMinimize').catchError((_) {});
+
+  static Future<void> toggleMaximizeWindow() =>
+      _channel.invokeMethod<void>('windowMaximize').catchError((_) {});
+
+  static Future<void> closeWindow() =>
+      _channel.invokeMethod<void>('windowClose').catchError((_) {});
+
   final void Function() onCloseRequested;
   final void Function() onTrayClicked;
   final void Function(int id) onTrayMenu;

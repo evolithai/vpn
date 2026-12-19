@@ -10,7 +10,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'spider firefox vpn';
+  String get appTitle => 'EvolithVPN';
 
   @override
   String get navOverview => '概览';
@@ -226,7 +226,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reasonSignInRequired => '请重新登录以使用此账户。';
 
   @override
-  String get reasonSignInConfirm => 'Mozilla 要求确认登录：请点“重新登录”（只需验证码）。';
+  String get reasonSignInConfirm => 'Evolith 要求确认登录：请点“重新登录”（只需验证码）。';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -244,7 +244,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get reasonNotEntitled => 'Mozilla 拒绝了此账户；稍后会重试。';
+  String get reasonNotEntitled => 'Evolith 拒绝了此账户；稍后会重试。';
 
   @override
   String get more => '更多';
@@ -334,7 +334,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'Mozilla 已向 $email 发送验证码，请在此输入。';
+    return 'Evolith 已向 $email 发送验证码，请在此输入。';
   }
 
   @override
@@ -342,7 +342,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'Mozilla 检测到此次登录异常，已向 $email 发送解锁码，请在此输入。';
+    return 'Evolith 检测到此次登录异常，已向 $email 发送解锁码，请在此输入。';
   }
 
   @override
@@ -350,7 +350,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return '请打开 Mozilla 发送到 $email 的确认链接，确认后将自动继续。';
+    return '请打开 Evolith 发送到 $email 的确认链接，确认后将自动继续。';
   }
 
   @override
@@ -364,7 +364,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get signInNoAccountHint =>
-      '请检查邮箱地址，或用它在 Mozilla 网站免费创建一个 Firefox 账户，在邮箱中确认后再在此添加。';
+      '请检查邮箱地址，或用它在 Evolith 网站免费创建一个 Firefox 账户，在邮箱中确认后再在此添加。';
 
   @override
   String get createAccountButton => '创建 Firefox 账户';
@@ -383,11 +383,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get signInTooManyAttempts => '尝试次数过多。请稍候再试。';
 
   @override
-  String get signInUnblockRejected => '解锁码未被接受。请使用 Mozilla 最新邮件中的验证码。';
+  String get signInUnblockRejected => '解锁码未被接受。请使用 Evolith 最新邮件中的验证码。';
 
   @override
   String get signInWrongCode =>
-      '验证码错误或已过期。请使用 Mozilla 最新邮件中的验证码；发送新验证码后，旧的即失效。';
+      '验证码错误或已过期。请使用 Evolith 最新邮件中的验证码；发送新验证码后，旧的即失效。';
 
   @override
   String get signInWrongTotp => '验证码错误。请输入身份验证器应用当前显示的验证码。';
@@ -399,7 +399,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get signInTimedOut => '登录耗时过长。请重新开始。';
 
   @override
-  String get signInNetwork => '无法连接 Mozilla。请检查网络后重试。';
+  String get signInNetwork => '无法连接 Evolith。请检查网络后重试。';
 
   @override
   String get coreConnecting => '正在连接核心…';
@@ -523,7 +523,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get openFolder => '打开文件夹';
 
   @override
-  String get unofficialNote => '非官方客户端，与 Mozilla 无关。';
+  String get unofficialNote => '非官方客户端，与 Evolith 无关。';
 
   @override
   String get closeTitle => '关闭窗口？';
@@ -633,7 +633,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'Mozilla 代理不支持端口 $port，只有 80、443、8080 和 8443 端口可以走 VPN。';
+    return 'Evolith 代理不支持端口 $port，只有 80、443、8080 和 8443 端口可以走 VPN。';
   }
 
   @override
@@ -654,7 +654,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeFastest => '最快';
 
   @override
-  String get modeRecommendedHint => '由 Mozilla 为你选择节点。';
+  String get modeRecommendedHint => '由 Evolith 为你选择节点。';
 
   @override
   String get modeFastestHint => '每次连接时自动选择延迟最低的节点。';
@@ -682,7 +682,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get noServers => '暂无服务器。核心连接到 Mozilla 后即会显示。';
+  String get noServers => '暂无服务器。核心连接到 Evolith 后即会显示。';
 
   @override
   String get levelAll => '全部';
@@ -727,7 +727,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get browserSignInBroken => '无法打开登录页面。';
 
   @override
-  String get browserSignInBlocked => 'Mozilla 未能完成添加账号的最后一步（HTTP 406）。';
+  String get browserSignInBlocked => 'Evolith 未能完成添加账号的最后一步（HTTP 406）。';
 
   @override
   String get browserSignInFallback => '使用邮箱和密码登录';
@@ -895,7 +895,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get portRefusedNote => 'Mozilla 代理不支持此端口。';
+  String get portRefusedNote => 'Evolith 代理不支持此端口。';
 
   @override
   String get sectionAdvanced => '高级';
@@ -928,13 +928,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tlsFragmentOffHint => '普通 TLS 连接';
 
   @override
-  String get sectionBypass => '如果 Mozilla 被封锁';
+  String get sectionBypass => '如果 Evolith 被封锁';
 
   @override
   String get sharedRelay => '共享中继';
 
   @override
-  String get sharedRelayHint => '如果 Mozilla 屏蔽了你所在的地区，则使用应用的共享中继。已启用的个人中继优先。';
+  String get sharedRelayHint => '如果 Evolith 屏蔽了你所在的地区，则使用应用的共享中继。已启用的个人中继优先。';
 
   @override
   String get personalRelay => '个人中继';
@@ -947,7 +947,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get apiRelayHint =>
-      '你自己的 Cloudflare Worker，或你自己主机上的 relay.php。\n仅在 Mozilla 无法直接应答时使用：登录、账户和服务器列表经过它，VPN 流量不经过。';
+      '你自己的 Cloudflare Worker，或你自己主机上的 relay.php。\n仅在 Evolith 无法直接应答时使用：登录、账户和服务器列表经过它，VPN 流量不经过。';
 
   @override
   String get upstreamProxy => '上游代理';
@@ -963,7 +963,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get upstreamProxyHint =>
-      '与 Mozilla 的连接通过此代理，适用于封锁或限速 Mozilla 的网络。\n如果代理运行在本设备上，请将其排除在 VPN 之外。';
+      '与 Evolith 的连接通过此代理，适用于封锁或限速 Evolith 的网络。\n如果代理运行在本设备上，请将其排除在 VPN 之外。';
 
   @override
   String get upstreamProxyInvalid => '请输入代理地址，例如 127.0.0.1。';
@@ -1213,16 +1213,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectRetrying => '无法连接。请检查网络。';
 
   @override
-  String get failUnreachable => '无法连接到 Mozilla 的服务器。请尝试其他网络。';
+  String get failUnreachable => '无法连接到 Evolith 的服务器。请尝试其他网络。';
 
   @override
-  String get failUpstreamProxy => '无法通过上游代理连接到 Mozilla。请检查代理是否正在运行。';
+  String get failUpstreamProxy => '无法通过上游代理连接到 Evolith。请检查代理是否正在运行。';
 
   @override
   String get failInsideVpn => '此网络已经通过 VPN。请将其关闭。';
 
   @override
-  String get failRefused => 'Mozilla 服务器拒绝了连接。请几分钟后再试。';
+  String get failRefused => 'Evolith 服务器拒绝了连接。请几分钟后再试。';
 
   @override
   String get failLocationRefused => '这个国家不对你的账户开放。请选择其他国家。';
@@ -1242,13 +1242,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get failQuota => '本月流量已用完。请添加另一个账户。';
 
   @override
-  String get failNotEntitled => 'Mozilla 不允许此账户使用 VPN。请添加另一个账户。';
+  String get failNotEntitled => 'Evolith 不允许此账户使用 VPN。请添加另一个账户。';
 
   @override
-  String get failRegion => 'Mozilla 不在你所在的国家提供服务。';
+  String get failRegion => 'Evolith 不在你所在的国家提供服务。';
 
   @override
-  String get failServer => 'Mozilla 服务暂时出现问题。应用会自动重试。';
+  String get failServer => 'Evolith 服务暂时出现问题。应用会自动重试。';
 
   @override
   String get failNoAccount => '没有可用的账户。请打开“账户”页。';
@@ -1459,7 +1459,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tunAppOutdated => 'TUN 服务比此应用新。请更新应用以使用 TUN 模式。';
 
   @override
-  String get tunBusy => '另一个 spider firefox vpn 副本正在使用 TUN 模式。';
+  String get tunBusy => '另一个 EvolithVPN 副本正在使用 TUN 模式。';
 
   @override
   String get tunNoDriver => '系统的 TUN 驱动不可用。请重启电脑后重试。';
@@ -1483,10 +1483,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tunServiceRemoved => '已移除 TUN 服务。';
 
   @override
-  String get tunInstallPrompt => 'spider firefox vpn 想要安装 TUN 模式的服务。';
+  String get tunInstallPrompt => 'EvolithVPN 想要安装 TUN 模式的服务。';
 
   @override
-  String get tunRemovePrompt => 'spider firefox vpn 想要移除 TUN 模式的服务。';
+  String get tunRemovePrompt => 'EvolithVPN 想要移除 TUN 模式的服务。';
 
   @override
   String tunRemoveFailed(String error) {
@@ -1500,7 +1500,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tunPrograms => '绕过 VPN 的程序';
 
   @override
-  String get tunProgramsHint => '它们直连，不经过 Mozilla。仅适用于不用 VPN 也能正常工作的程序。';
+  String get tunProgramsHint => '它们直连，不经过 Evolith。仅适用于不用 VPN 也能正常工作的程序。';
 
   @override
   String get tunProgramsEmpty => '还没有程序。';
@@ -1610,7 +1610,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get relayTestTitle => '中继状态测试';
 
   @override
-  String get relayTestHint => '仅检查中继，不向 Mozilla 发送请求或账户信息。';
+  String get relayTestHint => '仅检查中继，不向 Evolith 发送请求或账户信息。';
 
   @override
   String get relayTestPassed => '中继已就绪';
@@ -1623,6 +1623,613 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get relayTestInterrupted => '测试在收到完整结果前结束。';
+
+  @override
+  String get accountsGuideUnlimited => 'Firefox 账户目前流量不限量。';
+
+  @override
+  String get delayFromLastTest => '来自上次测试';
+
+  @override
+  String get settingsNoMatch => '没有匹配结果';
+
+  @override
+  String get dataUsage => '流量统计';
+
+  @override
+  String get usageToday => '今天';
+
+  @override
+  String get usageYesterday => '昨天';
+
+  @override
+  String get usageNone => '尚无使用记录。';
+
+  @override
+  String get usageDown => '下载';
+
+  @override
+  String get usageUp => '上传';
+
+  @override
+  String get usageVpn => 'VPN 流量';
+
+  @override
+  String get usageDirect => '直连流量';
+
+  @override
+  String get usageReset => '重置流量统计';
+
+  @override
+  String get usageResetTitle => '重置流量统计';
+
+  @override
+  String get usageResetBody => '所有日期的流量统计都将被删除，且无法恢复。';
+
+  @override
+  String get usageResetConfirm => '重置';
+
+  @override
+  String get usageTotal => '合计';
+
+  @override
+  String get usageAll => '全部';
+
+  @override
+  String get usageWeek => '最近 7 天';
+
+  @override
+  String get usageMonth => '最近 30 天';
+
+  @override
+  String usagePage(int page, int pages) {
+    return '第 $page 页，共 $pages 页';
+  }
+
+  @override
+  String get usageNewer => '较新的日期';
+
+  @override
+  String get usageOlder => '较早的日期';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '已测试 $done/$total';
+  }
+
+  @override
+  String get stopDelayTest => '停止';
+
+  @override
+  String get tlsFragmentAuto => '自动';
+
+  @override
+  String get tlsFragmentAutoHint => '如果常规连接失败，则尝试其他方法。';
+
+  @override
+  String get showAppModeSwitch => '快速切换 VPN 模式';
+
+  @override
+  String get autostartShowsWindow => '显示应用窗口';
+
+  @override
+  String get monthlyData => '流量';
+
+  @override
+  String get appClipboardImport => '从剪贴板导入';
+
+  @override
+  String get appClipboardExport => '导出到剪贴板';
+
+  @override
+  String get appClipboardUnavailable => '无法访问剪贴板。';
+
+  @override
+  String get appClipboardNoMatches => '剪贴板中的包名与任何已安装的应用都不匹配。';
+
+  @override
+  String get appClipboardMerge => '合并';
+
+  @override
+  String get appClipboardReplace => '替换';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '找到 $count 个匹配的已安装应用。要将它们添加到当前选择，还是替换当前选择？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已导入 $count 个应用。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已复制 $count 个包名。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => '所有应用';
+
+  @override
+  String get modeAllAppsHint => '所有应用都经过 VPN';
+
+  @override
+  String get modeSelectedApps => '选定的应用';
+
+  @override
+  String get modeSelectedAppsHint => '仅选定的应用';
+
+  @override
+  String selectedAppsCount(String count) {
+    return '选定的应用  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => '手机的所有流量都经过 VPN。';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint => '当您的网络屏蔽 Evolith 时，连接将经由 Cloudflare 的 WARP。';
+
+  @override
+  String get warpUnavailable => '此版本不包含 WARP。';
+
+  @override
+  String get warpServer => 'WARP 服务器';
+
+  @override
+  String get warpSitesSee => '网站看到的';
+
+  @override
+  String get warpLog => 'WARP 日志';
+
+  @override
+  String get warpHelped => '已通过 WARP 连接';
+
+  @override
+  String get warpNetwork => '您的网络';
+
+  @override
+  String get warpTest => '测试 WARP';
+
+  @override
+  String get warpTesting => '正在测试…';
+
+  @override
+  String get warpTestFailed => '不可用';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'WARP 自身的出口';
+
+  @override
+  String get warpLogCopy => '复制日志';
+
+  @override
+  String get warpLogClear => '清除日志';
+
+  @override
+  String get warpPath => '连接路径';
+
+  @override
+  String get warpOnlyWarnTitle => '仅使用 WARP？';
+
+  @override
+  String get warpOnlyWarn => '将不使用 Evolith，所有连接都经过 WARP。确定吗？';
+
+  @override
+  String get warpOnlyConfirm => '开启';
+
+  @override
+  String get failWarp => 'WARP 正在寻找连接途径。请稍候。';
+
+  @override
+  String get upstreamProxyTest => '测试';
+
+  @override
+  String get upstreamProxyWorks => '代理可用';
+
+  @override
+  String get upstreamProxyNoAnswer => '通过此代理没有收到任何回应。请检查地址、端口和登录信息。';
+
+  @override
+  String get warpMode => 'WARP 模式';
+
+  @override
+  String get warpModeAuto => '自动';
+
+  @override
+  String get warpModeAutoHint => '先直接连接 Evolith，不行再通过 WARP。';
+
+  @override
+  String get warpModeAlways => '始终通过 WARP';
+
+  @override
+  String get warpModeAlwaysHint => '与 Evolith 的连接始终经过 WARP。';
+
+  @override
+  String get warpModeOnly => '仅 WARP';
+
+  @override
+  String get warpModeOnlyHint => '跳过 Evolith，所有流量都经过 WARP。';
+
+  @override
+  String get warpModeOff => '关闭';
+
+  @override
+  String get warpModeOffHint => '不使用 WARP。';
+
+  @override
+  String get failWarpGaveUp => 'WARP 无法连接。请重试。';
+
+  @override
+  String get engineEvolith => 'Evolith';
+
+  @override
+  String get engineElectron => 'Electron';
+
+  @override
+  String get switchEngineTitle => '切换连接模式？';
+
+  @override
+  String switchEngineBody(String current, String next) {
+    return '您当前通过 $current 连接。是否断开 $current 并改用 $next 连接？';
+  }
+
+  @override
+  String get switchEngineConfirm => '切换并连接';
+
+  @override
+  String get generalElectronSettings => 'Electron 常规设置';
+
+  @override
+  String get electronAccountTitle => '账户';
+
+  @override
+  String get electronSettingsGroup => 'Electron (WARP MASQUE)';
+
+  @override
+  String get splitTunneling => '分流隧道';
+
+  @override
+  String get splitTunnelingHint => '选择绕过 VPN 的应用和网站';
+
+  @override
+  String get splitAppsTab => '应用';
+
+  @override
+  String get splitWebsitesTab => '网站';
+
+  @override
+  String get addWebsite => '添加网站';
+
+  @override
+  String get addWebsiteHint => 'example.com';
+
+  @override
+  String get noWebsitesBypassed => '暂无绕过的网站';
+
+  @override
+  String get infoChannel => '信息频道';
+
+  @override
+  String get joinChannel => '加入频道';
+
+  @override
+  String get navTools => '工具';
+
+  @override
+  String get connectionToolsTitle => '连接工具';
+
+  @override
+  String get connectionToolsSubtitle => '用于管理和优化连接的高级工具';
+
+  @override
+  String get hotspotSharingTitle => '热点共享';
+
+  @override
+  String get hotspotSharingDesc => '与连接到手机热点的设备共享您的 VPN 连接';
+
+  @override
+  String get multiLinkTitle => 'NexaNet Mergeing';
+
+  @override
+  String get multiLinkDesc => '智能合并多个网络连接以分发流量';
+
+  @override
+  String get moreSettings => '更多设置';
+
+  @override
+  String get toolsStatusInactive => '未启用';
+
+  @override
+  String get toolsStatusChecking => '正在检测网络';
+
+  @override
+  String get toolsStatusPreparing => '准备中';
+
+  @override
+  String get toolsStatusActive => '已启用';
+
+  @override
+  String get toolsStatusRunning => '运行中';
+
+  @override
+  String get toolsStatusError => '错误';
+
+  @override
+  String get hotspotOffTitle => '请先开启热点';
+
+  @override
+  String get hotspotOffBody => '要使用热点共享，请先在系统设置中开启设备热点，再在 Evolith 中启用此功能。';
+
+  @override
+  String get hotspotOffGuide => '热点设置';
+
+  @override
+  String get understood => '知道了';
+
+  @override
+  String get vpnRequiredTitle => 'VPN 未连接';
+
+  @override
+  String get vpnRequiredBody => '要共享 VPN 连接，请先连接到 Evolith 服务器。';
+
+  @override
+  String get goToHome => '前往首页';
+
+  @override
+  String get disableMultiLinkTitle => '请先关闭 NexaNet Mergeing';
+
+  @override
+  String get disableMultiLinkBody =>
+      'NexaNet Mergeing 当前处于激活状态且仅支持 Evolith 引擎。请先关闭它以使用 Electron。';
+
+  @override
+  String get goToMultiLinkSettings => 'NexaNet Mergeing 设置';
+
+  @override
+  String get multiLinkEvolithOnlyTitle => '仅兼容 Evolith';
+
+  @override
+  String get multiLinkEvolithOnlyBody =>
+      '请先将连接引擎切换为 Evolith 以使用 NexaNet Mergeing。';
+
+  @override
+  String get multiLinkSecondNetTitle => '未找到第二个网络';
+
+  @override
+  String get multiLinkSecondNetBody =>
+      'NexaNet Mergeing 至少需要两个可用的网络连接（例如 Wi-Fi + 移动数据）。';
+
+  @override
+  String get hotspotProxySettings => '代理设置';
+
+  @override
+  String get hotspotSecuritySettings => '安全与认证';
+
+  @override
+  String get hotspotClients => '已连接设备';
+
+  @override
+  String get hotspotNoClients => '暂无已连接的代理客户端';
+
+  @override
+  String get hotspotBehavior => '服务行为';
+
+  @override
+  String get hotspotAutoStopVpn => 'VPN 断开时自动停止';
+
+  @override
+  String get hotspotAutoStopHotspot => '热点关闭时自动停止';
+
+  @override
+  String get hotspotManualProxyNote => '免 Root 模式：请在目标设备上配置下方的代理 IP 和端口。';
+
+  @override
+  String get hotspotSocksPort => 'SOCKS5 端口';
+
+  @override
+  String get hotspotHttpPort => 'HTTP CONNECT 端口';
+
+  @override
+  String get hotspotAuthToggle => '需要用户名和密码';
+
+  @override
+  String get hotspotRandomCreds => '随机生成';
+
+  @override
+  String get hotspotCopyInfo => '复制连接信息';
+
+  @override
+  String get hotspotCopied => '已复制连接信息';
+
+  @override
+  String get multiLinkNetworks => '可用网络';
+
+  @override
+  String get multiLinkMode => '分发模式';
+
+  @override
+  String get multiLinkModeSmart => '智能';
+
+  @override
+  String get multiLinkModeSmartHint => '根据实时延迟和链路状态分发新连接';
+
+  @override
+  String get multiLinkModeBalanced => '均衡';
+
+  @override
+  String get multiLinkModeBalancedHint => '在所选网络间均匀分发连接';
+
+  @override
+  String get multiLinkModePriority => '优先';
+
+  @override
+  String get multiLinkModePriorityHint => '使用主网络，断线时自动切换';
+
+  @override
+  String get multiLinkMobileData => '移动数据管理';
+
+  @override
+  String get multiLinkUseMobileData => '在 NexaNet Mergeing 中使用移动数据';
+
+  @override
+  String get multiLinkMobileLimit => '移动数据上限 (MB, 0 = 不限)';
+
+  @override
+  String get multiLinkPerConnectionNote =>
+      'NexaNet Mergeing 会将独立的并行连接分发到各个活动链路。';
+
+  @override
+  String get pressBackAgainToExit => '再按一次返回键退出';
+
+  @override
+  String get userAccountSection => '用户账户';
+
+  @override
+  String get accountCardTitle => '账户';
+
+  @override
+  String get setTokenLabel => '设置令牌';
+
+  @override
+  String get buyTokenLabel => '购买令牌';
+
+  @override
+  String get changeTokenLabel => '更换令牌';
+
+  @override
+  String get tokenIdLabel => '令牌 ID';
+
+  @override
+  String get remainingTimeLabel => '剩余时间';
+
+  @override
+  String get timeLabel => '时间';
+
+  @override
+  String get daysUnit => '天';
+
+  @override
+  String get unlimitedLabel => '无限';
+
+  @override
+  String get proUpgradeTitle => '需要 Pro 订阅';
+
+  @override
+  String get proUpgradeBody =>
+      '如需解锁全部服务器、Electron 模式和 NexaNet Mergeing，请在设置中激活 Pro 令牌。';
+
+  @override
+  String get goToSettingsLabel => '前往设置';
+
+  @override
+  String get modeViewOnlyNotice => '此连接模式当前已被管理员设为仅查看。';
+
+  @override
+  String get setTokenIdTitle => '设置令牌 ID';
+
+  @override
+  String get submitLabel => '提交';
+
+  @override
+  String get changeTokenConfirmTitle => '更换令牌？';
+
+  @override
+  String get changeTokenConfirmBody => '确定要替换当前正在使用的令牌吗？';
+
+  @override
+  String get confirmLabel => '确认';
+
+  @override
+  String get tokenNotFoundError => '未找到该令牌 / 请检查令牌代码';
+
+  @override
+  String get tokenExpiredError => '此令牌已过期';
+
+  @override
+  String get tokenDisabledError => '此令牌已被禁用';
+
+  @override
+  String get tokenNetworkError => '连接错误 — 请检查网络后重试';
+
+  @override
+  String get chooseLanguageTitle => '选择语言';
+
+  @override
+  String get chooseLanguageSubtitle => '请选择您偏好的 Evolith VPN 语言';
+
+  @override
+  String get hotspotIpLabel => '热点 IP';
+
+  @override
+  String get hotspotUsernameLabel => '用户名';
+
+  @override
+  String get hotspotPasswordLabel => '密码';
+
+  @override
+  String get blockLabel => '屏蔽';
+
+  @override
+  String get unblockLabel => '取消屏蔽';
+
+  @override
+  String get multiLinkDualSimTitle => '使用双卡数据 (SIM 1 & SIM 2)';
+
+  @override
+  String get multiLinkDualSimDesc => '在设备支持时同时保持 SIM 1 和 SIM 2 与 Wi-Fi 在线';
+
+  @override
+  String get multiLinkAutoFailoverTitle => '自动故障转移';
+
+  @override
+  String get multiLinkAutoFailoverDesc => '链路中断或失败时自动切换至可用路径';
+
+  @override
+  String get multiLinkAutoRecoveryTitle => '网络自动恢复';
+
+  @override
+  String get multiLinkAutoRecoveryDesc => '网络恢复并在冷却后自动重新加入聚合';
+
+  @override
+  String get dualSimDsdaTitle => '双卡 DSDA 已激活';
+
+  @override
+  String get dualSimDsdaDesc => '支持 SIM 1 + SIM 2 与 Wi-Fi 同时并发传输数据。';
+
+  @override
+  String get dualSimDsdsTitle => '双卡 DSDS 硬件';
+
+  @override
+  String get dualSimDsdsDesc => '设备硬件支持同时开启 1 张移动数据卡与 Wi-Fi 并发。';
+
+  @override
+  String get singleSimMultiPathTitle => '单卡 / 标准多路径';
+
+  @override
+  String get singleSimMultiPathDesc => '同时开启时 Wi-Fi 与移动数据可并发工作。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1630,7 +2237,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
 
   @override
-  String get appTitle => 'spider firefox vpn';
+  String get appTitle => 'EvolithVPN';
 
   @override
   String get navOverview => '總覽';
@@ -1845,7 +2452,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get reasonSignInRequired => '請重新登入以使用此帳號。';
 
   @override
-  String get reasonSignInConfirm => 'Mozilla 要求確認登入：請按「重新登入」（只需驗證碼）。';
+  String get reasonSignInConfirm => 'Evolith 要求確認登入：請按「重新登入」（只需驗證碼）。';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -1863,7 +2470,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get reasonNotEntitled => 'Mozilla 拒絕了此帳號；稍後會重試。';
+  String get reasonNotEntitled => 'Evolith 拒絕了此帳號；稍後會重試。';
 
   @override
   String get more => '更多';
@@ -1953,7 +2560,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String stepEmailCode(String email) {
-    return 'Mozilla 已將驗證碼寄到 $email，請在此輸入。';
+    return 'Evolith 已將驗證碼寄到 $email，請在此輸入。';
   }
 
   @override
@@ -1961,7 +2568,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String stepUnblockCode(String email) {
-    return 'Mozilla 認為這次登入異常，已將解除封鎖碼寄到 $email，請在此輸入。';
+    return 'Evolith 認為這次登入異常，已將解除封鎖碼寄到 $email，請在此輸入。';
   }
 
   @override
@@ -1969,7 +2576,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String stepEmailLink(String email) {
-    return '請開啟 Mozilla 寄到 $email 的確認連結，之後會自動繼續。';
+    return '請開啟 Evolith 寄到 $email 的確認連結，之後會自動繼續。';
   }
 
   @override
@@ -1983,7 +2590,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get signInNoAccountHint =>
-      '請檢查電子郵件地址，或用它在 Mozilla 網站免費建立 Firefox Account，從信箱確認後再在此新增。';
+      '請檢查電子郵件地址，或用它在 Evolith 網站免費建立 Firefox Account，從信箱確認後再在此新增。';
 
   @override
   String get createAccountButton => '建立 Firefox Account';
@@ -2002,11 +2609,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get signInTooManyAttempts => '嘗試次數過多。請稍候再試。';
 
   @override
-  String get signInUnblockRejected => '解除封鎖碼未被接受。請使用 Mozilla 最新郵件中的代碼。';
+  String get signInUnblockRejected => '解除封鎖碼未被接受。請使用 Evolith 最新郵件中的代碼。';
 
   @override
   String get signInWrongCode =>
-      '驗證碼錯誤或已過期。請使用 Mozilla 最新郵件中的驗證碼；寄出新驗證碼後，舊的即失效。';
+      '驗證碼錯誤或已過期。請使用 Evolith 最新郵件中的驗證碼；寄出新驗證碼後，舊的即失效。';
 
   @override
   String get signInWrongTotp => '驗證碼錯誤。請輸入驗證器應用程式目前顯示的驗證碼。';
@@ -2018,7 +2625,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get signInTimedOut => '登入耗時過長。請重新開始。';
 
   @override
-  String get signInNetwork => '無法連線到 Mozilla。請檢查網路後再試。';
+  String get signInNetwork => '無法連線到 Evolith。請檢查網路後再試。';
 
   @override
   String get coreConnecting => '正在連線到核心…';
@@ -2142,7 +2749,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get openFolder => '開啟資料夾';
 
   @override
-  String get unofficialNote => '非官方用戶端，與 Mozilla 無關。';
+  String get unofficialNote => '非官方用戶端，與 Evolith 無關。';
 
   @override
   String get closeTitle => '要關閉視窗嗎？';
@@ -2252,7 +2859,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String noticePort(String port) {
-    return 'Mozilla 的代理不會連線到連接埠 $port。只有 80、443、8080 和 8443 連接埠會經過 VPN。';
+    return 'Evolith 的代理不會連線到連接埠 $port。只有 80、443、8080 和 8443 連接埠會經過 VPN。';
   }
 
   @override
@@ -2273,7 +2880,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get modeFastest => '最快';
 
   @override
-  String get modeRecommendedHint => '由 Mozilla 為您選擇位置。';
+  String get modeRecommendedHint => '由 Evolith 為您選擇位置。';
 
   @override
   String get modeFastestHint => '每次連線時自動選擇延遲最低的位置。';
@@ -2301,7 +2908,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get noServers => '尚無伺服器。核心連上 Mozilla 後就會顯示。';
+  String get noServers => '尚無伺服器。核心連上 Evolith 後就會顯示。';
 
   @override
   String get levelAll => '全部';
@@ -2346,7 +2953,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get browserSignInBroken => '無法開啟登入頁面。';
 
   @override
-  String get browserSignInBlocked => 'Mozilla 未能完成新增帳號的最後一步（HTTP 406）。';
+  String get browserSignInBlocked => 'Evolith 未能完成新增帳號的最後一步（HTTP 406）。';
 
   @override
   String get browserSignInFallback => '使用電子郵件和密碼登入';
@@ -2513,7 +3120,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get portRefusedNote => 'Mozilla 的代理不會連線到此連接埠。';
+  String get portRefusedNote => 'Evolith 的代理不會連線到此連接埠。';
 
   @override
   String get sectionAdvanced => '進階';
@@ -2546,13 +3153,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tlsFragmentOffHint => '一般 TLS 連線';
 
   @override
-  String get sectionBypass => '如果 Mozilla 被封鎖';
+  String get sectionBypass => '如果 Evolith 被封鎖';
 
   @override
   String get sharedRelay => '共用中繼';
 
   @override
-  String get sharedRelayHint => '如果 Mozilla 封鎖了你所在的地區，則使用應用程式的共用中繼。已啟用的個人中繼優先。';
+  String get sharedRelayHint => '如果 Evolith 封鎖了你所在的地區，則使用應用程式的共用中繼。已啟用的個人中繼優先。';
 
   @override
   String get personalRelay => '個人中繼';
@@ -2565,7 +3172,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get apiRelayHint =>
-      '你自己的 Cloudflare Worker，或你自己主機上的 relay.php。\n僅在 Mozilla 無法直接回應時使用：登入、帳戶和伺服器清單經過它，VPN 流量不經過。';
+      '你自己的 Cloudflare Worker，或你自己主機上的 relay.php。\n僅在 Evolith 無法直接回應時使用：登入、帳戶和伺服器清單經過它，VPN 流量不經過。';
 
   @override
   String get upstreamProxy => '上游代理';
@@ -2581,7 +3188,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get upstreamProxyHint =>
-      '與 Mozilla 的連線會經過此代理，適用於封鎖或限速 Mozilla 的網路。\n如果代理在本裝置上執行，請將其排除在 VPN 之外。';
+      '與 Evolith 的連線會經過此代理，適用於封鎖或限速 Evolith 的網路。\n如果代理在本裝置上執行，請將其排除在 VPN 之外。';
 
   @override
   String get upstreamProxyInvalid => '請輸入代理位址，例如 127.0.0.1。';
@@ -2831,16 +3438,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get connectRetrying => '無法連線。請檢查網路。';
 
   @override
-  String get failUnreachable => '無法連線到 Mozilla 的伺服器。請嘗試其他網路。';
+  String get failUnreachable => '無法連線到 Evolith 的伺服器。請嘗試其他網路。';
 
   @override
-  String get failUpstreamProxy => '無法透過上游代理連線到 Mozilla。請檢查代理是否正在執行。';
+  String get failUpstreamProxy => '無法透過上游代理連線到 Evolith。請檢查代理是否正在執行。';
 
   @override
   String get failInsideVpn => '此網路已經通過 VPN。請將其關閉。';
 
   @override
-  String get failRefused => 'Mozilla 伺服器拒絕了連線。請幾分鐘後再試。';
+  String get failRefused => 'Evolith 伺服器拒絕了連線。請幾分鐘後再試。';
 
   @override
   String get failLocationRefused => '這個國家未對您的帳號開放。請選擇其他國家。';
@@ -2860,13 +3467,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get failQuota => '本月流量已用完。請新增另一個帳號。';
 
   @override
-  String get failNotEntitled => 'Mozilla 不允許此帳號使用 VPN。請新增另一個帳號。';
+  String get failNotEntitled => 'Evolith 不允許此帳號使用 VPN。請新增另一個帳號。';
 
   @override
-  String get failRegion => 'Mozilla 不在您所在的國家提供服務。';
+  String get failRegion => 'Evolith 不在您所在的國家提供服務。';
 
   @override
-  String get failServer => 'Mozilla 服務暫時發生問題。應用程式會自動重試。';
+  String get failServer => 'Evolith 服務暫時發生問題。應用程式會自動重試。';
 
   @override
   String get failNoAccount => '沒有可用的帳號。請開啟「帳號」頁面。';
@@ -3080,7 +3687,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tunAppOutdated => 'TUN 服務比此應用程式新。請更新應用程式以使用 TUN 模式。';
 
   @override
-  String get tunBusy => '另一個 spider firefox vpn 副本正在使用 TUN 模式。';
+  String get tunBusy => '另一個 EvolithVPN 副本正在使用 TUN 模式。';
 
   @override
   String get tunNoDriver => '系統的 TUN 驅動程式無法使用。請重新啟動電腦後再試一次。';
@@ -3104,10 +3711,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tunServiceRemoved => '已移除 TUN 服務。';
 
   @override
-  String get tunInstallPrompt => 'spider firefox vpn 想要安裝 TUN 模式的服務。';
+  String get tunInstallPrompt => 'EvolithVPN 想要安裝 TUN 模式的服務。';
 
   @override
-  String get tunRemovePrompt => 'spider firefox vpn 想要移除 TUN 模式的服務。';
+  String get tunRemovePrompt => 'EvolithVPN 想要移除 TUN 模式的服務。';
 
   @override
   String tunRemoveFailed(String error) {
@@ -3121,7 +3728,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tunPrograms => '繞過 VPN 的程式';
 
   @override
-  String get tunProgramsHint => '它們直接連線，不經過 Mozilla。僅適用於不用 VPN 也能正常運作的程式。';
+  String get tunProgramsHint => '它們直接連線，不經過 Evolith。僅適用於不用 VPN 也能正常運作的程式。';
 
   @override
   String get tunProgramsEmpty => '還沒有程式。';
@@ -3231,7 +3838,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get relayTestTitle => '中繼狀態測試';
 
   @override
-  String get relayTestHint => '僅檢查中繼，不向 Mozilla 傳送請求或帳戶資訊。';
+  String get relayTestHint => '僅檢查中繼，不向 Evolith 傳送請求或帳戶資訊。';
 
   @override
   String get relayTestPassed => '中繼已就緒';
@@ -3244,4 +3851,611 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get relayTestInterrupted => '測試在收到完整結果前結束。';
+
+  @override
+  String get accountsGuideUnlimited => 'Firefox 帳號目前流量不限量。';
+
+  @override
+  String get delayFromLastTest => '來自上次測試';
+
+  @override
+  String get settingsNoMatch => '沒有符合的結果';
+
+  @override
+  String get dataUsage => '流量統計';
+
+  @override
+  String get usageToday => '今天';
+
+  @override
+  String get usageYesterday => '昨天';
+
+  @override
+  String get usageNone => '尚無使用紀錄。';
+
+  @override
+  String get usageDown => '下載';
+
+  @override
+  String get usageUp => '上傳';
+
+  @override
+  String get usageVpn => 'VPN 流量';
+
+  @override
+  String get usageDirect => '直連流量';
+
+  @override
+  String get usageReset => '重設流量統計';
+
+  @override
+  String get usageResetTitle => '重設流量統計';
+
+  @override
+  String get usageResetBody => '所有日期的流量統計都將被刪除，且無法復原。';
+
+  @override
+  String get usageResetConfirm => '重設';
+
+  @override
+  String get usageTotal => '合計';
+
+  @override
+  String get usageAll => '全部';
+
+  @override
+  String get usageWeek => '最近 7 天';
+
+  @override
+  String get usageMonth => '最近 30 天';
+
+  @override
+  String usagePage(int page, int pages) {
+    return '第 $page 頁，共 $pages 頁';
+  }
+
+  @override
+  String get usageNewer => '較新的日期';
+
+  @override
+  String get usageOlder => '較早的日期';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '已測試 $done/$total';
+  }
+
+  @override
+  String get stopDelayTest => '停止';
+
+  @override
+  String get tlsFragmentAuto => '自動';
+
+  @override
+  String get tlsFragmentAutoHint => '如果一般連線失敗，就嘗試其他方法。';
+
+  @override
+  String get showAppModeSwitch => '快速切換 VPN 模式';
+
+  @override
+  String get autostartShowsWindow => '顯示應用程式視窗';
+
+  @override
+  String get monthlyData => '流量';
+
+  @override
+  String get appClipboardImport => '從剪貼簿匯入';
+
+  @override
+  String get appClipboardExport => '匯出至剪貼簿';
+
+  @override
+  String get appClipboardUnavailable => '無法存取剪貼簿。';
+
+  @override
+  String get appClipboardNoMatches => '剪貼簿中的套件名稱與任何已安裝的應用程式都不相符。';
+
+  @override
+  String get appClipboardMerge => '合併';
+
+  @override
+  String get appClipboardReplace => '取代';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '找到 $count 個相符的已安裝應用程式。要加入目前的選取清單，還是取代清單？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已匯入 $count 個應用程式。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已複製 $count 個套件名稱。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => '所有應用程式';
+
+  @override
+  String get modeAllAppsHint => '所有應用程式都經過 VPN';
+
+  @override
+  String get modeSelectedApps => '選取的應用程式';
+
+  @override
+  String get modeSelectedAppsHint => '僅選取的應用程式';
+
+  @override
+  String selectedAppsCount(String count) {
+    return '選取的應用程式  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => '手機的所有流量都經過 VPN。';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint => '當您的網路封鎖 Evolith 時，連線將經由 Cloudflare 的 WARP。';
+
+  @override
+  String get warpUnavailable => '此版本不包含 WARP。';
+
+  @override
+  String get warpServer => 'WARP 伺服器';
+
+  @override
+  String get warpSitesSee => '網站看到的';
+
+  @override
+  String get warpLog => 'WARP 記錄';
+
+  @override
+  String get warpHelped => '已透過 WARP 連線';
+
+  @override
+  String get warpNetwork => '您的網路';
+
+  @override
+  String get warpTest => '測試 WARP';
+
+  @override
+  String get warpTesting => '正在測試…';
+
+  @override
+  String get warpTestFailed => '不可用';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'WARP 自身的出口';
+
+  @override
+  String get warpLogCopy => '複製記錄';
+
+  @override
+  String get warpLogClear => '清除記錄';
+
+  @override
+  String get warpPath => '連線路徑';
+
+  @override
+  String get warpOnlyWarnTitle => '僅使用 WARP？';
+
+  @override
+  String get warpOnlyWarn => '將不使用 Evolith，所有連線都經過 WARP。確定嗎？';
+
+  @override
+  String get warpOnlyConfirm => '開啟';
+
+  @override
+  String get failWarp => 'WARP 正在尋找連線途徑。請稍候。';
+
+  @override
+  String get upstreamProxyTest => '測試';
+
+  @override
+  String get upstreamProxyWorks => '代理可用';
+
+  @override
+  String get upstreamProxyNoAnswer => '透過此代理沒有收到任何回應。請檢查位址、連接埠和登入資訊。';
+
+  @override
+  String get warpMode => 'WARP 模式';
+
+  @override
+  String get warpModeAuto => '自動';
+
+  @override
+  String get warpModeAutoHint => '先直接連線 Evolith，不行再透過 WARP。';
+
+  @override
+  String get warpModeAlways => '始終透過 WARP';
+
+  @override
+  String get warpModeAlwaysHint => '與 Evolith 的連線始終經過 WARP。';
+
+  @override
+  String get warpModeOnly => '僅 WARP';
+
+  @override
+  String get warpModeOnlyHint => '跳過 Evolith，所有流量都經過 WARP。';
+
+  @override
+  String get warpModeOff => '關閉';
+
+  @override
+  String get warpModeOffHint => '不使用 WARP。';
+
+  @override
+  String get failWarpGaveUp => 'WARP 無法連線。請重試。';
+
+  @override
+  String get engineEvolith => 'Evolith';
+
+  @override
+  String get engineElectron => 'Electron';
+
+  @override
+  String get switchEngineTitle => '切換連線模式？';
+
+  @override
+  String switchEngineBody(String current, String next) {
+    return '您目前透過 $current 連線。是否中斷 $current 並改用 $next 連線？';
+  }
+
+  @override
+  String get switchEngineConfirm => '切換並連線';
+
+  @override
+  String get generalElectronSettings => 'Electron 一般設定';
+
+  @override
+  String get electronAccountTitle => '帳戶';
+
+  @override
+  String get electronSettingsGroup => 'Electron (WARP MASQUE)';
+
+  @override
+  String get splitTunneling => '分流隧道';
+
+  @override
+  String get splitTunnelingHint => '選擇略過 VPN 的應用程式與網站';
+
+  @override
+  String get splitAppsTab => '應用程式';
+
+  @override
+  String get splitWebsitesTab => '網站';
+
+  @override
+  String get addWebsite => '新增網站';
+
+  @override
+  String get addWebsiteHint => 'example.com';
+
+  @override
+  String get noWebsitesBypassed => '尚無略過的網站';
+
+  @override
+  String get infoChannel => '資訊頻道';
+
+  @override
+  String get joinChannel => '加入頻道';
+
+  @override
+  String get navTools => '工具';
+
+  @override
+  String get connectionToolsTitle => '連線工具';
+
+  @override
+  String get connectionToolsSubtitle => '用於管理與最佳化連線的進階工具';
+
+  @override
+  String get hotspotSharingTitle => '熱點分享';
+
+  @override
+  String get hotspotSharingDesc => '與連線至手機熱點的裝置分享您的 VPN 連線';
+
+  @override
+  String get multiLinkTitle => 'NexaNet Mergeing';
+
+  @override
+  String get multiLinkDesc => '智慧合併多個網路連線以分配流量';
+
+  @override
+  String get moreSettings => '更多設定';
+
+  @override
+  String get toolsStatusInactive => '未啟用';
+
+  @override
+  String get toolsStatusChecking => '正在檢查網路';
+
+  @override
+  String get toolsStatusPreparing => '準備中';
+
+  @override
+  String get toolsStatusActive => '已啟用';
+
+  @override
+  String get toolsStatusRunning => '執行中';
+
+  @override
+  String get toolsStatusError => '錯誤';
+
+  @override
+  String get hotspotOffTitle => '請先開啟熱點';
+
+  @override
+  String get hotspotOffBody => '若要使用熱點分享，請先在系統設定中開啟裝置熱點，再於 Evolith 啟用此功能。';
+
+  @override
+  String get hotspotOffGuide => '熱點設定';
+
+  @override
+  String get understood => '知道了';
+
+  @override
+  String get vpnRequiredTitle => 'VPN 未連線';
+
+  @override
+  String get vpnRequiredBody => '若要分享 VPN 連線，請先連線至 Evolith 伺服器。';
+
+  @override
+  String get goToHome => '前往首頁';
+
+  @override
+  String get disableMultiLinkTitle => '請先關閉 NexaNet Mergeing';
+
+  @override
+  String get disableMultiLinkBody =>
+      'NexaNet Mergeing 目前處於啟用狀態且僅支援 Evolith 引擎。請先關閉以使用 Electron。';
+
+  @override
+  String get goToMultiLinkSettings => 'NexaNet Mergeing 設定';
+
+  @override
+  String get multiLinkEvolithOnlyTitle => '僅相容 Evolith';
+
+  @override
+  String get multiLinkEvolithOnlyBody =>
+      '請先將連線引擎切換為 Evolith 以使用 NexaNet Mergeing。';
+
+  @override
+  String get multiLinkSecondNetTitle => '找不到第二個網路';
+
+  @override
+  String get multiLinkSecondNetBody =>
+      'NexaNet Mergeing 至少需要兩個可用的網路連線（例如 Wi-Fi + 行動數據）。';
+
+  @override
+  String get hotspotProxySettings => '代理設定';
+
+  @override
+  String get hotspotSecuritySettings => '安全與驗證';
+
+  @override
+  String get hotspotClients => '已連線裝置';
+
+  @override
+  String get hotspotNoClients => '目前無已連線的代理用戶端';
+
+  @override
+  String get hotspotBehavior => '服務行為';
+
+  @override
+  String get hotspotAutoStopVpn => 'VPN 中斷時自動停止';
+
+  @override
+  String get hotspotAutoStopHotspot => '熱點關閉時自動停止';
+
+  @override
+  String get hotspotManualProxyNote => '免 Root 模式：請在目標裝置上設定下方的代理 IP 與連接埠。';
+
+  @override
+  String get hotspotSocksPort => 'SOCKS5 連接埠';
+
+  @override
+  String get hotspotHttpPort => 'HTTP CONNECT 連接埠';
+
+  @override
+  String get hotspotAuthToggle => '需要使用者名稱與密碼';
+
+  @override
+  String get hotspotRandomCreds => '隨機產生';
+
+  @override
+  String get hotspotCopyInfo => '複製連線資訊';
+
+  @override
+  String get hotspotCopied => '已複製連線資訊';
+
+  @override
+  String get multiLinkNetworks => '可用網路';
+
+  @override
+  String get multiLinkMode => '分配模式';
+
+  @override
+  String get multiLinkModeSmart => '智慧';
+
+  @override
+  String get multiLinkModeSmartHint => '依即時延遲與連線健康度分配新連線';
+
+  @override
+  String get multiLinkModeBalanced => '均衡';
+
+  @override
+  String get multiLinkModeBalancedHint => '在所選網路間平均分配連線';
+
+  @override
+  String get multiLinkModePriority => '優先';
+
+  @override
+  String get multiLinkModePriorityHint => '使用主網路，斷線時自動切換';
+
+  @override
+  String get multiLinkMobileData => '行動數據管理';
+
+  @override
+  String get multiLinkUseMobileData => '在 NexaNet Mergeing 中使用行動數據';
+
+  @override
+  String get multiLinkMobileLimit => '行動數據上限 (MB, 0 = 無限)';
+
+  @override
+  String get multiLinkPerConnectionNote =>
+      'NexaNet Mergeing 會將獨立的平行連線分配至各個作用中連結。';
+
+  @override
+  String get pressBackAgainToExit => '再按一次返回鍵離開';
+
+  @override
+  String get userAccountSection => '使用者帳戶';
+
+  @override
+  String get accountCardTitle => '帳戶';
+
+  @override
+  String get setTokenLabel => '設定權杖';
+
+  @override
+  String get buyTokenLabel => '購買權杖';
+
+  @override
+  String get changeTokenLabel => '更換權杖';
+
+  @override
+  String get tokenIdLabel => '權杖 ID';
+
+  @override
+  String get remainingTimeLabel => '剩餘時間';
+
+  @override
+  String get timeLabel => '時間';
+
+  @override
+  String get daysUnit => '天';
+
+  @override
+  String get unlimitedLabel => '無限';
+
+  @override
+  String get proUpgradeTitle => '需要 Pro 訂閱';
+
+  @override
+  String get proUpgradeBody =>
+      '若要解鎖全部伺服器、Electron 模式與 NexaNet Mergeing，請在設定中啟用 Pro 權杖。';
+
+  @override
+  String get goToSettingsLabel => '前往設定';
+
+  @override
+  String get modeViewOnlyNotice => '此連線模式目前由管理員設為僅供檢視。';
+
+  @override
+  String get setTokenIdTitle => '設定權杖 ID';
+
+  @override
+  String get submitLabel => '送出';
+
+  @override
+  String get changeTokenConfirmTitle => '更換權杖？';
+
+  @override
+  String get changeTokenConfirmBody => '確定要替換目前使用中的權杖嗎？';
+
+  @override
+  String get confirmLabel => '確認';
+
+  @override
+  String get tokenNotFoundError => '找不到該權杖 / 請檢查權杖代碼';
+
+  @override
+  String get tokenExpiredError => '此權杖已過期';
+
+  @override
+  String get tokenDisabledError => '此權杖已被停用';
+
+  @override
+  String get tokenNetworkError => '連線錯誤 — 請檢查網路後再試';
+
+  @override
+  String get chooseLanguageTitle => '選擇語言';
+
+  @override
+  String get chooseLanguageSubtitle => '請選擇您偏好的 Evolith VPN 語言';
+
+  @override
+  String get hotspotIpLabel => '熱點 IP';
+
+  @override
+  String get hotspotUsernameLabel => '使用者名稱';
+
+  @override
+  String get hotspotPasswordLabel => '密碼';
+
+  @override
+  String get blockLabel => '封鎖';
+
+  @override
+  String get unblockLabel => '解除封鎖';
+
+  @override
+  String get multiLinkDualSimTitle => '使用雙卡數據 (SIM 1 & SIM 2)';
+
+  @override
+  String get multiLinkDualSimDesc => '在裝置支援時同時保持 SIM 1 與 SIM 2 與 Wi-Fi 在線';
+
+  @override
+  String get multiLinkAutoFailoverTitle => '自動容錯移轉';
+
+  @override
+  String get multiLinkAutoFailoverDesc => '路徑失敗或中斷時自動切換至可用連線';
+
+  @override
+  String get multiLinkAutoRecoveryTitle => '網路自動復原';
+
+  @override
+  String get multiLinkAutoRecoveryDesc => '冷卻後自動重新納回已復原的網路';
+
+  @override
+  String get dualSimDsdaTitle => '雙卡 DSDA 已啟用';
+
+  @override
+  String get dualSimDsdaDesc => '支援 SIM 1 + SIM 2 與 Wi-Fi 同時並行傳輸數據。';
+
+  @override
+  String get dualSimDsdsTitle => '雙卡 DSDS 硬體';
+
+  @override
+  String get dualSimDsdsDesc => '裝置硬體支援同時使用 1 張行動數據卡與 Wi-Fi 並行。';
+
+  @override
+  String get singleSimMultiPathTitle => '單卡 / 標準多路徑';
+
+  @override
+  String get singleSimMultiPathDesc => '同時開啟時 Wi-Fi 與行動數據可並行運作。';
 }

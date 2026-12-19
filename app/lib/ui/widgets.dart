@@ -1,5 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+
+import 'glass.dart';
 
 import '../app_info.dart';
 import '../core/android_core.dart';
@@ -13,6 +18,7 @@ import '../platform.dart';
 import 'country_names.dart';
 import 'format.dart';
 import 'local_country_names.dart';
+import 'uicons.dart';
 
 /// Where a Firefox Account is made: Mozilla's site.
 const firefoxAccountSignUpUrl = 'https://accounts.firefox.com/';
@@ -21,22 +27,26 @@ const firefoxAccountSignUpUrl = 'https://accounts.firefox.com/';
 const firefoxAccountSetPasswordUrl =
     'https://accounts.firefox.com/reset_password/';
 
-/// The program's logo, its tile (assets/logo.png, made by
-/// tool/app_icons.py), [size] logical pixels square.
+/// The program's Evolith SVG logo, adapting to light and dark themes.
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, required this.size});
 
   final double size;
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    'assets/logo.png',
-    width: size,
-    height: size,
-    filterQuality: FilterQuality.medium,
-    excludeFromSemantics: true,
-  );
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return SvgPicture.asset(
+      dark ? 'assets/evolith_logo_dark.svg' : 'assets/evolith_logo_light.svg',
+      width: size,
+      height: size,
+      excludeFromSemantics: true,
+    );
+  }
 }
+
+/// Cloudflare WARP's orange, for what WARP does.
+const warpOrange = Color(0xFFF38020);
 
 /// Status colors that read in both themes.
 abstract final class StatusColors {
@@ -132,6 +142,23 @@ Color delayColor(int ms) => ms < delayGoodMs
 
 /// Mozilla lists its recommended location as a country of its own, code
 /// REC (named "Recomended Location").
+/// Cloudflare's cloud mark, for WARP.
+class CloudflareLogo extends StatelessWidget {
+  const CloudflareLogo({super.key, this.height});
+
+  final double? height;
+
+  @override
+  Widget build(BuildContext context) => SvgPicture.asset(
+    'assets/brand/cloudflare.svg',
+    height: height,
+    fit: BoxFit.contain,
+  );
+}
+
+/// The flag code of WARP alone, which has no country until a test.
+const warpPlace = 'WARP';
+
 bool isRecommendedPlace(String code) => code.toUpperCase() == 'REC';
 
 /// A location's name for people: the recommended location in the user's
@@ -403,7 +430,16 @@ class CountryFlag extends StatelessWidget {
         ),
       ),
       clipBehavior: Clip.antiAlias,
-      child: isRecommendedPlace(code)
+      child: code == warpPlace
+          ? Container(
+              width: width,
+              height: height,
+              alignment: Alignment.center,
+              color: Colors.white,
+              padding: EdgeInsets.symmetric(horizontal: width * 0.12),
+              child: const CloudflareLogo(),
+            )
+          : isRecommendedPlace(code)
           ? Container(
               width: width,
               height: height,
@@ -489,10 +525,12 @@ TextStyle? languageStyle(String code) => switch (languageFont(code)) {
 };
 
 /// The margin around a page: narrower on a phone.
-EdgeInsets pagePadding(BuildContext context) =>
-    MediaQuery.sizeOf(context).width < 600
-    ? const EdgeInsets.fromLTRB(16, 16, 16, 20)
-    : const EdgeInsets.fromLTRB(28, 24, 28, 28);
+EdgeInsets pagePadding(BuildContext context) {
+  final bottom = math.max(20.0, MediaQuery.paddingOf(context).bottom + 12);
+  return MediaQuery.sizeOf(context).width < 600
+      ? EdgeInsets.fromLTRB(16, 16, 16, bottom)
+      : EdgeInsets.fromLTRB(28, 24, 28, bottom);
+}
 
 /// Marks a page opened with its own top bar (Android), which names it.
 class OwnTopBar extends InheritedWidget {
@@ -514,7 +552,12 @@ class PageTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => OwnTopBar.of(context)
       ? const SizedBox.shrink()
-      : Text(text, style: Theme.of(context).textTheme.headlineSmall);
+      : Text(
+          text,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        );
 }
 
 /// A titled card section.
@@ -525,7 +568,7 @@ class Panel extends StatelessWidget {
     this.title,
     this.icon,
     this.trailing,
-    this.padding = const EdgeInsets.all(20),
+    this.padding = const EdgeInsets.all(14),
   });
 
   final String? title;
@@ -537,41 +580,54 @@ class Panel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
+    final dark = theme.brightness == Brightness.dark;
+    return GlassContainer.card(
+      useOwnLayer: true,
       margin: EdgeInsets.zero,
-      child: Padding(
+      padding: EdgeInsets.zero,
+      shape: const LiquidRoundedSuperellipse(borderRadius: 18),
+      settings: EvolithGlass.cardSettings(dark: dark),
+      child: Container(
         padding: padding,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: dark
+                ? const Color(0xFF232836)
+                : Colors.black.withValues(alpha: 0.05),
+          ),
+        ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (title != null) ...[
-              Row(
-                children: [
-                  if (icon != null) ...[
-                    Icon(
-                      icon,
-                      size: 18,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (title != null) ...[
+            Row(
+              children: [
+                if (icon != null) ...[
+                  Icon(
+                    icon,
+                    size: 18,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                Expanded(
+                  child: Text(
+                    title!,
+                    style: theme.textTheme.labelLarge?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                  Expanded(
-                    child: Text(
-                      title!,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                        letterSpacing: 0.4,
-                      ),
+                      letterSpacing: 0.4,
                     ),
                   ),
-                  ?trailing,
-                ],
-              ),
-              const SizedBox(height: 14),
-            ],
-            child,
+                ),
+                ?trailing,
+              ],
+            ),
+            const SizedBox(height: 14),
           ],
-        ),
+          child,
+        ],
+      ),
       ),
     );
   }
@@ -862,6 +918,134 @@ class NoAccountsPanel extends StatelessWidget {
             ],
             const SizedBox(height: 12),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Visual tone for [SwipeableNoticeBanner].
+enum NoticeTone { error, success, warning, info }
+
+/// Compact, luxury swipe-to-dismiss notice/tooltip banner with an ambient glow
+/// matching its [tone] and smooth entrance motion.
+class SwipeableNoticeBanner extends StatefulWidget {
+  const SwipeableNoticeBanner({
+    super.key,
+    required this.message,
+    this.tone = NoticeTone.info,
+    this.onDismissed,
+    this.margin = EdgeInsets.zero,
+  });
+
+  final String message;
+  final NoticeTone tone;
+  final VoidCallback? onDismissed;
+  final EdgeInsetsGeometry margin;
+
+  @override
+  State<SwipeableNoticeBanner> createState() => _SwipeableNoticeBannerState();
+}
+
+class _SwipeableNoticeBannerState extends State<SwipeableNoticeBanner> {
+  bool _dismissed = false;
+
+  @override
+  void didUpdateWidget(covariant SwipeableNoticeBanner oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.message != widget.message || oldWidget.tone != widget.tone) {
+      _dismissed = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_dismissed || widget.message.trim().isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final (Color color, String svg) = switch (widget.tone) {
+      NoticeTone.error => (const Color(0xFFEF4444), UIcons.xCircle),
+      NoticeTone.success => (const Color(0xFF10B981), UIcons.checkCircle),
+      NoticeTone.warning => (const Color(0xFFF59E0B), UIcons.alert),
+      NoticeTone.info => (theme.colorScheme.primary, UIcons.info),
+    };
+
+    return Padding(
+      padding: widget.margin,
+      child: Dismissible(
+        key: ValueKey<String>('notice-${widget.tone.name}-${widget.message}'),
+        direction: DismissDirection.horizontal,
+        onDismissed: (_) {
+          setState(() => _dismissed = true);
+          widget.onDismissed?.call();
+        },
+        child: TweenAnimationBuilder<double>(
+          tween: Tween<double>(begin: 0, end: 1),
+          duration: const Duration(milliseconds: 280),
+          curve: Curves.easeOutCubic,
+          builder: (context, t, child) => Opacity(
+            opacity: t,
+            child: Transform.translate(
+              offset: Offset(0, (1 - t) * 8),
+              child: child,
+            ),
+          ),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  color.withValues(alpha: dark ? 0.22 : 0.12),
+                  color.withValues(alpha: dark ? 0.08 : 0.04),
+                ],
+              ),
+              border: Border.all(
+                color: color.withValues(alpha: dark ? 0.45 : 0.30),
+                width: 1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: color.withValues(alpha: dark ? 0.28 : 0.16),
+                  blurRadius: 16,
+                  spreadRadius: -2,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: dark ? 0.24 : 0.16),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  alignment: Alignment.center,
+                  child: UIcon(svg, size: 15, color: color),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    widget.message,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: theme.colorScheme.onSurface,
+                      height: 1.35,
+                    ),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

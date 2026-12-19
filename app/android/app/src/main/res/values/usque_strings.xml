@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ProtonVerificationTheme" parent="@android:style/Theme.Material.Light.NoActionBar" />
+    <string name="proton_verification_title" translatable="false">Proton VPN</string>
+    <string name="usque_tile_label">Electron</string>
+    <string name="vpn_channel_name">Evolith network service</string>
+    <string name="vpn_channel_description">Persistent status for the active Evolith VPN or local proxy</string>
+    <string name="vpn_notif_disconnect">Disconnect</string>
+    <string name="vpn_notif_preparing">Preparing secure tunnel</string>
+    <string name="vpn_notif_connecting_h3">Connecting with HTTP/3</string>
+    <string name="vpn_notif_connecting_h2">Connecting with HTTP/2</string>
+    <string name="vpn_notif_connected">Connected</string>
+    <string name="vpn_notif_connected_via">Connected via %1$s</string>
+    <string name="vpn_notif_degraded">Connected, but some Internet access is limited. Open Evolith for details.</string>
+    <string name="vpn_notif_reconnecting">Reconnecting securely</string>
+    <string name="vpn_notif_error">Network service stopped after an error</string>
+    <string name="vpn_notif_disconnecting">Disconnecting</string>
+    <string name="vpn_notif_idle">Evolith VPN</string>
+    <string name="vpn_notif_invalid_profile">Invalid VPN profile</string>
+    <string name="vpn_notif_invalid_network_profile">Invalid network profile</string>
+    <string name="vpn_notif_recovery_unavailable">VPN recovery unavailable</string>
+    <string name="tile_connected">Connected</string>
+    <string name="tile_disconnected">Disconnected</string>
+    <string name="tile_connecting">Connecting</string>
+    <string name="tile_reconnecting">Reconnecting</string>
+    <string name="tile_disconnecting">Disconnecting</string>
+    <string name="tile_checking">Checking</string>
+    <string name="tile_working">Working</string>
+    <string name="tile_open_app">Open Evolith</string>
+    <string name="tile_profile_required">Open Evolith and connect once before using the shortcut.</string>
+    <string name="tile_identity_required">Open Evolith and set up the current WARP account.</string>
+    <string name="tile_vpn_permission_required">Open Evolith to grant Android VPN permission.</string>
+    <string name="tile_proxy_only">Only a local proxy is active. Open Proxy in Evolith and turn on VPN.</string>
+    <string name="shortcut_connect">Connect</string>
+    <string name="shortcut_disconnect">Disconnect</string>
+    <string name="shortcut_profiles">Manage accounts</string>
+    <string name="vpn_notif_ip_unavailable">Connected, but %1$s is unavailable. Open Evolith for details.</string>
+</resources>

@@ -1,8 +1,8 @@
-name: arman_vpn
-description: "Cross-platform shell for the Go VPN core"
+name: evolith_vpn
+description: "EvolithVPN cross-platform client"
 publish_to: 'none'
 
-version: 1.2.0+3
+version: 1.3.0+11
 
 environment:
   sdk: ^3.13.5
@@ -17,6 +17,11 @@ dependencies:
   intl: any
   webview_flutter: ^4.14.1
   webview_windows: ^0.4.0
+  liquid_glass_widgets: ^1.22.0
+  lucide_icons_flutter:
+    path: third_party/lucide_icons_flutter-3.1.19
+  shared_preferences: ^2.3.5
+  url_launcher: ^6.3.1
 
 # Packages published less than two weeks ago are held back until they have
 # been out longer.
@@ -36,13 +41,21 @@ flutter:
   assets:
     # The fox shield beside the app's name (tool/app_icons.py).
     - assets/logo.png
-    - assets/spider_emblem.png
-    - assets/spider_emblem_dark.png
+    - assets/evolith_logo_light.svg
+    - assets/evolith_logo_dark.svg
+    - assets/evolith_wordmark_light.svg
+    - assets/evolith_wordmark_dark.svg
     - assets/world_map.png
+    - assets/seed_account/
     - assets/tray/
     # Country flags from flag-icons (MIT, assets/flags/LICENSE), the same
     # SVG files as the core's web dashboard.
     - assets/flags/
+    - assets/brand/
+    - assets/usque/branding/
+    - assets/usque/flags/w80/
+    - assets/usque/icons/
+    - assets/usque/licenses/
     - assets/fonts/Inter/OFL.txt
 
   fonts:

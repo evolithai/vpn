@@ -10,7 +10,7 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get appTitle => 'spider firefox vpn';
+  String get appTitle => 'EvolithVPN';
 
   @override
   String get navOverview => 'Tổng quan';
@@ -231,7 +231,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reasonSignInConfirm =>
-      'Mozilla yêu cầu xác nhận đăng nhập: nhấn Đăng nhập lại (chỉ cần mã).';
+      'Evolith yêu cầu xác nhận đăng nhập: nhấn Đăng nhập lại (chỉ cần mã).';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -250,7 +250,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reasonNotEntitled =>
-      'Mozilla đã từ chối tài khoản này; sẽ thử lại sau.';
+      'Evolith đã từ chối tài khoản này; sẽ thử lại sau.';
 
   @override
   String get more => 'Tùy chọn khác';
@@ -341,7 +341,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'Mozilla đã gửi mã đến $email. Nhập mã vào đây.';
+    return 'Evolith đã gửi mã đến $email. Nhập mã vào đây.';
   }
 
   @override
@@ -349,7 +349,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'Mozilla thấy lần đăng nhập này bất thường và đã gửi mã mở khóa đến $email. Nhập mã vào đây.';
+    return 'Evolith thấy lần đăng nhập này bất thường và đã gửi mã mở khóa đến $email. Nhập mã vào đây.';
   }
 
   @override
@@ -357,7 +357,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return 'Mở liên kết xác nhận Mozilla đã gửi đến $email. Quá trình sẽ tự tiếp tục.';
+    return 'Mở liên kết xác nhận Evolith đã gửi đến $email. Quá trình sẽ tự tiếp tục.';
   }
 
   @override
@@ -371,7 +371,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get signInNoAccountHint =>
-      'Hãy kiểm tra email, hoặc tạo một Firefox Account miễn phí bằng email này trên trang của Mozilla, xác nhận từ hộp thư rồi thêm vào đây.';
+      'Hãy kiểm tra email, hoặc tạo một Firefox Account miễn phí bằng email này trên trang của Evolith, xác nhận từ hộp thư rồi thêm vào đây.';
 
   @override
   String get createAccountButton => 'Tạo Firefox Account';
@@ -392,11 +392,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get signInUnblockRejected =>
-      'Mã bỏ chặn không được chấp nhận. Hãy dùng mã trong email mới nhất của Mozilla.';
+      'Mã bỏ chặn không được chấp nhận. Hãy dùng mã trong email mới nhất của Evolith.';
 
   @override
   String get signInWrongCode =>
-      'Mã sai hoặc đã hết hạn. Hãy dùng mã trong email mới nhất của Mozilla; mã cũ không còn dùng được khi có mã mới.';
+      'Mã sai hoặc đã hết hạn. Hãy dùng mã trong email mới nhất của Evolith; mã cũ không còn dùng được khi có mã mới.';
 
   @override
   String get signInWrongTotp =>
@@ -412,7 +412,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get signInNetwork =>
-      'Không kết nối được tới Mozilla. Hãy kiểm tra internet rồi thử lại.';
+      'Không kết nối được tới Evolith. Hãy kiểm tra internet rồi thử lại.';
 
   @override
   String get coreConnecting => 'Đang kết nối với lõi…';
@@ -539,7 +539,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get unofficialNote =>
-      'Ứng dụng không chính thức. Không liên kết với Mozilla.';
+      'Ứng dụng không chính thức. Không liên kết với Evolith.';
 
   @override
   String get closeTitle => 'Đóng cửa sổ?';
@@ -652,7 +652,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'Proxy của Mozilla không kết nối tới cổng $port. Chỉ các cổng 80, 443, 8080 và 8443 đi qua VPN.';
+    return 'Proxy của Evolith không kết nối tới cổng $port. Chỉ các cổng 80, 443, 8080 và 8443 đi qua VPN.';
   }
 
   @override
@@ -673,7 +673,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get modeFastest => 'Nhanh nhất';
 
   @override
-  String get modeRecommendedHint => 'Mozilla chọn vị trí cho bạn.';
+  String get modeRecommendedHint => 'Evolith chọn vị trí cho bạn.';
 
   @override
   String get modeFastestHint =>
@@ -703,7 +703,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get noServers =>
-      'Chưa có máy chủ. Danh sách sẽ hiện khi lõi kết nối được với Mozilla.';
+      'Chưa có máy chủ. Danh sách sẽ hiện khi lõi kết nối được với Evolith.';
 
   @override
   String get levelAll => 'Tất cả';
@@ -750,7 +750,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get browserSignInBlocked =>
-      'Mozilla chưa hoàn tất bước cuối để thêm tài khoản (HTTP 406).';
+      'Evolith chưa hoàn tất bước cuối để thêm tài khoản (HTTP 406).';
 
   @override
   String get browserSignInFallback => 'Đăng nhập bằng email và mật khẩu';
@@ -921,7 +921,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get portRefusedNote => 'Proxy của Mozilla không kết nối tới cổng này.';
+  String get portRefusedNote => 'Proxy của Evolith không kết nối tới cổng này.';
 
   @override
   String get sectionAdvanced => 'Nâng cao';
@@ -956,14 +956,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tlsFragmentOffHint => 'Kết nối TLS thông thường';
 
   @override
-  String get sectionBypass => 'Nếu Mozilla bị chặn';
+  String get sectionBypass => 'Nếu Evolith bị chặn';
 
   @override
   String get sharedRelay => 'Chuyển tiếp dùng chung';
 
   @override
   String get sharedRelayHint =>
-      'Dùng máy chủ chuyển tiếp dùng chung của ứng dụng nếu Mozilla chặn khu vực của bạn. Máy chủ chuyển tiếp cá nhân đang bật được ưu tiên.';
+      'Dùng máy chủ chuyển tiếp dùng chung của ứng dụng nếu Evolith chặn khu vực của bạn. Máy chủ chuyển tiếp cá nhân đang bật được ưu tiên.';
 
   @override
   String get personalRelay => 'Chuyển tiếp cá nhân';
@@ -976,7 +976,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get apiRelayHint =>
-      'Cloudflare Worker của riêng bạn, hoặc relay.php trên hosting của bạn.\nChỉ dùng khi Mozilla không trả lời trực tiếp: đăng nhập, tài khoản và danh sách máy chủ đi qua nó, không phải lưu lượng VPN.';
+      'Cloudflare Worker của riêng bạn, hoặc relay.php trên hosting của bạn.\nChỉ dùng khi Evolith không trả lời trực tiếp: đăng nhập, tài khoản và danh sách máy chủ đi qua nó, không phải lưu lượng VPN.';
 
   @override
   String get upstreamProxy => 'Proxy thượng nguồn';
@@ -992,7 +992,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get upstreamProxyHint =>
-      'Kết nối đến Mozilla đi qua proxy này, dành cho các mạng chặn hoặc làm chậm Mozilla.\nNếu proxy chạy trên thiết bị này, hãy để nó ngoài VPN.';
+      'Kết nối đến Evolith đi qua proxy này, dành cho các mạng chặn hoặc làm chậm Evolith.\nNếu proxy chạy trên thiết bị này, hãy để nó ngoài VPN.';
 
   @override
   String get upstreamProxyInvalid => 'Nhập địa chỉ proxy, ví dụ 127.0.0.1.';
@@ -1248,18 +1248,18 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get failUnreachable =>
-      'Không thể kết nối đến máy chủ của Mozilla. Hãy thử kết nối internet khác.';
+      'Không thể kết nối đến máy chủ của Evolith. Hãy thử kết nối internet khác.';
 
   @override
   String get failUpstreamProxy =>
-      'Không thể kết nối đến Mozilla qua proxy thượng nguồn. Hãy kiểm tra xem proxy có đang chạy không.';
+      'Không thể kết nối đến Evolith qua proxy thượng nguồn. Hãy kiểm tra xem proxy có đang chạy không.';
 
   @override
   String get failInsideVpn => 'Internet này đã đi qua một VPN. Hãy tắt nó.';
 
   @override
   String get failRefused =>
-      'Máy chủ Mozilla đã từ chối kết nối. Hãy thử lại sau vài phút.';
+      'Máy chủ Evolith đã từ chối kết nối. Hãy thử lại sau vài phút.';
 
   @override
   String get failLocationRefused =>
@@ -1283,15 +1283,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get failNotEntitled =>
-      'Mozilla không cho tài khoản này dùng VPN. Hãy thêm tài khoản khác.';
+      'Evolith không cho tài khoản này dùng VPN. Hãy thêm tài khoản khác.';
 
   @override
   String get failRegion =>
-      'Mozilla không cung cấp dịch vụ tại quốc gia của bạn.';
+      'Evolith không cung cấp dịch vụ tại quốc gia của bạn.';
 
   @override
   String get failServer =>
-      'Dịch vụ Mozilla đang gặp sự cố tạm thời. Ứng dụng sẽ tự thử lại.';
+      'Dịch vụ Evolith đang gặp sự cố tạm thời. Ứng dụng sẽ tự thử lại.';
 
   @override
   String get failNoAccount =>
@@ -1518,7 +1518,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Dịch vụ TUN mới hơn ứng dụng này. Hãy cập nhật ứng dụng để dùng chế độ TUN.';
 
   @override
-  String get tunBusy => 'Một bản spider firefox vpn khác đang dùng chế độ TUN.';
+  String get tunBusy => 'Một bản EvolithVPN khác đang dùng chế độ TUN.';
 
   @override
   String get tunNoDriver =>
@@ -1545,10 +1545,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tunInstallPrompt =>
-      'spider firefox vpn muốn cài đặt dịch vụ cho chế độ TUN.';
+      'EvolithVPN muốn cài đặt dịch vụ cho chế độ TUN.';
 
   @override
-  String get tunRemovePrompt => 'spider firefox vpn muốn gỡ dịch vụ của chế độ TUN.';
+  String get tunRemovePrompt => 'EvolithVPN muốn gỡ dịch vụ của chế độ TUN.';
 
   @override
   String tunRemoveFailed(String error) {
@@ -1563,7 +1563,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tunProgramsHint =>
-      'Kết nối trực tiếp, không qua Mozilla. Chỉ dành cho chương trình chạy được mà không cần VPN.';
+      'Kết nối trực tiếp, không qua Evolith. Chỉ dành cho chương trình chạy được mà không cần VPN.';
 
   @override
   String get tunProgramsEmpty => 'Chưa có chương trình nào.';
@@ -1676,7 +1676,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get relayTestHint =>
-      'Chỉ kiểm tra relay. Không gửi yêu cầu tới Mozilla hoặc thông tin tài khoản.';
+      'Chỉ kiểm tra relay. Không gửi yêu cầu tới Evolith hoặc thông tin tài khoản.';
 
   @override
   String get relayTestPassed => 'Relay đã sẵn sàng';
@@ -1690,4 +1690,642 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get relayTestInterrupted =>
       'Kiểm tra kết thúc trước khi nhận được kết quả đầy đủ.';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'Tài khoản Firefox hiện có dữ liệu không giới hạn.';
+
+  @override
+  String get delayFromLastTest => 'Từ lần kiểm tra trước';
+
+  @override
+  String get settingsNoMatch => 'Không có kết quả';
+
+  @override
+  String get dataUsage => 'Dữ liệu đã dùng';
+
+  @override
+  String get usageToday => 'Hôm nay';
+
+  @override
+  String get usageYesterday => 'Hôm qua';
+
+  @override
+  String get usageNone => 'Chưa dùng gì.';
+
+  @override
+  String get usageDown => 'Tải xuống';
+
+  @override
+  String get usageUp => 'Tải lên';
+
+  @override
+  String get usageVpn => 'Lưu lượng VPN';
+
+  @override
+  String get usageDirect => 'Lưu lượng trực tiếp';
+
+  @override
+  String get usageReset => 'Đặt lại dữ liệu đã dùng';
+
+  @override
+  String get usageResetTitle => 'Đặt lại dữ liệu đã dùng';
+
+  @override
+  String get usageResetBody =>
+      'Thống kê dữ liệu đã dùng của tất cả các ngày sẽ bị xóa và không thể hoàn tác.';
+
+  @override
+  String get usageResetConfirm => 'Đặt lại';
+
+  @override
+  String get usageTotal => 'Tổng';
+
+  @override
+  String get usageAll => 'Tất cả';
+
+  @override
+  String get usageWeek => '7 ngày qua';
+
+  @override
+  String get usageMonth => '30 ngày qua';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'Trang $page/$pages';
+  }
+
+  @override
+  String get usageNewer => 'Những ngày gần hơn';
+
+  @override
+  String get usageOlder => 'Những ngày trước đó';
+
+  @override
+  String delayProgress(int done, int total) {
+    return 'Đã đo $done/$total';
+  }
+
+  @override
+  String get stopDelayTest => 'Dừng';
+
+  @override
+  String get tlsFragmentAuto => 'Tự động';
+
+  @override
+  String get tlsFragmentAutoHint =>
+      'Thử các cách khác nếu kết nối thông thường thất bại.';
+
+  @override
+  String get showAppModeSwitch => 'Chuyển nhanh chế độ VPN';
+
+  @override
+  String get autostartShowsWindow => 'Hiện cửa sổ ứng dụng';
+
+  @override
+  String get monthlyData => 'Dữ liệu';
+
+  @override
+  String get appClipboardImport => 'Nhập từ bảng tạm';
+
+  @override
+  String get appClipboardExport => 'Xuất vào bảng tạm';
+
+  @override
+  String get appClipboardUnavailable => 'Không thể truy cập bảng tạm.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'Không có ứng dụng đã cài đặt nào khớp với tên gói trong bảng tạm.';
+
+  @override
+  String get appClipboardMerge => 'Gộp';
+
+  @override
+  String get appClipboardReplace => 'Thay thế';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Tìm thấy $count ứng dụng đã cài đặt phù hợp. Thêm chúng vào danh sách hiện tại hay thay thế danh sách?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã nhập $count ứng dụng.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã sao chép $count tên gói.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'Tất cả ứng dụng';
+
+  @override
+  String get modeAllAppsHint => 'Tất cả ứng dụng đi qua VPN';
+
+  @override
+  String get modeSelectedApps => 'Ứng dụng đã chọn';
+
+  @override
+  String get modeSelectedAppsHint => 'Chỉ ứng dụng đã chọn';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Ứng dụng đã chọn  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn =>
+      'Toàn bộ lưu lượng của điện thoại đi qua VPN.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Khi mạng của bạn chặn Evolith, kết nối đi qua WARP của Cloudflare.';
+
+  @override
+  String get warpUnavailable => 'Phiên bản này không có WARP.';
+
+  @override
+  String get warpServer => 'Máy chủ WARP';
+
+  @override
+  String get warpSitesSee => 'Trang web thấy';
+
+  @override
+  String get warpLog => 'Nhật ký WARP';
+
+  @override
+  String get warpHelped => 'Đã kết nối qua WARP';
+
+  @override
+  String get warpNetwork => 'Mạng của bạn';
+
+  @override
+  String get warpTest => 'Kiểm tra WARP';
+
+  @override
+  String get warpTesting => 'Đang kiểm tra…';
+
+  @override
+  String get warpTestFailed => 'Không hoạt động';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'Lối ra riêng của WARP';
+
+  @override
+  String get warpLogCopy => 'Sao chép nhật ký';
+
+  @override
+  String get warpLogClear => 'Xóa nhật ký';
+
+  @override
+  String get warpPath => 'Đường kết nối';
+
+  @override
+  String get warpOnlyWarnTitle => 'Chỉ dùng WARP?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Evolith sẽ không được dùng và mọi kết nối sẽ đi qua WARP. Bạn chắc chứ?';
+
+  @override
+  String get warpOnlyConfirm => 'Bật';
+
+  @override
+  String get failWarp => 'WARP đang tìm đường kết nối. Vui lòng chờ.';
+
+  @override
+  String get upstreamProxyTest => 'Kiểm tra';
+
+  @override
+  String get upstreamProxyWorks => 'Proxy hoạt động';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Không nhận được phản hồi qua proxy này. Hãy kiểm tra địa chỉ, cổng và thông tin đăng nhập.';
+
+  @override
+  String get warpMode => 'Chế độ WARP';
+
+  @override
+  String get warpModeAuto => 'Tự động';
+
+  @override
+  String get warpModeAutoHint =>
+      'Kết nối trực tiếp tới Evolith trước, nếu không được thì qua WARP.';
+
+  @override
+  String get warpModeAlways => 'Luôn qua WARP';
+
+  @override
+  String get warpModeAlwaysHint => 'Kết nối tới Evolith luôn đi qua WARP.';
+
+  @override
+  String get warpModeOnly => 'Chỉ WARP';
+
+  @override
+  String get warpModeOnlyHint => 'Bỏ qua Evolith và mọi thứ đi qua WARP.';
+
+  @override
+  String get warpModeOff => 'Tắt';
+
+  @override
+  String get warpModeOffHint => 'Không dùng WARP.';
+
+  @override
+  String get failWarpGaveUp => 'WARP không kết nối được. Hãy thử lại.';
+
+  @override
+  String get engineEvolith => 'Evolith';
+
+  @override
+  String get engineElectron => 'Electron';
+
+  @override
+  String get switchEngineTitle => 'Chuyển chế độ kết nối?';
+
+  @override
+  String switchEngineBody(String current, String next) {
+    return 'Bạn đang kết nối qua $current. Ngắt kết nối $current và kết nối qua $next?';
+  }
+
+  @override
+  String get switchEngineConfirm => 'Chuyển & Kết nối';
+
+  @override
+  String get generalElectronSettings => 'Cài đặt chung Electron';
+
+  @override
+  String get electronAccountTitle => 'Tài khoản';
+
+  @override
+  String get electronSettingsGroup => 'Electron (WARP MASQUE)';
+
+  @override
+  String get splitTunneling => 'Chia đường hầm';
+
+  @override
+  String get splitTunnelingHint => 'Chọn ứng dụng và trang web bỏ qua VPN';
+
+  @override
+  String get splitAppsTab => 'Ứng dụng';
+
+  @override
+  String get splitWebsitesTab => 'Trang web';
+
+  @override
+  String get addWebsite => 'Thêm trang web';
+
+  @override
+  String get addWebsiteHint => 'example.com';
+
+  @override
+  String get noWebsitesBypassed => 'Chưa có trang web nào được bỏ qua';
+
+  @override
+  String get infoChannel => 'Kênh thông tin';
+
+  @override
+  String get joinChannel => 'Tham gia kênh';
+
+  @override
+  String get navTools => 'Công cụ';
+
+  @override
+  String get connectionToolsTitle => 'Công cụ kết nối';
+
+  @override
+  String get connectionToolsSubtitle =>
+      'Công cụ nâng cao để quản lý và tối ưu hóa kết nối';
+
+  @override
+  String get hotspotSharingTitle => 'Chia sẻ Hotspot';
+
+  @override
+  String get hotspotSharingDesc =>
+      'Chia sẻ kết nối VPN với các thiết bị kết nối vào điểm phát sóng';
+
+  @override
+  String get multiLinkTitle => 'NexaNet Mergeing';
+
+  @override
+  String get multiLinkDesc =>
+      'Kết hợp thông minh nhiều kết nối internet để phân phối lưu lượng';
+
+  @override
+  String get moreSettings => 'Cài đặt khác';
+
+  @override
+  String get toolsStatusInactive => 'Không hoạt động';
+
+  @override
+  String get toolsStatusChecking => 'Đang kiểm tra mạng';
+
+  @override
+  String get toolsStatusPreparing => 'Đang chuẩn bị';
+
+  @override
+  String get toolsStatusActive => 'Đang bật';
+
+  @override
+  String get toolsStatusRunning => 'Đang chạy';
+
+  @override
+  String get toolsStatusError => 'Lỗi';
+
+  @override
+  String get hotspotOffTitle => 'Bật Hotspot trước';
+
+  @override
+  String get hotspotOffBody =>
+      'Để chia sẻ Hotspot, hãy bật điểm phát sóng trong cài đặt hệ thống trước.';
+
+  @override
+  String get hotspotOffGuide => 'Cài đặt Hotspot';
+
+  @override
+  String get understood => 'Đã hiểu';
+
+  @override
+  String get vpnRequiredTitle => 'VPN chưa kết nối';
+
+  @override
+  String get vpnRequiredBody =>
+      'Để chia sẻ VPN, hãy kết nối tới máy chủ Evolith trước.';
+
+  @override
+  String get goToHome => 'Về trang chủ';
+
+  @override
+  String get disableMultiLinkTitle => 'Tắt NexaNet Mergeing trước';
+
+  @override
+  String get disableMultiLinkBody =>
+      'NexaNet Mergeing đang bật và chỉ hoạt động với Evolith. Hãy tắt trước để dùng Electron.';
+
+  @override
+  String get goToMultiLinkSettings => 'Cài đặt NexaNet Mergeing';
+
+  @override
+  String get multiLinkEvolithOnlyTitle => 'Tương thích với Evolith';
+
+  @override
+  String get multiLinkEvolithOnlyBody =>
+      'Hãy chuyển sang Evolith trước để dùng NexaNet Mergeing.';
+
+  @override
+  String get multiLinkSecondNetTitle => 'Không tìm thấy mạng thứ hai';
+
+  @override
+  String get multiLinkSecondNetBody =>
+      'NexaNet Mergeing cần ít nhất hai kết nối internet (ví dụ: Wi-Fi + Dữ liệu di động).';
+
+  @override
+  String get hotspotProxySettings => 'Cài đặt Proxy';
+
+  @override
+  String get hotspotSecuritySettings => 'Bảo mật & Xác thực';
+
+  @override
+  String get hotspotClients => 'Thiết bị đã kết nối';
+
+  @override
+  String get hotspotNoClients => 'Không có thiết bị proxy nào kết nối';
+
+  @override
+  String get hotspotBehavior => 'Hành vi dịch vụ';
+
+  @override
+  String get hotspotAutoStopVpn => 'Tự dừng khi ngắt VPN';
+
+  @override
+  String get hotspotAutoStopHotspot => 'Tự dừng khi tắt Hotspot';
+
+  @override
+  String get hotspotManualProxyNote =>
+      'Chế độ không root: cấu hình IP và cổng proxy bên dưới trên thiết bị đích.';
+
+  @override
+  String get hotspotSocksPort => 'Cổng SOCKS5';
+
+  @override
+  String get hotspotHttpPort => 'Cổng HTTP CONNECT';
+
+  @override
+  String get hotspotAuthToggle => 'Yêu cầu tên người dùng & mật khẩu';
+
+  @override
+  String get hotspotRandomCreds => 'Tạo ngẫu nhiên';
+
+  @override
+  String get hotspotCopyInfo => 'Sao chép thông tin';
+
+  @override
+  String get hotspotCopied => 'Đã sao chép thông tin kết nối';
+
+  @override
+  String get multiLinkNetworks => 'Mạng khả dụng';
+
+  @override
+  String get multiLinkMode => 'Chế độ phân phối';
+
+  @override
+  String get multiLinkModeSmart => 'Thông minh';
+
+  @override
+  String get multiLinkModeSmartHint =>
+      'Phân phối kết nối mới theo độ trễ và trạng thái đường truyền';
+
+  @override
+  String get multiLinkModeBalanced => 'Cân bằng';
+
+  @override
+  String get multiLinkModeBalancedHint =>
+      'Phân phối đều các kết nối qua các mạng đã chọn';
+
+  @override
+  String get multiLinkModePriority => 'Ưu tiên';
+
+  @override
+  String get multiLinkModePriorityHint =>
+      'Dùng mạng chính và tự động chuyển đổi khi mất kết nối';
+
+  @override
+  String get multiLinkMobileData => 'Quản lý dữ liệu di động';
+
+  @override
+  String get multiLinkUseMobileData =>
+      'Dùng dữ liệu di động trong NexaNet Mergeing';
+
+  @override
+  String get multiLinkMobileLimit =>
+      'Giới hạn dữ liệu di động (MB, 0 = không giới hạn)';
+
+  @override
+  String get multiLinkPerConnectionNote =>
+      'NexaNet Mergeing phân phối các kết nối song song độc lập qua các liên kết hoạt động.';
+
+  @override
+  String get pressBackAgainToExit => 'Nhấn quay lại lần nữa để thoát';
+
+  @override
+  String get userAccountSection => 'Tài khoản người dùng';
+
+  @override
+  String get accountCardTitle => 'Tài khoản';
+
+  @override
+  String get setTokenLabel => 'Nhập Token';
+
+  @override
+  String get buyTokenLabel => 'Mua Token';
+
+  @override
+  String get changeTokenLabel => 'Đổi Token';
+
+  @override
+  String get tokenIdLabel => 'ID Token';
+
+  @override
+  String get remainingTimeLabel => 'Thời gian còn lại';
+
+  @override
+  String get timeLabel => 'Thời gian';
+
+  @override
+  String get daysUnit => 'Ngày';
+
+  @override
+  String get unlimitedLabel => 'Không giới hạn';
+
+  @override
+  String get proUpgradeTitle => 'Yêu cầu gói Pro';
+
+  @override
+  String get proUpgradeBody =>
+      'Để mở khóa tất cả máy chủ, Electron và NexaNet Mergeing, hãy kích hoạt token Pro trong Cài đặt.';
+
+  @override
+  String get goToSettingsLabel => 'Đi tới Cài đặt';
+
+  @override
+  String get modeViewOnlyNotice => 'Chế độ kết nối này hiện chỉ cho phép xem.';
+
+  @override
+  String get setTokenIdTitle => 'Nhập ID Token';
+
+  @override
+  String get submitLabel => 'Gửi';
+
+  @override
+  String get changeTokenConfirmTitle => 'Đổi Token?';
+
+  @override
+  String get changeTokenConfirmBody =>
+      'Bạn có chắc muốn thay thế token đang hoạt động không?';
+
+  @override
+  String get confirmLabel => 'Xác nhận';
+
+  @override
+  String get tokenNotFoundError =>
+      'Không tìm thấy Token / Vui lòng kiểm tra lại mã Token';
+
+  @override
+  String get tokenExpiredError => 'Token này đã hết hạn';
+
+  @override
+  String get tokenDisabledError => 'Token này đã bị vô hiệu hóa';
+
+  @override
+  String get tokenNetworkError =>
+      'Lỗi kết nối — vui lòng kiểm tra mạng và thử lại';
+
+  @override
+  String get chooseLanguageTitle => 'Chọn ngôn ngữ';
+
+  @override
+  String get chooseLanguageSubtitle =>
+      'Chọn ngôn ngữ bạn muốn dùng cho Evolith VPN';
+
+  @override
+  String get hotspotIpLabel => 'IP Hotspot';
+
+  @override
+  String get hotspotUsernameLabel => 'Tên người dùng';
+
+  @override
+  String get hotspotPasswordLabel => 'Mật khẩu';
+
+  @override
+  String get blockLabel => 'Chặn';
+
+  @override
+  String get unblockLabel => 'Bỏ chặn';
+
+  @override
+  String get multiLinkDualSimTitle => 'Dùng dữ liệu Dual-SIM (SIM 1 & SIM 2)';
+
+  @override
+  String get multiLinkDualSimDesc =>
+      'Giữ cả SIM 1 và SIM 2 hoạt động cùng Wi-Fi khi thiết bị hỗ trợ';
+
+  @override
+  String get multiLinkAutoFailoverTitle => 'Tự động chuyển đổi dự phòng';
+
+  @override
+  String get multiLinkAutoFailoverDesc =>
+      'Tự động định tuyến qua đường truyền khác khi có sự cố';
+
+  @override
+  String get multiLinkAutoRecoveryTitle => 'Tự động khôi phục mạng';
+
+  @override
+  String get multiLinkAutoRecoveryDesc =>
+      'Tự động kết nối lại các mạng đã phục hồi sau thời gian chờ';
+
+  @override
+  String get dualSimDsdaTitle => 'Dual-SIM DSDA đang hoạt động';
+
+  @override
+  String get dualSimDsdaDesc =>
+      'Hỗ trợ truyền dữ liệu đồng thời trên SIM 1 + SIM 2 cùng Wi-Fi.';
+
+  @override
+  String get dualSimDsdsTitle => 'Phần cứng Dual-SIM DSDS';
+
+  @override
+  String get dualSimDsdsDesc =>
+      'Phần cứng hỗ trợ 1 SIM dữ liệu hoạt động cùng lúc với Wi-Fi.';
+
+  @override
+  String get singleSimMultiPathTitle => 'Một SIM / Đa đường chuẩn';
+
+  @override
+  String get singleSimMultiPathDesc =>
+      'Wi-Fi và dữ liệu di động có thể hoạt động đồng thời khi bật.';
 }

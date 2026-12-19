@@ -126,7 +126,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'spider firefox vpn'**
+  /// **'EvolithVPN'**
   String get appTitle;
 
   /// No description provided for @navOverview.
@@ -474,7 +474,7 @@ abstract class AppLocalizations {
   /// No description provided for @reasonSignInConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla asks to confirm the sign-in: press Sign in again (only the code is needed).'**
+  /// **'Evolith asks to confirm the sign-in: press Sign in again (only the code is needed).'**
   String get reasonSignInConfirm;
 
   /// No description provided for @reasonSignInFailed.
@@ -498,7 +498,7 @@ abstract class AppLocalizations {
   /// No description provided for @reasonNotEntitled.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla refused this account; trying again later.'**
+  /// **'Evolith refused this account; trying again later.'**
   String get reasonNotEntitled;
 
   /// No description provided for @more.
@@ -672,7 +672,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepEmailCode.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla emailed a code to {email}. Enter it here.'**
+  /// **'Evolith emailed a code to {email}. Enter it here.'**
   String stepEmailCode(String email);
 
   /// No description provided for @stepTotp.
@@ -684,7 +684,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepUnblockCode.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla finds this sign-in unusual and emailed an unblock code to {email}. Enter it here.'**
+  /// **'Evolith finds this sign-in unusual and emailed an unblock code to {email}. Enter it here.'**
   String stepUnblockCode(String email);
 
   /// No description provided for @stepCaptcha.
@@ -696,7 +696,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepEmailLink.
   ///
   /// In en, this message translates to:
-  /// **'Open the confirmation link Mozilla emailed to {email}. This continues by itself.'**
+  /// **'Open the confirmation link Evolith emailed to {email}. This continues by itself.'**
   String stepEmailLink(String email);
 
   /// No description provided for @signInFailed.
@@ -720,7 +720,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInNoAccountHint.
   ///
   /// In en, this message translates to:
-  /// **'Check the email, or create a free Firefox Account with it on Mozilla\'s site, confirm it from your inbox, then add it here.'**
+  /// **'Check the email, or create a free Firefox Account with it on Evolith\'s site, confirm it from your inbox, then add it here.'**
   String get signInNoAccountHint;
 
   /// No description provided for @createAccountButton.
@@ -741,7 +741,7 @@ abstract class AppLocalizations {
   /// **'This account has no password: it was made with Google or Apple sign-in. Set a password, then sign in here with it.'**
   String get signInNoPassword;
 
-  /// Button in place of Try again after signInNoPassword; opens Mozilla's page to set a password.
+  /// Button in place of Try again after signInNoPassword; opens Evolith's page to set a password.
   ///
   /// In en, this message translates to:
   /// **'Set a password'**
@@ -756,13 +756,13 @@ abstract class AppLocalizations {
   /// No description provided for @signInUnblockRejected.
   ///
   /// In en, this message translates to:
-  /// **'The unblock code was not accepted. Use the code from the latest email from Mozilla.'**
+  /// **'The unblock code was not accepted. Use the code from the latest email from Evolith.'**
   String get signInUnblockRejected;
 
   /// No description provided for @signInWrongCode.
   ///
   /// In en, this message translates to:
-  /// **'Wrong or expired code. Use the code from the latest email from Mozilla; an older code stops working when a new one is sent.'**
+  /// **'Wrong or expired code. Use the code from the latest email from Evolith; an older code stops working when a new one is sent.'**
   String get signInWrongCode;
 
   /// No description provided for @signInWrongTotp.
@@ -786,7 +786,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInNetwork.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla could not be reached. Check your internet and try again.'**
+  /// **'Evolith could not be reached. Check your internet and try again.'**
   String get signInNetwork;
 
   /// No description provided for @coreConnecting.
@@ -1026,7 +1026,7 @@ abstract class AppLocalizations {
   /// No description provided for @unofficialNote.
   ///
   /// In en, this message translates to:
-  /// **'Unofficial client. Not affiliated with Mozilla.'**
+  /// **'Secure, independent VPN client.'**
   String get unofficialNote;
 
   /// No description provided for @closeTitle.
@@ -1224,7 +1224,7 @@ abstract class AppLocalizations {
   /// No description provided for @noticePort.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla\'s proxy does not connect to port {port}. Only ports 80, 443, 8080 and 8443 go through the VPN.'**
+  /// **'Evolith\'s proxy does not connect to port {port}. Only ports 80, 443, 8080 and 8443 go through the VPN.'**
   String noticePort(String port);
 
   /// No description provided for @noticeCommand.
@@ -1260,13 +1260,13 @@ abstract class AppLocalizations {
   /// No description provided for @modeRecommendedHint.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla picks the location for you.'**
+  /// **'Evolith picks the location for you.'**
   String get modeRecommendedHint;
 
   /// No description provided for @modeFastestHint.
   ///
   /// In en, this message translates to:
-  /// **'The location with the lowest delay at each connection.'**
+  /// **'Lowest delay server.'**
   String get modeFastestHint;
 
   /// No description provided for @testDelay.
@@ -1308,7 +1308,7 @@ abstract class AppLocalizations {
   /// No description provided for @noServers.
   ///
   /// In en, this message translates to:
-  /// **'No servers yet. They appear once the core reaches Mozilla.'**
+  /// **'No servers yet. They appear once the core reaches Evolith.'**
   String get noServers;
 
   /// No description provided for @levelAll.
@@ -1398,7 +1398,7 @@ abstract class AppLocalizations {
   /// No description provided for @browserSignInBlocked.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla did not complete the final step of adding the account (HTTP 406).'**
+  /// **'Evolith did not complete the final step of adding the account (HTTP 406).'**
   String get browserSignInBlocked;
 
   /// No description provided for @browserSignInFallback.
@@ -1704,7 +1704,7 @@ abstract class AppLocalizations {
   /// No description provided for @portRefusedNote.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla\'s proxy does not connect to this port.'**
+  /// **'Evolith\'s proxy does not connect to this port.'**
   String get portRefusedNote;
 
   /// No description provided for @sectionAdvanced.
@@ -1770,7 +1770,7 @@ abstract class AppLocalizations {
   /// No description provided for @sectionBypass.
   ///
   /// In en, this message translates to:
-  /// **'If Mozilla is blocked'**
+  /// **'If Evolith is blocked'**
   String get sectionBypass;
 
   /// No description provided for @sharedRelay.
@@ -1782,7 +1782,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharedRelayHint.
   ///
   /// In en, this message translates to:
-  /// **'Use the app\'s shared relays if Mozilla blocks your region. An enabled personal relay takes priority.'**
+  /// **'Use the app\'s shared relays if Evolith blocks your region. An enabled personal relay takes priority.'**
   String get sharedRelayHint;
 
   /// No description provided for @personalRelay.
@@ -1806,7 +1806,7 @@ abstract class AppLocalizations {
   /// No description provided for @apiRelayHint.
   ///
   /// In en, this message translates to:
-  /// **'Your own Cloudflare Worker, or relay.php on your own host.\nUsed only when Mozilla doesn\'t answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.'**
+  /// **'Your own Cloudflare Worker, or relay.php on your own host.\nUsed only when Evolith doesn\'t answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.'**
   String get apiRelayHint;
 
   /// No description provided for @upstreamProxy.
@@ -1836,7 +1836,7 @@ abstract class AppLocalizations {
   /// No description provided for @upstreamProxyHint.
   ///
   /// In en, this message translates to:
-  /// **'The connection to Mozilla goes through this proxy, for networks that block or slow Mozilla.\nIf the proxy runs on this device, leave it out of the VPN.'**
+  /// **'The connection to Evolith goes through this proxy, for networks that block or slow Evolith.\nIf the proxy runs on this device, leave it out of the VPN.'**
   String get upstreamProxyHint;
 
   /// No description provided for @upstreamProxyInvalid.
@@ -2079,18 +2079,6 @@ abstract class AppLocalizations {
   /// **'Connection time'**
   String get connectionTime;
 
-  /// No description provided for @upload.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload'**
-  String get upload;
-
-  /// No description provided for @connectionTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Connection time'**
-  String get connectionTime;
-
   /// No description provided for @updateCheckFailed.
   ///
   /// In en, this message translates to:
@@ -2292,13 +2280,13 @@ abstract class AppLocalizations {
   /// No description provided for @failUnreachable.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reach Mozilla\'s servers. Try another internet connection.'**
+  /// **'Couldn\'t reach Evolith\'s servers. Try another internet connection.'**
   String get failUnreachable;
 
   /// No description provided for @failUpstreamProxy.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reach Mozilla through your upstream proxy. Check that it\'s running.'**
+  /// **'Couldn\'t reach Evolith through your upstream proxy. Check that it\'s running.'**
   String get failUpstreamProxy;
 
   /// No description provided for @failInsideVpn.
@@ -2310,7 +2298,7 @@ abstract class AppLocalizations {
   /// No description provided for @failRefused.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla\'s server refused the connection. Try again in a few minutes.'**
+  /// **'Evolith\'s server refused the connection. Try again in a few minutes.'**
   String get failRefused;
 
   /// No description provided for @failLocationRefused.
@@ -2346,19 +2334,19 @@ abstract class AppLocalizations {
   /// No description provided for @failNotEntitled.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla doesn\'t let this account use the VPN. Add another account.'**
+  /// **'Evolith doesn\'t let this account use the VPN. Add another account.'**
   String get failNotEntitled;
 
   /// No description provided for @failRegion.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla doesn\'t offer its service in your country.'**
+  /// **'Evolith doesn\'t offer its service in your country.'**
   String get failRegion;
 
   /// No description provided for @failServer.
   ///
   /// In en, this message translates to:
-  /// **'Mozilla\'s service has a temporary problem. The app tries again by itself.'**
+  /// **'Evolith\'s service has a temporary problem. The app tries again by itself.'**
   String get failServer;
 
   /// No description provided for @failNoAccount.
@@ -2712,7 +2700,7 @@ abstract class AppLocalizations {
   /// No description provided for @tunBusy.
   ///
   /// In en, this message translates to:
-  /// **'Another copy of spider firefox vpn is using TUN mode.'**
+  /// **'Another copy of EvolithVPN is using TUN mode.'**
   String get tunBusy;
 
   /// No description provided for @tunNoDriver.
@@ -2760,13 +2748,13 @@ abstract class AppLocalizations {
   /// macOS: the reason its administrator password prompt shows when the app installs the TUN mode's service.
   ///
   /// In en, this message translates to:
-  /// **'spider firefox vpn wants to install the service for TUN mode.'**
+  /// **'EvolithVPN wants to install the service for TUN mode.'**
   String get tunInstallPrompt;
 
   /// macOS: the reason its administrator password prompt shows when the app removes the TUN mode's service while the service does not run.
   ///
   /// In en, this message translates to:
-  /// **'spider firefox vpn wants to remove the service for TUN mode.'**
+  /// **'EvolithVPN wants to remove the service for TUN mode.'**
   String get tunRemovePrompt;
 
   /// No description provided for @tunRemoveFailed.
@@ -2790,7 +2778,7 @@ abstract class AppLocalizations {
   /// No description provided for @tunProgramsHint.
   ///
   /// In en, this message translates to:
-  /// **'They connect directly, not through Mozilla. Only for programs that work without a VPN.'**
+  /// **'They connect directly, not through Evolith. Only for programs that work without a VPN.'**
   String get tunProgramsHint;
 
   /// No description provided for @tunProgramsEmpty.
@@ -2973,7 +2961,7 @@ abstract class AppLocalizations {
   /// **'Blocked'**
   String get connRouteBlocked;
 
-  /// Mozilla's proxy connects to ports 80, 443, 8080, and 8443 only.
+  /// Evolith's proxy connects to ports 80, 443, 8080, and 8443 only.
   ///
   /// In en, this message translates to:
   /// **'Port refused'**
@@ -3000,7 +2988,7 @@ abstract class AppLocalizations {
   /// No description provided for @relayTestHint.
   ///
   /// In en, this message translates to:
-  /// **'Checks only the relay. No Mozilla request or account information is sent.'**
+  /// **'Checks only the relay. No Evolith request or account information is sent.'**
   String get relayTestHint;
 
   /// No description provided for @relayTestPassed.
@@ -3026,6 +3014,1152 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The test ended before a complete result was received.'**
   String get relayTestInterrupted;
+
+  /// No description provided for @accountsGuideUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox Accounts have unlimited data at the moment.'**
+  String get accountsGuideUnlimited;
+
+  /// No description provided for @delayFromLastTest.
+  ///
+  /// In en, this message translates to:
+  /// **'From the last test'**
+  String get delayFromLastTest;
+
+  /// No description provided for @settingsNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches that'**
+  String get settingsNoMatch;
+
+  /// No description provided for @dataUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Data usage'**
+  String get dataUsage;
+
+  /// No description provided for @usageToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get usageToday;
+
+  /// No description provided for @usageYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get usageYesterday;
+
+  /// No description provided for @usageNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing used yet.'**
+  String get usageNone;
+
+  /// No description provided for @usageDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get usageDown;
+
+  /// No description provided for @usageUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get usageUp;
+
+  /// No description provided for @usageVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN traffic'**
+  String get usageVpn;
+
+  /// No description provided for @usageDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct traffic'**
+  String get usageDirect;
+
+  /// No description provided for @usageReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset data usage'**
+  String get usageReset;
+
+  /// No description provided for @usageResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset data usage'**
+  String get usageResetTitle;
+
+  /// No description provided for @usageResetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All data usage history will be deleted. This cannot be undone.'**
+  String get usageResetBody;
+
+  /// No description provided for @usageResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get usageResetConfirm;
+
+  /// No description provided for @usageTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get usageTotal;
+
+  /// No description provided for @usageAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get usageAll;
+
+  /// No description provided for @usageWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get usageWeek;
+
+  /// No description provided for @usageMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get usageMonth;
+
+  /// No description provided for @usagePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String usagePage(int page, int pages);
+
+  /// No description provided for @usageNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Newer days'**
+  String get usageNewer;
+
+  /// No description provided for @usageOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Older days'**
+  String get usageOlder;
+
+  /// No description provided for @delayProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} tested'**
+  String delayProgress(int done, int total);
+
+  /// No description provided for @stopDelayTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopDelayTest;
+
+  /// No description provided for @tlsFragmentAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get tlsFragmentAuto;
+
+  /// No description provided for @tlsFragmentAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tries other methods if the normal connection fails.'**
+  String get tlsFragmentAutoHint;
+
+  /// No description provided for @showAppModeSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick VPN mode switch'**
+  String get showAppModeSwitch;
+
+  /// No description provided for @autostartShowsWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the app\'s window'**
+  String get autostartShowsWindow;
+
+  /// No description provided for @monthlyData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get monthlyData;
+
+  /// No description provided for @appClipboardImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Clipboard'**
+  String get appClipboardImport;
+
+  /// No description provided for @appClipboardExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to Clipboard'**
+  String get appClipboardExport;
+
+  /// No description provided for @appClipboardUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t access the clipboard.'**
+  String get appClipboardUnavailable;
+
+  /// No description provided for @appClipboardNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No installed apps match the package names in the clipboard.'**
+  String get appClipboardNoMatches;
+
+  /// No description provided for @appClipboardMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get appClipboardMerge;
+
+  /// No description provided for @appClipboardReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get appClipboardReplace;
+
+  /// No description provided for @appClipboardImportPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Found 1 installed app.} other{Found {count} installed apps.}} Add the matches to the current selection or replace it?'**
+  String appClipboardImportPrompt(int count);
+
+  /// No description provided for @appClipboardImported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Imported 1 app.} other{Imported {count} apps.}}'**
+  String appClipboardImported(int count);
+
+  /// No description provided for @appClipboardExported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Copied 1 package name.} other{Copied {count} package names.}}'**
+  String appClipboardExported(int count);
+
+  /// No description provided for @modeAllApps.
+  ///
+  /// In en, this message translates to:
+  /// **'All apps'**
+  String get modeAllApps;
+
+  /// No description provided for @modeAllAppsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All apps go through the VPN'**
+  String get modeAllAppsHint;
+
+  /// No description provided for @modeSelectedApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected apps'**
+  String get modeSelectedApps;
+
+  /// No description provided for @modeSelectedAppsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the selected apps'**
+  String get modeSelectedAppsHint;
+
+  /// No description provided for @selectedAppsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected apps  {count}'**
+  String selectedAppsCount(String count);
+
+  /// No description provided for @allTrafficThroughVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'All of the phone\'s traffic goes through the VPN.'**
+  String get allTrafficThroughVpn;
+
+  /// Settings section: Cloudflare's WARP as the way to Evolith.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP'**
+  String get warp;
+
+  /// What WARP does, under the switch.
+  ///
+  /// In en, this message translates to:
+  /// **'When your network blocks Evolith, the connection goes through Cloudflare\'s WARP.'**
+  String get warpHint;
+
+  /// This build has no WARP engine.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP is not included in this build.'**
+  String get warpUnavailable;
+
+  /// Label before the Cloudflare address WARP uses.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP server'**
+  String get warpServer;
+
+  /// Label before the exit country's flag and name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sites see'**
+  String get warpSitesSee;
+
+  /// Expandable list of the WARP engine's log lines.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP log'**
+  String get warpLog;
+
+  /// Home page, under the location: the connection goes through WARP.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected through WARP'**
+  String get warpHelped;
+
+  /// Label before this network's operator, e.g. AS44244 Irancell.
+  ///
+  /// In en, this message translates to:
+  /// **'Your network'**
+  String get warpNetwork;
+
+  /// Button: send one request through WARP.
+  ///
+  /// In en, this message translates to:
+  /// **'Test WARP'**
+  String get warpTest;
+
+  /// The WARP test is running.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get warpTesting;
+
+  /// WARP page: the WARP test failed; why is said under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not work'**
+  String get warpTestFailed;
+
+  /// Connections list: a routing rule sent it through WARP alone.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP'**
+  String get connRouteWarp;
+
+  /// Label before where WARP itself comes out (its flag, data center, address).
+  ///
+  /// In en, this message translates to:
+  /// **'WARP\'s own exit'**
+  String get warpExit;
+
+  /// Button: copy the WARP log.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the log'**
+  String get warpLogCopy;
+
+  /// Button: clear the WARP log.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the log'**
+  String get warpLogClear;
+
+  /// Title of the steps the connection takes: network, WARP, exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection path'**
+  String get warpPath;
+
+  /// Warning dialog title before turning WARP-only on.
+  ///
+  /// In en, this message translates to:
+  /// **'Use WARP only?'**
+  String get warpOnlyWarnTitle;
+
+  /// Warning dialog text before turning WARP-only on.
+  ///
+  /// In en, this message translates to:
+  /// **'Evolith won\'t be used, and all connections will go through WARP. Are you sure?'**
+  String get warpOnlyWarn;
+
+  /// Warning dialog button that turns WARP-only on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get warpOnlyConfirm;
+
+  /// A connection through WARP failed: WARP is not up yet, or refused it.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP is finding a way through. Please wait.'**
+  String get failWarp;
+
+  /// Upstream proxy: the button that tests the proxy as the form holds it.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get upstreamProxyTest;
+
+  /// Upstream proxy test: traffic came back through the proxy.
+  ///
+  /// In en, this message translates to:
+  /// **'The proxy works'**
+  String get upstreamProxyWorks;
+
+  /// Upstream proxy test: nothing came back through the proxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing came back through this proxy. Check the address, the port, and the login.'**
+  String get upstreamProxyNoAnswer;
+
+  /// WARP settings: the choice of how WARP is used (network.warp_enabled, warp_always, warp_only).
+  ///
+  /// In en, this message translates to:
+  /// **'WARP mode'**
+  String get warpMode;
+
+  /// No description provided for @warpModeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get warpModeAuto;
+
+  /// No description provided for @warpModeAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connects to Evolith directly first, and through WARP if that fails.'**
+  String get warpModeAutoHint;
+
+  /// No description provided for @warpModeAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Always through WARP'**
+  String get warpModeAlways;
+
+  /// No description provided for @warpModeAlwaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection to Evolith always goes through WARP.'**
+  String get warpModeAlwaysHint;
+
+  /// No description provided for @warpModeOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP only'**
+  String get warpModeOnly;
+
+  /// No description provided for @warpModeOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Evolith is skipped and everything goes through WARP.'**
+  String get warpModeOnlyHint;
+
+  /// No description provided for @warpModeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get warpModeOff;
+
+  /// No description provided for @warpModeOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP isn\'t used.'**
+  String get warpModeOffHint;
+
+  /// Home page, after a connect through WARP was given up (the proxy is off again).
+  ///
+  /// In en, this message translates to:
+  /// **'WARP couldn\'t connect. Try again.'**
+  String get failWarpGaveUp;
+
+  /// No description provided for @engineEvolith.
+  ///
+  /// In en, this message translates to:
+  /// **'Evolith'**
+  String get engineEvolith;
+
+  /// No description provided for @engineElectron.
+  ///
+  /// In en, this message translates to:
+  /// **'Electron'**
+  String get engineElectron;
+
+  /// No description provided for @switchEngineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch connection mode?'**
+  String get switchEngineTitle;
+
+  /// No description provided for @switchEngineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are currently connected via {current}. Do you want to disconnect from {current} and connect via {next}?'**
+  String switchEngineBody(String current, String next);
+
+  /// No description provided for @switchEngineConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch & Connect'**
+  String get switchEngineConfirm;
+
+  /// No description provided for @generalElectronSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'General Electron Settings'**
+  String get generalElectronSettings;
+
+  /// No description provided for @electronAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get electronAccountTitle;
+
+  /// No description provided for @electronSettingsGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Electron (WARP MASQUE)'**
+  String get electronSettingsGroup;
+
+  /// No description provided for @splitTunneling.
+  ///
+  /// In en, this message translates to:
+  /// **'Split Tunneling'**
+  String get splitTunneling;
+
+  /// No description provided for @splitTunnelingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose apps and websites that bypass the VPN'**
+  String get splitTunnelingHint;
+
+  /// No description provided for @splitAppsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps'**
+  String get splitAppsTab;
+
+  /// No description provided for @splitWebsitesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Websites'**
+  String get splitWebsitesTab;
+
+  /// No description provided for @addWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add website'**
+  String get addWebsite;
+
+  /// No description provided for @addWebsiteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'example.com'**
+  String get addWebsiteHint;
+
+  /// No description provided for @noWebsitesBypassed.
+  ///
+  /// In en, this message translates to:
+  /// **'No websites bypassed yet'**
+  String get noWebsitesBypassed;
+
+  /// No description provided for @infoChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Information channel'**
+  String get infoChannel;
+
+  /// No description provided for @joinChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Join channel'**
+  String get joinChannel;
+
+  /// No description provided for @navTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get navTools;
+
+  /// No description provided for @connectionToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection Tools'**
+  String get connectionToolsTitle;
+
+  /// No description provided for @connectionToolsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced tools to manage and optimize your connection'**
+  String get connectionToolsSubtitle;
+
+  /// No description provided for @hotspotSharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotspot Sharing'**
+  String get hotspotSharingTitle;
+
+  /// No description provided for @hotspotSharingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your VPN connection with devices connected to your phone hotspot'**
+  String get hotspotSharingDesc;
+
+  /// No description provided for @multiLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'NexaNet Mergeing'**
+  String get multiLinkTitle;
+
+  /// No description provided for @multiLinkDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Smartly combine multiple internet connections to distribute traffic'**
+  String get multiLinkDesc;
+
+  /// No description provided for @moreSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'More settings'**
+  String get moreSettings;
+
+  /// No description provided for @toolsStatusInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get toolsStatusInactive;
+
+  /// No description provided for @toolsStatusChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking networks'**
+  String get toolsStatusChecking;
+
+  /// No description provided for @toolsStatusPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get toolsStatusPreparing;
+
+  /// No description provided for @toolsStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get toolsStatusActive;
+
+  /// No description provided for @toolsStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get toolsStatusRunning;
+
+  /// No description provided for @toolsStatusError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get toolsStatusError;
+
+  /// No description provided for @hotspotOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Hotspot First'**
+  String get hotspotOffTitle;
+
+  /// No description provided for @hotspotOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To use Hotspot Sharing, first turn on your device hotspot in system settings, then enable this feature in Evolith.'**
+  String get hotspotOffBody;
+
+  /// No description provided for @hotspotOffGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotspot Settings'**
+  String get hotspotOffGuide;
+
+  /// No description provided for @understood.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get understood;
+
+  /// No description provided for @vpnRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN Not Connected'**
+  String get vpnRequiredTitle;
+
+  /// No description provided for @vpnRequiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To share your VPN connection, connect to an Evolith server first.'**
+  String get vpnRequiredBody;
+
+  /// No description provided for @goToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home'**
+  String get goToHome;
+
+  /// No description provided for @disableMultiLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable NexaNet Mergeing First'**
+  String get disableMultiLinkTitle;
+
+  /// No description provided for @disableMultiLinkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'NexaNet Mergeing is currently active and only works with the Evolith engine. Disable NexaNet Mergeing first to use Electron.'**
+  String get disableMultiLinkBody;
+
+  /// No description provided for @goToMultiLinkSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to NexaNet Mergeing Settings'**
+  String get goToMultiLinkSettings;
+
+  /// No description provided for @multiLinkEvolithOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatible with Evolith'**
+  String get multiLinkEvolithOnlyTitle;
+
+  /// No description provided for @multiLinkEvolithOnlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch your connection engine to Evolith first to use NexaNet Mergeing.'**
+  String get multiLinkEvolithOnlyBody;
+
+  /// No description provided for @multiLinkSecondNetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Second Network Found'**
+  String get multiLinkSecondNetTitle;
+
+  /// No description provided for @multiLinkSecondNetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'NexaNet Mergeing requires at least two usable internet connections. Please enable another connection (e.g. Wi-Fi + Mobile Data).'**
+  String get multiLinkSecondNetBody;
+
+  /// No description provided for @hotspotProxySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy Settings'**
+  String get hotspotProxySettings;
+
+  /// No description provided for @hotspotSecuritySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Security & Authentication'**
+  String get hotspotSecuritySettings;
+
+  /// No description provided for @hotspotClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected Devices'**
+  String get hotspotClients;
+
+  /// No description provided for @hotspotNoClients.
+  ///
+  /// In en, this message translates to:
+  /// **'No active proxy clients connected'**
+  String get hotspotNoClients;
+
+  /// No description provided for @hotspotBehavior.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Behavior'**
+  String get hotspotBehavior;
+
+  /// No description provided for @hotspotAutoStopVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-stop when VPN disconnects'**
+  String get hotspotAutoStopVpn;
+
+  /// No description provided for @hotspotAutoStopHotspot.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-stop when Hotspot turns off'**
+  String get hotspotAutoStopHotspot;
+
+  /// No description provided for @hotspotManualProxyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-root mode: configure the proxy IP and port below on your target device.'**
+  String get hotspotManualProxyNote;
+
+  /// No description provided for @hotspotSocksPort.
+  ///
+  /// In en, this message translates to:
+  /// **'SOCKS5 Port'**
+  String get hotspotSocksPort;
+
+  /// No description provided for @hotspotHttpPort.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP CONNECT Port'**
+  String get hotspotHttpPort;
+
+  /// No description provided for @hotspotAuthToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Require username & password'**
+  String get hotspotAuthToggle;
+
+  /// No description provided for @hotspotRandomCreds.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate random'**
+  String get hotspotRandomCreds;
+
+  /// No description provided for @hotspotCopyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy connection info'**
+  String get hotspotCopyInfo;
+
+  /// No description provided for @hotspotCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection info copied'**
+  String get hotspotCopied;
+
+  /// No description provided for @multiLinkNetworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Networks'**
+  String get multiLinkNetworks;
+
+  /// No description provided for @multiLinkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Distribution Mode'**
+  String get multiLinkMode;
+
+  /// No description provided for @multiLinkModeSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart'**
+  String get multiLinkModeSmart;
+
+  /// No description provided for @multiLinkModeSmartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Distributes new connections based on live latency and link health'**
+  String get multiLinkModeSmartHint;
+
+  /// No description provided for @multiLinkModeBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get multiLinkModeBalanced;
+
+  /// No description provided for @multiLinkModeBalancedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Evenly distributes connections across selected networks'**
+  String get multiLinkModeBalancedHint;
+
+  /// No description provided for @multiLinkModePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get multiLinkModePriority;
+
+  /// No description provided for @multiLinkModePriorityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the primary network and fails over automatically if it drops'**
+  String get multiLinkModePriorityHint;
+
+  /// No description provided for @multiLinkMobileData.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Data Management'**
+  String get multiLinkMobileData;
+
+  /// No description provided for @multiLinkUseMobileData.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Mobile Data in NexaNet Mergeing'**
+  String get multiLinkUseMobileData;
+
+  /// No description provided for @multiLinkMobileLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data limit (MB, 0 = unlimited)'**
+  String get multiLinkMobileLimit;
+
+  /// No description provided for @multiLinkPerConnectionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'NexaNet Mergeing distributes independent parallel connections across active links (single-stream transfers use one link).'**
+  String get multiLinkPerConnectionNote;
+
+  /// No description provided for @pressBackAgainToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit'**
+  String get pressBackAgainToExit;
+
+  /// No description provided for @userAccountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'User Account'**
+  String get userAccountSection;
+
+  /// No description provided for @accountCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountCardTitle;
+
+  /// No description provided for @setTokenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Token'**
+  String get setTokenLabel;
+
+  /// No description provided for @buyTokenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy Token'**
+  String get buyTokenLabel;
+
+  /// No description provided for @changeTokenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Token'**
+  String get changeTokenLabel;
+
+  /// No description provided for @tokenIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Token ID'**
+  String get tokenIdLabel;
+
+  /// No description provided for @remainingTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining Time'**
+  String get remainingTimeLabel;
+
+  /// No description provided for @timeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get timeLabel;
+
+  /// No description provided for @daysUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get daysUnit;
+
+  /// No description provided for @unlimitedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get unlimitedLabel;
+
+  /// No description provided for @proUpgradeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro Subscription Required'**
+  String get proUpgradeTitle;
+
+  /// No description provided for @proUpgradeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To unlock all premium servers, Electron mode, and NexaNet Mergeing, please activate a Pro token in Settings.'**
+  String get proUpgradeBody;
+
+  /// No description provided for @goToSettingsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings'**
+  String get goToSettingsLabel;
+
+  /// No description provided for @modeViewOnlyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This connection mode is currently set to view-only by the administrator.'**
+  String get modeViewOnlyNotice;
+
+  /// No description provided for @setTokenIdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Token ID'**
+  String get setTokenIdTitle;
+
+  /// No description provided for @submitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submitLabel;
+
+  /// No description provided for @changeTokenConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Token?'**
+  String get changeTokenConfirmTitle;
+
+  /// No description provided for @changeTokenConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to replace your active token?'**
+  String get changeTokenConfirmBody;
+
+  /// No description provided for @confirmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirmLabel;
+
+  /// No description provided for @tokenNotFoundError.
+  ///
+  /// In en, this message translates to:
+  /// **'The Desired Token Was Not Found / Check The Token Code'**
+  String get tokenNotFoundError;
+
+  /// No description provided for @tokenExpiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'This Token Has Expired'**
+  String get tokenExpiredError;
+
+  /// No description provided for @tokenDisabledError.
+  ///
+  /// In en, this message translates to:
+  /// **'This Token Is Disabled'**
+  String get tokenDisabledError;
+
+  /// No description provided for @tokenNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection error — please check your internet and try again'**
+  String get tokenNetworkError;
+
+  /// No description provided for @chooseLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Language'**
+  String get chooseLanguageTitle;
+
+  /// No description provided for @chooseLanguageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your preferred language for Evolith VPN'**
+  String get chooseLanguageSubtitle;
+
+  /// No description provided for @hotspotIpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotspot IP'**
+  String get hotspotIpLabel;
+
+  /// No description provided for @hotspotUsernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get hotspotUsernameLabel;
+
+  /// No description provided for @hotspotPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get hotspotPasswordLabel;
+
+  /// No description provided for @blockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockLabel;
+
+  /// No description provided for @unblockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblockLabel;
+
+  /// No description provided for @multiLinkDualSimTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Dual-SIM Data (SIM 1 & SIM 2)'**
+  String get multiLinkDualSimTitle;
+
+  /// No description provided for @multiLinkDualSimDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep both SIM 1 and SIM 2 active alongside Wi-Fi when supported'**
+  String get multiLinkDualSimDesc;
+
+  /// No description provided for @multiLinkAutoFailoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic Failover'**
+  String get multiLinkAutoFailoverTitle;
+
+  /// No description provided for @multiLinkAutoFailoverDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically route around failing or disconnected paths'**
+  String get multiLinkAutoFailoverDesc;
+
+  /// No description provided for @multiLinkAutoRecoveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Network Recovery'**
+  String get multiLinkAutoRecoveryTitle;
+
+  /// No description provided for @multiLinkAutoRecoveryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-admit recovered networks after cooldown'**
+  String get multiLinkAutoRecoveryDesc;
+
+  /// No description provided for @dualSimDsdaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual-SIM DSDA Active'**
+  String get dualSimDsdaTitle;
+
+  /// No description provided for @dualSimDsdaDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Concurrent mobile data across SIM 1 + SIM 2 is supported alongside Wi-Fi.'**
+  String get dualSimDsdaDesc;
+
+  /// No description provided for @dualSimDsdsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual-SIM DSDS Hardware'**
+  String get dualSimDsdsTitle;
+
+  /// No description provided for @dualSimDsdsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Device hardware supports 1 active mobile data SIM at a time alongside Wi-Fi.'**
+  String get dualSimDsdsDesc;
+
+  /// No description provided for @singleSimMultiPathTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single-SIM / Standard Multi-Path'**
+  String get singleSimMultiPathTitle;
+
+  /// No description provided for @singleSimMultiPathDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi + active Mobile Data can operate concurrently when both are enabled.'**
+  String get singleSimMultiPathDesc;
 }
 
 class _AppLocalizationsDelegate

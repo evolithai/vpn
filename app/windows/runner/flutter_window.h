@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "desktop_bridge.h"
+#include "usque_pipe_bridge.h"
 #include "win32_window.h"
 
 // A window that does nothing but host a Flutter view.
@@ -38,6 +39,7 @@ class FlutterWindow : public Win32Window {
 
   // The close button and the tray icon, driven from Dart.
   std::unique_ptr<DesktopBridge> bridge_;
+  std::unique_ptr<UsquePipeBridge> usque_bridge_;
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_

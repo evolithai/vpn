@@ -10,6 +10,9 @@ enum CloseAction { ask, tray, quit }
 /// the in-app browser on supported platforms.
 enum SignInMethod { api, browser }
 
+/// Which VPN connection engine/mode is active on the Home screen.
+enum EngineMode { evolith, electron }
+
 /// The app's own preferences (language, theme, close button), kept in
 /// `app-settings.json` in the data folder beside the core's files. The VPN
 /// settings belong to the core.
@@ -21,7 +24,7 @@ class AppSettings extends ChangeNotifier {
   /// A language code (`en`, `fa`, `zh`, `ru`), or empty for the system
   /// language.
   String language = '';
-  ThemeMode themeMode = ThemeMode.system;
+  ThemeMode themeMode = ThemeMode.light;
   CloseAction closeAction = CloseAction.ask;
 
   /// True until the user finished the welcome page.
@@ -38,6 +41,48 @@ class AppSettings extends ChangeNotifier {
 
   /// How a new account signs in (the accounts page's row).
   SignInMethod signInMethod = SignInMethod.api;
+
+  /// Active connection engine mode (`evolith` vs `electron`).
+  EngineMode engineMode = EngineMode.evolith;
+
+  /// Hotspot Sharing preferences (configuration only; live status comes from native service).
+  bool hotspotSocksEnabled = true;
+  int hotspotSocksPort = 1080;
+  bool hotspotHttpEnabled = true;
+  int hotspotHttpPort = 8080;
+  bool hotspotAuthEnabled = false;
+  String hotspotUsername = '';
+  String hotspotPassword = '';
+  bool hotspotAutoStopVpn = true;
+  bool hotspotAutoStopHotspot = true;
+
+  /// Multi-Link preferences (configuration only; live status comes from Go core).
+  String multiLinkMode = 'smart';
+  bool multiLinkMobileDataEnabled = true;
+  int multiLinkMobileLimitMb = 0;
+  List<String> multiLinkExcludedInterfaces = const [];
+  List<String> multiLinkPriorityOrder = const [];
+  bool multiLinkAutoFailover = true;
+  bool multiLinkAutoRecovery = true;
+  bool multiLinkDualSimEnabled = true;
+
+  /// Web-panel token & plan policy (https://evolith.diaraedu.site/).
+  String accountToken = '';
+  String accountPlan = 'free';
+  String accountLabel = '';
+  String accountExpiresAt = '';
+  Map<String, String> appModesFree = const {
+    'evolith': 'full',
+    'electron': 'full',
+    'nexanet': 'full',
+  };
+  Map<String, String> appModesPremium = const {
+    'evolith': 'full',
+    'electron': 'full',
+    'nexanet': 'full',
+  };
+  bool languagePicked = false;
+  List<String> freeCountryCodes = const [];
 
   /// When the user closed the "account running out" notice; it stays away
   /// for a day after.
@@ -197,7 +242,7 @@ class AppSettings extends ChangeNotifier {
           s.language = l;
         }
         s.themeMode =
-            ThemeMode.values.asNameMap()[j['theme']] ?? ThemeMode.system;
+            ThemeMode.values.asNameMap()[j['theme']] ?? ThemeMode.light;
         s.closeAction =
             CloseAction.values.asNameMap()[j['close']] ?? CloseAction.ask;
         s.firstRun = j['welcome_done'] != true;
@@ -205,6 +250,8 @@ class AppSettings extends ChangeNotifier {
         s.signInMethod =
             SignInMethod.values.asNameMap()[j['signin_method']] ??
             s.signInMethod;
+        s.engineMode =
+            EngineMode.values.asNameMap()[j['engine_mode']] ?? s.engineMode;
         if (j['dismissed_update'] case final String v) s.dismissedUpdate = v;
         if (j['update_version'] case final String v) s.updateVersion = v;
         if (j['update_url'] case final String v) s.updateUrl = v;
@@ -235,6 +282,79 @@ class AppSettings extends ChangeNotifier {
         s.udpNotice = j['udp_notice'] != false;
         if (j['usage_month'] case final String v) s.usageMonth = v;
         if (j['usage_bytes'] case final int v) s.usageBytes = v;
+        if (j['hotspot_socks_enabled'] is bool) {
+          s.hotspotSocksEnabled = j['hotspot_socks_enabled'] == true;
+        }
+        if (j['hotspot_socks_port'] case final int v when v > 0 && v <= 65535) {
+          s.hotspotSocksPort = v;
+        }
+        if (j['hotspot_http_enabled'] is bool) {
+          s.hotspotHttpEnabled = j['hotspot_http_enabled'] == true;
+        }
+        if (j['hotspot_http_port'] case final int v when v > 0 && v <= 65535) {
+          s.hotspotHttpPort = v;
+        }
+        s.hotspotAuthEnabled = j['hotspot_auth_enabled'] == true;
+        if (j['multilink_priority_order'] case final List list) {
+          s.multiLinkPriorityOrder = [for (final x in list) '$x'];
+        }
+        if (j['multilink_auto_failover'] is bool) {
+          s.multiLinkAutoFailover = j['multilink_auto_failover'] == true;
+        }
+        if (j['multilink_auto_recovery'] is bool) {
+          s.multiLinkAutoRecovery = j['multilink_auto_recovery'] == true;
+        }
+        if (j['multilink_dual_sim'] is bool) {
+          s.multiLinkDualSimEnabled = j['multilink_dual_sim'] == true;
+        }
+        if (j['account_token'] case final String v) s.accountToken = v;
+        if (j['account_plan'] case final String v) s.accountPlan = v;
+        if (j['account_label'] case final String v) s.accountLabel = v;
+        if (j['account_expires_at'] case final String v) {
+          s.accountExpiresAt = v;
+        }
+        s.languagePicked = j['language_picked'] == true;
+        if (j['free_country_codes'] case final List<Object?> v) {
+          s.freeCountryCodes = v
+              .whereType<String>()
+              .map((e) => e.trim().toUpperCase())
+              .where((e) => e.isNotEmpty)
+              .take(2)
+              .toList(growable: false);
+        }
+        if (j['app_modes_free'] case final Map m) {
+          s.appModesFree = {
+            ...s.appModesFree,
+            for (final e in m.entries) '${e.key}': '${e.value}',
+          };
+        }
+        if (j['app_modes_premium'] case final Map m) {
+          s.appModesPremium = {
+            ...s.appModesPremium,
+            for (final e in m.entries) '${e.key}': '${e.value}',
+          };
+        }
+        if (j['hotspot_username'] case final String v) s.hotspotUsername = v;
+        if (j['hotspot_password'] case final String v) s.hotspotPassword = v;
+        if (j['hotspot_auto_stop_vpn'] is bool) {
+          s.hotspotAutoStopVpn = j['hotspot_auto_stop_vpn'] == true;
+        }
+        if (j['hotspot_auto_stop_hotspot'] is bool) {
+          s.hotspotAutoStopHotspot = j['hotspot_auto_stop_hotspot'] == true;
+        }
+        if (j['multilink_mode'] case final String v
+            when const {'smart', 'balanced', 'priority'}.contains(v)) {
+          s.multiLinkMode = v;
+        }
+        if (j['multilink_mobile_data'] is bool) {
+          s.multiLinkMobileDataEnabled = j['multilink_mobile_data'] == true;
+        }
+        if (j['multilink_mobile_limit_mb'] case final int v when v >= 0) {
+          s.multiLinkMobileLimitMb = v;
+        }
+        if (j['multilink_excluded'] case final List<Object?> v) {
+          s.multiLinkExcludedInterfaces = [for (final item in v) '$item'];
+        }
         if (j['usage_last_total'] case final int v) s._usageLastTotal = v;
         if (j['hidden_connection_columns'] case final List<Object?> v) {
           s.hiddenConnectionColumns = {...v.whereType<String>()};
@@ -254,6 +374,7 @@ class AppSettings extends ChangeNotifier {
     ThemeMode? themeMode,
     CloseAction? closeAction,
     SignInMethod? signInMethod,
+    EngineMode? engineMode,
     bool? firstRun,
     bool? showPublicIp,
     DateTime? lowQuotaDismissedAt,
@@ -269,7 +390,71 @@ class AppSettings extends ChangeNotifier {
     bool? autoConnect,
     bool? udpNotice,
     Set<String>? hiddenConnectionColumns,
+    bool? hotspotSocksEnabled,
+    int? hotspotSocksPort,
+    bool? hotspotHttpEnabled,
+    int? hotspotHttpPort,
+    bool? hotspotAuthEnabled,
+    String? hotspotUsername,
+    String? hotspotPassword,
+    bool? hotspotAutoStopVpn,
+    bool? hotspotAutoStopHotspot,
+    String? multiLinkMode,
+    bool? multiLinkMobileDataEnabled,
+    int? multiLinkMobileLimitMb,
+    List<String>? multiLinkExcludedInterfaces,
+    List<String>? multiLinkPriorityOrder,
+    bool? multiLinkAutoFailover,
+    bool? multiLinkAutoRecovery,
+    bool? multiLinkDualSimEnabled,
+    String? accountToken,
+    String? accountPlan,
+    String? accountLabel,
+    String? accountExpiresAt,
+    bool? languagePicked,
+    List<String>? freeCountryCodes,
+    Map<String, String>? appModesFree,
+    Map<String, String>? appModesPremium,
   }) {
+    this.hotspotSocksEnabled = hotspotSocksEnabled ?? this.hotspotSocksEnabled;
+    this.hotspotSocksPort = hotspotSocksPort ?? this.hotspotSocksPort;
+    this.hotspotHttpEnabled = hotspotHttpEnabled ?? this.hotspotHttpEnabled;
+    this.hotspotHttpPort = hotspotHttpPort ?? this.hotspotHttpPort;
+    this.hotspotAuthEnabled = hotspotAuthEnabled ?? this.hotspotAuthEnabled;
+    this.hotspotUsername = hotspotUsername ?? this.hotspotUsername;
+    this.hotspotPassword = hotspotPassword ?? this.hotspotPassword;
+    this.hotspotAutoStopVpn = hotspotAutoStopVpn ?? this.hotspotAutoStopVpn;
+    this.hotspotAutoStopHotspot =
+        hotspotAutoStopHotspot ?? this.hotspotAutoStopHotspot;
+    this.multiLinkMode = multiLinkMode ?? this.multiLinkMode;
+    this.multiLinkMobileDataEnabled =
+        multiLinkMobileDataEnabled ?? this.multiLinkMobileDataEnabled;
+    this.multiLinkMobileLimitMb =
+        multiLinkMobileLimitMb ?? this.multiLinkMobileLimitMb;
+    this.multiLinkExcludedInterfaces =
+        multiLinkExcludedInterfaces ?? this.multiLinkExcludedInterfaces;
+    this.multiLinkPriorityOrder =
+        multiLinkPriorityOrder ?? this.multiLinkPriorityOrder;
+    this.multiLinkAutoFailover =
+        multiLinkAutoFailover ?? this.multiLinkAutoFailover;
+    this.multiLinkAutoRecovery =
+        multiLinkAutoRecovery ?? this.multiLinkAutoRecovery;
+    this.multiLinkDualSimEnabled =
+        multiLinkDualSimEnabled ?? this.multiLinkDualSimEnabled;
+    this.accountToken = accountToken ?? this.accountToken;
+    this.accountPlan = accountPlan ?? this.accountPlan;
+    this.accountLabel = accountLabel ?? this.accountLabel;
+    this.accountExpiresAt = accountExpiresAt ?? this.accountExpiresAt;
+    this.languagePicked = languagePicked ?? this.languagePicked;
+    if (freeCountryCodes != null) {
+      this.freeCountryCodes = freeCountryCodes
+          .map((e) => e.trim().toUpperCase())
+          .where((e) => e.isNotEmpty)
+          .take(2)
+          .toList(growable: false);
+    }
+    this.appModesFree = appModesFree ?? this.appModesFree;
+    this.appModesPremium = appModesPremium ?? this.appModesPremium;
     this.hiddenConnectionColumns =
         hiddenConnectionColumns ?? this.hiddenConnectionColumns;
     this.udpNotice = udpNotice ?? this.udpNotice;
@@ -291,6 +476,7 @@ class AppSettings extends ChangeNotifier {
     this.themeMode = themeMode ?? this.themeMode;
     this.closeAction = closeAction ?? this.closeAction;
     this.signInMethod = signInMethod ?? this.signInMethod;
+    this.engineMode = engineMode ?? this.engineMode;
     notifyListeners();
     _saveTail = _saveTail.then((_) => _save());
   }
@@ -336,6 +522,7 @@ class AppSettings extends ChangeNotifier {
           'theme': themeMode.name,
           'close': closeAction.name,
           'signin_method': signInMethod.name,
+          'engine_mode': engineMode.name,
           'welcome_done': !firstRun,
           'show_public_ip': showPublicIp,
           'low_quota_dismissed_at': lowQuotaDismissedAt?.toIso8601String(),
@@ -354,6 +541,31 @@ class AppSettings extends ChangeNotifier {
           'usage_bytes': usageBytes,
           'usage_last_total': _usageLastTotal,
           'hidden_connection_columns': hiddenConnectionColumns.toList(),
+          'hotspot_socks_enabled': hotspotSocksEnabled,
+          'hotspot_socks_port': hotspotSocksPort,
+          'hotspot_http_enabled': hotspotHttpEnabled,
+          'hotspot_http_port': hotspotHttpPort,
+          'hotspot_auth_enabled': hotspotAuthEnabled,
+          'hotspot_username': hotspotUsername,
+          'hotspot_password': hotspotPassword,
+          'hotspot_auto_stop_vpn': hotspotAutoStopVpn,
+          'hotspot_auto_stop_hotspot': hotspotAutoStopHotspot,
+          'multilink_mode': multiLinkMode,
+          'multilink_mobile_data': multiLinkMobileDataEnabled,
+          'multilink_mobile_limit_mb': multiLinkMobileLimitMb,
+          'multilink_excluded': multiLinkExcludedInterfaces,
+          'multilink_priority_order': multiLinkPriorityOrder,
+          'multilink_auto_failover': multiLinkAutoFailover,
+          'multilink_auto_recovery': multiLinkAutoRecovery,
+          'multilink_dual_sim': multiLinkDualSimEnabled,
+          'account_token': accountToken,
+          'account_plan': accountPlan,
+          'account_label': accountLabel,
+          'account_expires_at': accountExpiresAt,
+          'language_picked': languagePicked,
+          'free_country_codes': freeCountryCodes,
+          'app_modes_free': appModesFree,
+          'app_modes_premium': appModesPremium,
         }),
       );
     } on FileSystemException {

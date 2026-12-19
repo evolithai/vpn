@@ -182,6 +182,35 @@ Win32Window::MessageHandler(HWND hwnd,
                             WPARAM const wparam,
                             LPARAM const lparam) noexcept {
   switch (message) {
+    case WM_NCCALCSIZE:
+      if (wparam == TRUE) {
+        return 0;
+      }
+      break;
+
+    case WM_NCHITTEST: {
+      LRESULT hit = DefWindowProc(hwnd, message, wparam, lparam);
+      if (hit != HTCLIENT) return hit;
+      RECT rc;
+      GetWindowRect(hwnd, &rc);
+      LONG x = static_cast<SHORT>(LOWORD(lparam));
+      LONG y = static_cast<SHORT>(HIWORD(lparam));
+      const LONG border = 6;
+      bool left = x >= rc.left && x < rc.left + border;
+      bool right = x <= rc.right && x > rc.right - border;
+      bool top = y >= rc.top && y < rc.top + border;
+      bool bottom = y <= rc.bottom && y > rc.bottom - border;
+      if (top && left) return HTTOPLEFT;
+      if (top && right) return HTTOPRIGHT;
+      if (bottom && left) return HTBOTTOMLEFT;
+      if (bottom && right) return HTBOTTOMRIGHT;
+      if (left) return HTLEFT;
+      if (right) return HTRIGHT;
+      if (top) return HTTOP;
+      if (bottom) return HTBOTTOM;
+      return HTCLIENT;
+    }
+
     case WM_DESTROY:
       window_handle_ = nullptr;
       Destroy();
@@ -288,4 +317,6 @@ void Win32Window::UpdateTheme(HWND const window) {
     DwmSetWindowAttribute(window, DWMWA_USE_IMMERSIVE_DARK_MODE,
                           &enable_dark_mode, sizeof(enable_dark_mode));
   }
+  DWORD corner_pref = 2; // DWMWCP_ROUND
+  DwmSetWindowAttribute(window, 33, &corner_pref, sizeof(corner_pref));
 }

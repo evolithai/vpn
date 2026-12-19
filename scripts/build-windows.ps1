@@ -16,8 +16,7 @@
 # The core and the TUN service get the public half of the update signing key
 # (scripts\signing-key.ps1): the app installs only releases whose
 # SHA256SUMS.txt its private half signed.
-# PowerShell 7: Windows PowerShell 5.1 writes zip paths with backslashes.
-#Requires -Version 7
+# PowerShell 5.1+ / 7+ compatible.
 param([string]$AppVersion)
 $ErrorActionPreference = 'Stop'
 
@@ -26,7 +25,7 @@ $match = Select-String -Path "$root\app\pubspec.yaml" -Pattern '^version:\s*(\d+
 if (-not $match) { throw 'No version in app\pubspec.yaml' }
 $version = $match.Matches[0].Groups[1].Value
 if ($AppVersion) { $version = $AppVersion }
-$out = "$root\dist\Arman-VPN-$version"
+$out = "$root\dist\EvolithVPN-$version"
 if (Test-Path $out) { throw "$out already exists; bump the version in app\pubspec.yaml" }
 
 # Inno Setup's compiler: ISCC on the PATH, else its usual places.
@@ -51,7 +50,7 @@ try {
     flutter pub get --offline
     if ($LASTEXITCODE -ne 0) { flutter pub get }
     if ($LASTEXITCODE -ne 0) { throw 'flutter pub get failed' }
-    flutter build windows --release --no-pub --dart-define=APP_VERSION=$version
+    flutter build windows --release --no-pub --dart-define=APP_VERSION=$version --dart-define=GITHUB_REPO=ppj30088-hash/firefox-spider-vpn
     if ($LASTEXITCODE -ne 0) { throw 'flutter build failed' }
 } finally { Pop-Location }
 
@@ -72,29 +71,37 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'go generate failed' }
     $ldflags = "-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=$version"
     if ($public) { $ldflags += " -X github.com/armanlife/arman-vpn-client/core/internal/signing.Key=$public" }
-    go build -trimpath -ldflags $ldflags -o "$out\core\arman-vpn-core.exe" ./cmd/arman-vpn-core
+    go build -trimpath -ldflags $ldflags -o "$out\core\evolith-vpn-core.exe" ./cmd/arman-vpn-core
     if ($LASTEXITCODE -ne 0) { throw 'go build failed' }
     & "$PSScriptRoot\build-windows-tun.ps1" -Version $version -Out "$out\core" -PublicKey $public
 } finally { Pop-Location }
 
+$usqueWin = "$root\app\third_party\usque\windows-x64"
+if (Test-Path $usqueWin) {
+    Copy-Item "$usqueWin\*" $out -Force
+    if (Test-Path "$out\usque-agent.exe") { Move-Item "$out\usque-agent.exe" "$out\evolith-agent.exe" -Force }
+    if (Test-Path "$out\usque-engine.exe") { Move-Item "$out\usque-engine.exe" "$out\evolith-engine.exe" -Force }
+}
+
 # A clean copy named as the user sees it, for the zip and the installer.
 $stage = "$root\dist\.stage-$version"
-$app = "$stage\Arman VPN"
+$app = "$stage\EvolithVPN"
 Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $app | Out-Null
 Get-ChildItem $out -Force | Where-Object { $_.Name -notin 'user-data', 'portable' } | Copy-Item -Destination $app -Recurse
 try {
-    # The zip also carries the app and the core under their names before
-    # 1.0.9, which the update of those versions checks for and starts: a
-    # copy of the app, which starts the one under the new name, and an
-    # empty file (core\internal\update\legacy.go). The installer does not.
-    Copy-Item "$app\arman-vpn.exe" "$app\firefox-vpn.exe"
-    New-Item -ItemType File "$app\core\firefox-vpn-core.exe" | Out-Null
-    $zip = "$root\dist\Arman-VPN-$version-Windows-x64.zip"
-    Compress-Archive -Path $app -DestinationPath $zip -CompressionLevel Optimal -Force
-    Remove-Item "$app\firefox-vpn.exe", "$app\core\firefox-vpn-core.exe"
+    $zip = "$root\dist\EvolithVPN-$version-Windows-x64.zip"
+    if ($PSVersionTable.PSVersion.Major -lt 6) {
+        if (Test-Path $zip) { Remove-Item $zip -Force }
+        # Windows' own bsdtar: a "tar" earlier in PATH (Git's MSYS one)
+        # reads the drive in "D:\..." as another host, not a file.
+        & "$env:SystemRoot\System32\tar.exe" -a -c -f $zip -C $stage EvolithVPN
+        if ($LASTEXITCODE -ne 0) { throw 'zip packaging failed' }
+    } else {
+        Compress-Archive -Path $app -DestinationPath $zip -CompressionLevel Optimal -Force
+    }
 
-    $setupName = "Arman-VPN-$version-Windows-Setup-x64"
+    $setupName = "EvolithVPN-$version-Windows-Setup-x64"
     & $iscc /Q "/DAppVersion=$version" "/DSourceDir=$app" "/DOutputDir=$root\dist" "/DOutputName=$setupName" "$root\app\windows\installer\arman-vpn.iss"
     if ($LASTEXITCODE -ne 0) { throw 'the installer did not build' }
 } finally { Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue }

@@ -1,4 +1,4 @@
-# Builds spider firefox vpn for Windows, macOS, Android (one universal APK
+# Builds EvolithVPN for Windows, macOS, Android (one universal APK
 # plus one per architecture) and Linux, and publishes them as a GitHub
 # release (Releases, on the repository's page) by itself:
 #
@@ -14,7 +14,7 @@
 #
 # Each file is published twice: under a fixed name (which the README's
 # releases/latest/download links fetch) and with the version in its name
-# (Spider-Firefox-VPN-1.2.3-Android-universal.apk).
+# (EvolithVPN-1.2.3-Android-universal.apk).
 #
 # Secrets (Settings, Secrets and variables, Actions), all optional:
 #   ANDROID_KEYSTORE_BASE64    the Android key (.jks), base64-encoded
@@ -151,7 +151,7 @@ jobs:
           flutter analyze
           # The tests exercise the update check, which a build without an
           # update source (the default) leaves off.
-          flutter test --dart-define=GITHUB_REPO=owner/repo
+          flutter test --dart-define=GITHUB_REPO=${{ github.repository }}
 
   windows:
     needs: test
@@ -186,8 +186,8 @@ jobs:
         run: |
           $v = '${{ needs.test.outputs.version }}'
           New-Item -ItemType Directory out | Out-Null
-          Move-Item "dist/Arman-VPN-$v-Windows-x64.zip" out/Arman-VPN-Windows-x64.zip
-          Move-Item "dist/Arman-VPN-$v-Windows-Setup-x64.exe" out/Arman-VPN-Windows-Setup-x64.exe
+          Move-Item "dist/EvolithVPN-$v-Windows-x64.zip" out/EvolithVPN-Windows-x64.zip
+          Move-Item "dist/EvolithVPN-$v-Windows-Setup-x64.exe" out/EvolithVPN-Windows-Setup-x64.exe
       - uses: actions/upload-artifact@v7
         with:
           name: windows
@@ -251,12 +251,12 @@ jobs:
           cd app
           flutter pub get
           mkdir -p ../out
-          flutter build apk --release --split-per-abi --dart-define=APP_VERSION=$v
+          flutter build apk --release --split-per-abi --dart-define=APP_VERSION=$v --dart-define=GITHUB_REPO=${{ github.repository }}
           for abi in arm64-v8a armeabi-v7a x86_64; do
-            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "../out/Arman-VPN-Android-$abi.apk"
+            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "../out/EvolithVPN-Android-$abi.apk"
           done
-          flutter build apk --release --dart-define=APP_VERSION=$v
-          cp build/app/outputs/flutter-apk/app-release.apk ../out/Arman-VPN-Android-universal.apk
+          flutter build apk --release --dart-define=APP_VERSION=$v --dart-define=GITHUB_REPO=${{ github.repository }}
+          cp build/app/outputs/flutter-apk/app-release.apk ../out/EvolithVPN-Android-universal.apk
       - name: Remove the key
         if: always()
         run: rm -f app/android/release.jks app/android/key.properties
@@ -477,17 +477,17 @@ jobs:
           merge-multiple: true
       - name: No empty files
         run: find release -type f -empty -print -delete
-      # The programs' names, spider's: Spider-Firefox-VPN-Windows-x64.zip,
+      # The programs' names, spider's: EvolithVPN-Windows-x64.zip,
       # and a copy of each file with the version after it.
       - name: Names
         working-directory: release
         run: |
           v="${{ needs.test.outputs.version }}"
           for f in Arman-VPN-*; do
-            [ -e "$f" ] && mv "$f" "Spider-Firefox-VPN-${f#Arman-VPN-}"
+            [ -e "$f" ] && mv "$f" "EvolithVPN-${f#Arman-VPN-}"
           done
-          for f in Spider-Firefox-VPN-*; do
-            cp "$f" "Spider-Firefox-VPN-$v-${f#Spider-Firefox-VPN-}"
+          for f in EvolithVPN-*; do
+            cp "$f" "EvolithVPN-$v-${f#EvolithVPN-}"
           done
           for f in arman-vpn-core-*; do
             [ -e "$f" ] && cp "$f" "arman-vpn-core-$v-${f#arman-vpn-core-}"
@@ -520,16 +520,16 @@ jobs:
           v="${{ needs.test.outputs.version }}"
           base="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag"
           {
-            echo "## spider firefox vpn $v"
+            echo "## EvolithVPN $v"
             echo
             echo "| System | File |"
             echo "|---|---|"
-            echo "| Android, most phones (64-bit) | [arm64-v8a.apk]($base/Spider-Firefox-VPN-$v-Android-arm64-v8a.apk) |"
-            echo "| Android, older phones (32-bit) | [armeabi-v7a.apk]($base/Spider-Firefox-VPN-$v-Android-armeabi-v7a.apk) |"
-            echo "| Android, any phone (largest) | [universal.apk]($base/Spider-Firefox-VPN-$v-Android-universal.apk) |"
-            echo "| Windows | [Setup]($base/Spider-Firefox-VPN-$v-Windows-Setup-x64.exe) · [portable zip]($base/Spider-Firefox-VPN-$v-Windows-x64.zip) |"
-            echo "| macOS | [dmg]($base/Spider-Firefox-VPN-$v-macOS.dmg) |"
-            echo "| Linux | [x64]($base/Spider-Firefox-VPN-$v-Linux-amd64.tar.gz) · [arm64]($base/Spider-Firefox-VPN-$v-Linux-arm64.tar.gz) |"
+            echo "| Android, most phones (64-bit) | [arm64-v8a.apk]($base/EvolithVPN-$v-Android-arm64-v8a.apk) |"
+            echo "| Android, older phones (32-bit) | [armeabi-v7a.apk]($base/EvolithVPN-$v-Android-armeabi-v7a.apk) |"
+            echo "| Android, any phone (largest) | [universal.apk]($base/EvolithVPN-$v-Android-universal.apk) |"
+            echo "| Windows | [Setup]($base/EvolithVPN-$v-Windows-Setup-x64.exe) · [portable zip]($base/EvolithVPN-$v-Windows-x64.zip) |"
+            echo "| macOS | [dmg]($base/EvolithVPN-$v-macOS.dmg) |"
+            echo "| Linux | [x64]($base/EvolithVPN-$v-Linux-amd64.tar.gz) · [arm64]($base/EvolithVPN-$v-Linux-arm64.tar.gz) |"
             echo
             echo "All files and their SHA-256 sums are in the list below."
           } > notes.md
@@ -539,6 +539,6 @@ jobs:
             gh release create "$tag" release/* \
               --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
-              --title "spider firefox vpn $v" \
+              --title "EvolithVPN $v" \
               --notes-file notes.md
           fi

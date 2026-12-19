@@ -7,7 +7,7 @@
 # one it prints nothing and warns: such a build takes no updates. The build
 # scripts pass the result to the core and the TUN service
 # (-X ...internal/signing.Key=...).
-#Requires -Version 7
+# PowerShell 5.1+ / 7+ compatible.
 $ErrorActionPreference = 'Stop'
 
 if (-not ($env:ARMAN_VPN_SIGNING_KEY -or $env:ARMAN_VPN_SIGNING_KEY_FILE)) {

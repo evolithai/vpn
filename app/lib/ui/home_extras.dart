@@ -1,10 +1,11 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../core/account_subscription.dart';
 import '../core/core_controller.dart';
-import '../core/models.dart';
+import '../l10n/app_localizations.dart';
+import 'account_card.dart';
 import 'widgets.dart';
 
 /// A small line chart of the last values, smooth, with a soft fill under
@@ -328,6 +329,9 @@ class FlagStrip extends StatefulWidget {
     required this.textColor,
     this.onTap,
     this.onPick,
+    this.onSelect,
+    this.account,
+    this.onOpenSettings,
     this.small = 3,
     this.big = 66,
   });
@@ -336,12 +340,17 @@ class FlagStrip extends StatefulWidget {
   final HomePlace place;
   final Color accent;
   final Color textColor;
+  final AccountSubscriptionController? account;
+  final VoidCallback? onOpenSettings;
 
   /// Opens the server list.
   final VoidCallback? onTap;
 
   /// Chooses [code] and connects to it (the home page knows how).
   final Future<void> Function(BuildContext context, String code)? onPick;
+
+  /// Smoothly selects [code] without auto-connecting (user taps Connect next).
+  final Future<void> Function(BuildContext context, String code)? onSelect;
 
   /// How many small flags at most on each side.
   final int small;
@@ -354,13 +363,69 @@ class FlagStrip extends StatefulWidget {
 }
 
 class _FlagStripState extends State<FlagStrip> {
-  List<String> _codes = const [];
-  bool _busy = false;
+  static const int _virtualCount = 100000;
+  List<({String code, String name, String targetCode})> _items = const [];
+  Set<String>? _freeAllowed;
+  late final PageController _pageController;
+  int _virtualPage = 50000;
+  int _currentReal = 0;
+  Timer? _debounce;
+  bool _syncingFromParent = false;
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _pageController = PageController(
+      viewportFraction: 0.24,
+      initialPage: _virtualPage,
+    );
+    unawaited(_load());
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant FlagStrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.place.flag != widget.place.flag && _items.isNotEmpty) {
+      final wasFastest = oldWidget.place.flag.trim().toLowerCase() == 'fastest';
+      final nowFastest = widget.place.flag.trim().toLowerCase() == 'fastest';
+      if (wasFastest != nowFastest) {
+        unawaited(_load());
+        return;
+      }
+      final idx = _indexForCode(widget.place.flag);
+      if (idx != _currentReal && _pageController.hasClients) {
+        _syncingFromParent = true;
+        _currentReal = idx;
+        final targetVirtual = _nearestVirtualPage(idx);
+        _virtualPage = targetVirtual;
+        _pageController.jumpToPage(targetVirtual);
+        _syncingFromParent = false;
+      }
+    }
+  }
+
+  int _nearestVirtualPage(int realIdx) {
+    if (_items.isEmpty) return 50000;
+    final len = _items.length;
+    final currentMod = _virtualPage % len;
+    var diff = realIdx - currentMod;
+    if (diff > len / 2) diff -= len;
+    if (diff < -len / 2) diff += len;
+    return _virtualPage + diff;
+  }
+
+  int _indexForCode(String code) {
+    final upper = code.trim().toUpperCase();
+    if (upper.isEmpty || isRecommendedPlace(upper)) return 0;
+    final found = _items.indexWhere((e) => e.code.toUpperCase() == upper);
+    return found >= 0 ? found : 0;
   }
 
   Future<void> _load() async {
@@ -370,127 +435,310 @@ class _FlagStripState extends State<FlagStrip> {
         for (final loc in list.locations)
           if (!isRecommendedPlace(loc.code) && loc.code.length == 2) loc,
       ];
+      final freeSet = (widget.account != null && !widget.account!.isPro)
+          ? widget.account!.freeAllowedCountryCodes(found)
+          : null;
       found.sort((a, b) {
+        if (freeSet != null && freeSet.isNotEmpty) {
+          final aFree = freeSet.contains(a.code.trim().toUpperCase());
+          final bFree = freeSet.contains(b.code.trim().toUpperCase());
+          if (aFree != bFree) return aFree ? -1 : 1;
+        }
         final da = a.answered ? a.pingMs : 1 << 30;
         final db = b.answered ? b.pingMs : 1 << 30;
         return da.compareTo(db);
       });
-      if (mounted) setState(() => _codes = [for (final c in found) c.code]);
+      if (!mounted) return;
+      final l = AppLocalizations.of(context);
+      final isFastestSelected = widget.place.flag.trim().toLowerCase() == 'fastest';
+      final items = <({String code, String name, String targetCode})>[
+        if (isFastestSelected)
+          (code: 'FASTEST', name: l.modeFastest, targetCode: 'fastest')
+        else
+          (code: '', name: l.recommendedLocation, targetCode: ''),
+        for (final c in found)
+          (code: c.code, name: c.name, targetCode: c.code),
+      ];
+      var initial = () {
+        final upper = widget.place.flag.trim().toUpperCase();
+        if (upper.isEmpty || isRecommendedPlace(upper) || upper == 'FASTEST') {
+          return 0;
+        }
+        final idx = items.indexWhere((e) => e.code.toUpperCase() == upper);
+        return idx >= 0 ? idx : 0;
+      }();
+      if (freeSet != null &&
+          freeSet.isNotEmpty &&
+          !freeSet.contains(widget.place.flag.trim().toUpperCase())) {
+        final target = freeSet.first;
+        final idx = items.indexWhere((e) => e.code.toUpperCase() == target);
+        if (idx >= 0) {
+          initial = idx;
+          unawaited(widget.core.setLocation(items[idx].targetCode));
+        }
+      }
+      final base = 50000 - (50000 % items.length) + initial;
+      setState(() {
+        _items = items;
+        _freeAllowed = freeSet;
+        _currentReal = initial;
+        _virtualPage = base;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _pageController.hasClients) {
+          _syncingFromParent = true;
+          _pageController.jumpToPage(base);
+          _syncingFromParent = false;
+        }
+      });
     } catch (_) {
       // No list yet: the large flag alone.
     }
   }
 
-  Future<void> _pick(String code) async {
-    final pick = widget.onPick;
-    if (pick == null || _busy) {
-      widget.onTap?.call();
-      return;
+  void _onPageChanged(int index) {
+    if (_syncingFromParent || _items.isEmpty) return;
+    final real = index % _items.length;
+    setState(() {
+      _virtualPage = index;
+      _currentReal = real;
+    });
+    final targetCode = _items[real].targetCode;
+    final isLocked = _isItemLocked(_items[real].code);
+    if (isLocked) return;
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 220), () {
+      if (!mounted) return;
+      final select = widget.onSelect;
+      if (select != null) {
+        unawaited(select(context, targetCode));
+      } else {
+        final pick = widget.onPick;
+        if (pick != null) {
+          unawaited(pick(context, targetCode));
+        }
+      }
+    });
+  }
+
+  bool _isItemLocked(String code) {
+    final acc = widget.account;
+    if (acc == null || acc.isPro) return false;
+    final upper = code.trim().toUpperCase();
+    if (upper.isEmpty || upper == 'FASTEST') return true;
+    final allowed = _freeAllowed;
+    if (allowed == null) return false;
+    return !allowed.contains(upper);
+  }
+
+  Widget _buildBadge(String code, double size, ThemeData theme, bool locked) {
+    Widget inner;
+    if (code.isEmpty || code == 'FASTEST') {
+      final isFastest = code == 'FASTEST';
+      final color = isFastest ? const Color(0xFF10B981) : widget.accent;
+      inner = Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              color.withValues(alpha: 0.22),
+              color.withValues(alpha: 0.08),
+            ],
+          ),
+        ),
+        child: Icon(
+          isFastest ? Icons.bolt_rounded : Icons.auto_awesome_rounded,
+          size: size * 0.52,
+          color: color,
+        ),
+      );
+    } else {
+      inner = RoundFlag(code: code, size: size);
     }
-    setState(() => _busy = true);
-    try {
-      await pick(context, code);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+    if (!locked) return inner;
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        ColorFiltered(
+          colorFilter: const ColorFilter.matrix(<double>[
+            0.2126, 0.7152, 0.0722, 0, 0,
+            0.2126, 0.7152, 0.0722, 0, 0,
+            0.2126, 0.7152, 0.0722, 0, 0,
+            0, 0, 0, 1, 0,
+          ]),
+          child: Opacity(opacity: 0.55, child: inner),
+        ),
+        Positioned(
+          right: 0,
+          bottom: 0,
+          child: Container(
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surface.withValues(alpha: 0.92),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.lock_rounded,
+              size: 11,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final current = widget.place.flag.toUpperCase();
-    final others = [
-      for (final c in _codes)
-        if (c.toUpperCase() != current) c,
-    ].take(widget.small * 2).toList();
-    final half = (others.length + 1) ~/ 2;
-    final left = others.take(half).toList();
-    final right = others.skip(half).toList();
-    Widget small(String code, double size) => Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 3),
-      child: InkResponse(
-        onTap: () => _pick(code),
-        radius: size,
-        child: Padding(
-          padding: const EdgeInsets.all(2),
-          child: Opacity(
-            opacity: 0.85,
-            child: RoundFlag(code: code, size: size),
-          ),
-        ),
-      ),
-    );
-    // Smaller the farther from the middle.
-    double sizeAt(int distance) => math.max(20, 36 - 5.0 * distance);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      // A swipe to the right takes the country at the right of the large
-      // flag, a swipe to the left the one at its left.
-      onHorizontalDragEnd: (d) {
-        final v = d.primaryVelocity ?? 0;
-        if (v > 250 && right.isNotEmpty) {
-          _pick(right.first);
-        } else if (v < -250 && left.isNotEmpty) {
-          _pick(left.last);
-        }
-      },
-      child: Opacity(
-        opacity: _busy ? 0.55 : 1,
-        child: InkWell(
-          onTap: widget.onTap,
-          borderRadius: BorderRadius.circular(24),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Left is left in every language.
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      for (var i = 0; i < left.length; i++)
-                        small(left[i], sizeAt(left.length - 1 - i)),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: widget.accent.withValues(alpha: 0.75),
-                              width: 2.5,
+    final activeItem = _items.isNotEmpty && _currentReal < _items.length
+        ? _items[_currentReal]
+        : null;
+    final displayName = activeItem != null ? activeItem.name : widget.place.name;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (_items.isEmpty)
+          GestureDetector(
+            onTap: widget.onTap,
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: widget.accent.withValues(alpha: 0.75),
+                  width: 2.5,
+                ),
+              ),
+              child: _buildBadge(
+                widget.place.flag,
+                widget.big,
+                theme,
+                _isItemLocked(widget.place.flag),
+              ),
+            ),
+          )
+        else
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: ShaderMask(
+              shaderCallback: (rect) => const LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: [
+                  Colors.transparent,
+                  Colors.white,
+                  Colors.white,
+                  Colors.transparent,
+                ],
+                stops: [0.0, 0.16, 0.84, 1.0],
+              ).createShader(rect),
+              blendMode: BlendMode.dstIn,
+              child: SizedBox(
+                height: widget.big + 16,
+                width: 310,
+                child: PageView.builder(
+                  controller: _pageController,
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: _virtualCount,
+                  onPageChanged: _onPageChanged,
+                  itemBuilder: (context, index) {
+                    final item = _items[index % _items.length];
+                    return AnimatedBuilder(
+                      animation: _pageController,
+                      builder: (context, child) {
+                        double page = _virtualPage.toDouble();
+                        if (_pageController.hasClients &&
+                            _pageController.position.haveDimensions) {
+                          page =
+                              _pageController.page ?? _virtualPage.toDouble();
+                        }
+                        final dist = (index - page).abs().clamp(0.0, 2.0);
+                        final scale = 1.0 - (dist * 0.24);
+                        final opacity = (1.0 - dist * 0.28).clamp(0.45, 1.0);
+                        final isCenter = dist < 0.35;
+
+                        return Center(
+                          child: GestureDetector(
+                            onTap: () {
+                              if (_isItemLocked(item.code)) {
+                                showProUpgradeDialog(
+                                  context,
+                                  onGoToSettings: widget.onOpenSettings ?? () {},
+                                );
+                                return;
+                              }
+                              if (isCenter) {
+                                widget.onTap?.call();
+                              } else {
+                                unawaited(
+                                  _pageController.animateToPage(
+                                    index,
+                                    duration: const Duration(milliseconds: 240),
+                                    curve: Curves.easeOutCubic,
+                                  ),
+                                );
+                              }
+                            },
+                            child: Transform.scale(
+                              scale: scale,
+                              child: Opacity(
+                                opacity: opacity,
+                                child: Container(
+                                  padding: EdgeInsets.all(isCenter ? 3.5 : 1),
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: isCenter
+                                        ? Border.all(
+                                            color: widget.accent.withValues(
+                                              alpha: 0.8,
+                                            ),
+                                            width: 2.5,
+                                          )
+                                        : null,
+                                  ),
+                                  child: _buildBadge(
+                                    item.code,
+                                    widget.big,
+                                    theme,
+                                    _isItemLocked(item.code),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
-                          child: RoundFlag(
-                            code: widget.place.flag,
-                            size: widget.big,
-                          ),
-                        ),
-                      ),
-                      for (var i = 0; i < right.length; i++)
-                        small(right[i], sizeAt(i)),
-                    ],
-                  ),
+                        );
+                      },
+                    );
+                  },
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  widget.place.name,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: widget.textColor,
-                  ),
-                ),
-              ],
+              ),
+            ),
+          ),
+        const SizedBox(height: 8),
+        GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 160),
+            child: Text(
+              displayName,
+              key: ValueKey<String>(displayName),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: widget.textColor,
+              ),
             ),
           ),
         ),
-      ),
+      ],
     );
   }
 }

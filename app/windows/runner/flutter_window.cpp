@@ -28,6 +28,8 @@ bool FlutterWindow::OnCreate() {
   RegisterPlugins(flutter_controller_->engine());
   bridge_ = std::make_unique<DesktopBridge>(
       flutter_controller_->engine()->messenger(), GetHandle(), instance_);
+  usque_bridge_ = std::make_unique<UsquePipeBridge>(
+      flutter_controller_->engine()->messenger(), GetHandle());
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -45,6 +47,7 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  usque_bridge_ = nullptr;
   bridge_ = nullptr;
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
@@ -57,6 +60,12 @@ LRESULT
 FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
                               WPARAM const wparam,
                               LPARAM const lparam) noexcept {
+  if (usque_bridge_) {
+    if (std::optional<LRESULT> result =
+            usque_bridge_->HandleMessage(message, wparam, lparam)) {
+      return *result;
+    }
+  }
   if (bridge_) {
     if (std::optional<LRESULT> result =
             bridge_->HandleMessage(message, wparam, lparam)) {

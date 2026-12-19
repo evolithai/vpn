@@ -101,7 +101,12 @@ import Core
       result(false)
 
     case "routingCountries":
-      let code = Locale.current.region?.identifier ?? Locale.current.regionCode ?? ""
+      let code: String
+      if #available(iOS 16.0, *) {
+        code = Locale.current.region?.identifier ?? ""
+      } else {
+        code = Locale.current.regionCode ?? ""
+      }
       result([
         "network_country": code.uppercased(),
         "sim_country": code.uppercased(),
@@ -126,15 +131,16 @@ import Core
     let dir = dataDirectoryPath()
     #if canImport(Core)
     DispatchQueue.global(qos: .userInitiated).async {
-      var err: NSError?
-      let ok = MobileStart(dir, false, &err)
-      DispatchQueue.main.async {
-        if ok {
+      do {
+        try MobileStart(dir, false)
+        DispatchQueue.main.async {
           self.coreStarted = true
           self.lastStartError = ""
           result(nil)
-        } else {
-          self.lastStartError = err?.localizedDescription ?? "Core failed to start"
+        }
+      } catch {
+        DispatchQueue.main.async {
+          self.lastStartError = error.localizedDescription
           result(FlutterError(code: "core_start_failed", message: self.lastStartError, details: nil))
         }
       }

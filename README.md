@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="spider firefox vpn" width="100%">
+  <img src="docs/images/banner.png" alt="EvolithVPN" width="100%">
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 
 <div dir="rtl">
 
-# 🕷️ spider firefox vpn
+# EvolithVPN
 
 یک **VPN رایگان** برای **اندروید، ویندوز، مک و لینوکس**. با حساب Firefox خودتان وارد می‌شوید و ترافیکتان از طریق سرورهای Mozilla عبور می‌کند.
 
@@ -43,12 +43,12 @@
 
 | سیستم | فایل | توضیح |
 |---|---|---|
-| 🤖 اندروید | [**arm64-v8a**](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Android-arm64-v8a.apk) | اکثر گوشی‌های امروزی (۶۴ بیتی). حدود ۴۰ مگ |
-| 🤖 اندروید | [armeabi-v7a](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Android-armeabi-v7a.apk) | گوشی‌های قدیمی (۳۲ بیتی) |
-| 🤖 اندروید / TV | [universal](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Android-universal.apk) | هر دستگاهی، حجم بیشتر |
-| 🪟 ویندوز (۶۴ بیتی) | [نصب‌کننده](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Windows-Setup-x64.exe) · [نسخهٔ قابل‌حمل](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Windows-x64.zip) | |
-| 🍎 مک | [dmg](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-macOS.dmg) | |
-| 🐧 لینوکس | [x64](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Linux-amd64.tar.gz) · [arm64](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Linux-arm64.tar.gz) | |
+| 🤖 اندروید | [**arm64-v8a**](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Android-arm64-v8a.apk) | اکثر گوشی‌های امروزی (۶۴ بیتی). حدود ۴۰ مگ |
+| 🤖 اندروید | [armeabi-v7a](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Android-armeabi-v7a.apk) | گوشی‌های قدیمی (۳۲ بیتی) |
+| 🤖 اندروید / TV | [universal](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Android-universal.apk) | هر دستگاهی، حجم بیشتر |
+| 🪟 ویندوز (۶۴ بیتی) | [نصب‌کننده](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Windows-Setup-x64.exe) · [نسخهٔ قابل‌حمل](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Windows-x64.zip) | |
+| 🍎 مک | [dmg](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-macOS.dmg) | |
+| 🐧 لینوکس | [x64](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Linux-amd64.tar.gz) · [arm64](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Linux-arm64.tar.gz) | |
 
 ---
 
@@ -118,7 +118,7 @@
 
 <a id="english"></a>
 
-# 🕷️ spider firefox vpn
+# EvolithVPN
 
 A **free VPN** for **Android, Windows, macOS and Linux**. Sign in with your own Firefox Account and your traffic goes through Mozilla's servers.
 
@@ -143,12 +143,12 @@ Get the latest build from **[Releases](https://github.com/ppj30088-hash/firefox-
 
 | System | File | Note |
 |---|---|---|
-| 🤖 Android | [**arm64-v8a**](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Android-arm64-v8a.apk) | Most phones today (64-bit), ~40 MB |
-| 🤖 Android | [armeabi-v7a](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Android-armeabi-v7a.apk) | Older phones (32-bit) |
-| 🤖 Android / TV | [universal](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Android-universal.apk) | Any device, larger file |
-| 🪟 Windows (64-bit) | [Setup](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Windows-Setup-x64.exe) · [portable zip](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Windows-x64.zip) | |
-| 🍎 macOS | [dmg](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-macOS.dmg) | |
-| 🐧 Linux | [x64](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Linux-amd64.tar.gz) · [arm64](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/Spider-Firefox-VPN-Linux-arm64.tar.gz) | |
+| 🤖 Android | [**arm64-v8a**](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Android-arm64-v8a.apk) | Most phones today (64-bit), ~40 MB |
+| 🤖 Android | [armeabi-v7a](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Android-armeabi-v7a.apk) | Older phones (32-bit) |
+| 🤖 Android / TV | [universal](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Android-universal.apk) | Any device, larger file |
+| 🪟 Windows (64-bit) | [Setup](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Windows-Setup-x64.exe) · [portable zip](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Windows-x64.zip) | |
+| 🍎 macOS | [dmg](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-macOS.dmg) | |
+| 🐧 Linux | [x64](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Linux-amd64.tar.gz) · [arm64](https://github.com/ppj30088-hash/firefox-spider-vpn/releases/latest/download/EvolithVPN-Linux-arm64.tar.gz) | |
 
 ## 🚀 Install and use
 

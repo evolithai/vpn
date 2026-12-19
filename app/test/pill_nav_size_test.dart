@@ -1,4 +1,4 @@
-import 'package:arman_vpn/ui/pill_nav.dart';
+import 'package:evolith_vpn/ui/pill_nav.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

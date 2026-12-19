@@ -113,6 +113,78 @@ class ProxyInfo {
 }
 
 /// The public IP websites see (Mozilla's exit).
+/// `GET /api/warp`: WARP's state with what its engine's log said: the
+/// Cloudflare gateway, WARP's own exit, and the last lines.
+class WarpInfo {
+  WarpInfo.fromJson(Map<String, Object?> j)
+    : available = _bool(j['available']),
+      only = _bool(j['only']),
+      on = _bool(j['on']),
+      active = _bool(j['active']),
+      ready = _bool(j['ready']),
+      gateway = _str(j['gateway']),
+      exit = _str(j['exit']),
+      network = _str(j['network']),
+      networkCountry = _str(j['network_country']),
+      colo = _str(j['colo']),
+      coloCity = _str(j['colo_city']),
+      latency = _str(j['latency']),
+      lines = [
+        for (final l in (j['lines'] as List<Object?>? ?? const []))
+          if (l is String) l,
+      ];
+
+  final bool available, on, active, ready, only;
+  final String gateway, exit, network;
+  final String networkCountry, colo, latency;
+  final String coloCity;
+  final List<String> lines;
+
+  String get coloName => cloudflarePlace(coloCity, colo);
+}
+
+String cloudflarePlace(String city, String code) => city.isNotEmpty
+    ? 'Cloudflare $city'
+    : code.isNotEmpty
+    ? 'Cloudflare $code'
+    : '';
+
+/// `POST /api/warp/test`: one request through WARP, and where Cloudflare
+/// saw it come from.
+class WarpTest {
+  WarpTest.fromJson(Map<String, Object?> j)
+    : ok = _bool(j['ok']),
+      ms = _int(j['ms']),
+      ip = _str(j['ip']),
+      colo = _str(j['colo']),
+      coloCity = _str(j['colo_city']),
+      country = _str(j['country']),
+      error = _str(j['error']);
+
+  final bool ok;
+  final int ms;
+  final String ip, colo, coloCity, country, error;
+}
+
+/// The upstream proxy's test (`POST /api/upstream-proxy/test`).
+class UpstreamTest {
+  UpstreamTest.fromJson(Map<String, Object?> j)
+    : ok = _bool(j['ok']),
+      stage = _str(j['stage']),
+      error = _str(j['error']),
+      kinds = [
+        for (final k in j['kinds'] as List? ?? const []) '$k',
+      ],
+      ms = _int(j['ms']),
+      ip = _str(j['ip']),
+      country = _str(j['country']);
+
+  final bool ok;
+  final String stage, error, ip, country;
+  final List<String> kinds;
+  final int ms;
+}
+
 class ExitInfo {
   ExitInfo.fromJson(Map<String, Object?> j)
     : ipv4 = _str(j['ipv4']),
@@ -249,6 +321,10 @@ abstract final class Failure {
   /// As [unreachable], through the user's own proxy
   /// (network.upstream_proxy).
   static const upstreamProxy = 'upstream_proxy';
+
+  /// WARP did not carry it: not up yet (it searches on a new network), or
+  /// it refused that destination; through WARP, also its way to Mozilla.
+  static const warp = 'warp';
 
   /// As [unreachable], on an internet that already goes through a VPN's
   /// exit (another Firefox VPN), which lets only web ports through.
@@ -429,6 +505,12 @@ class ConnectionTest {
 
 /// `GET /api/status`.
 class CoreStatus {
+  /// Every field at its default. The Electron engine's pages read the
+  /// Electron controller, but the shared layout still consults a status;
+  /// this keeps them usable where the Evolith core is not running (Android
+  /// in Electron mode, before the user switches engines).
+  CoreStatus.empty() : this.fromJson(const {});
+
   CoreStatus.fromJson(Map<String, Object?> j)
     : state = EngineState.fromJson(_map(j['state'])),
       proxy = switch (_mapOrNull(j['proxy'])) {
@@ -491,6 +573,12 @@ class CoreStatus {
       selectionName = _str(j['selection_name']),
       noNetwork = _bool(j['no_network']),
       upstreamProxy = _str(j['upstream_proxy']),
+      warpAvailable = _bool(_map(j['warp'])['available']),
+      warpOn = _bool(_map(j['warp'])['on']),
+      warpReady = _bool(_map(j['warp'])['ready']),
+      warpActive = _bool(_map(j['warp'])['active']),
+      warpOnly = _bool(_map(j['warp'])['only']),
+      warpStarting = _bool(_map(j['warp'])['starting']),
       networkChangedAt = _time(j['network_changed_at']),
       dataDir = _str(j['data_dir']);
 
@@ -519,6 +607,21 @@ class CoreStatus {
 
   /// The address of the user's SOCKS5 proxy while it is on; "" otherwise.
   final String upstreamProxy;
+
+  /// WARP: whether this build has the engine, whether it may be used
+  /// (network.warp_enabled), whether its tunnel works now, and whether the
+  /// connections to Mozilla go through it ([warpActive]).
+  final bool warpAvailable, warpOn, warpReady, warpActive;
+
+  /// Everything goes through WARP alone, never Mozilla (network.warp_only).
+  final bool warpOnly;
+
+  /// A connection waits for WARP to come up, which a search on a new
+  /// network makes long; or, through WARP, its tunnel is lost and it looks
+  /// for another ([warpSearching] says either).
+  final bool warpStarting;
+  bool get warpSearching =>
+      warpStarting || ((warpActive || warpOnly) && !warpReady);
 
   bool get systemProxySet => systemProxy == 'set';
   final bool systemProxySupported;

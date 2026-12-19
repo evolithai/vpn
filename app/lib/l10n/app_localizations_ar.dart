@@ -10,7 +10,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'spider firefox vpn';
+  String get appTitle => 'EvolithVPN';
 
   @override
   String get navOverview => 'نظرة عامة';
@@ -233,7 +233,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reasonSignInConfirm =>
-      'تطلب Mozilla تأكيد تسجيل الدخول: اضغط «تسجيل الدخول مجددًا» (يلزم الرمز فقط).';
+      'تطلب Evolith تأكيد تسجيل الدخول: اضغط «تسجيل الدخول مجددًا» (يلزم الرمز فقط).';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -252,7 +252,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reasonNotEntitled =>
-      'رفضت Mozilla هذا الحساب؛ ستتم المحاولة لاحقًا.';
+      'رفضت Evolith هذا الحساب؛ ستتم المحاولة لاحقًا.';
 
   @override
   String get more => 'المزيد';
@@ -342,7 +342,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'أرسلت Mozilla رمزًا إلى $email. أدخله هنا.';
+    return 'أرسلت Evolith رمزًا إلى $email. أدخله هنا.';
   }
 
   @override
@@ -350,7 +350,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'رصدت Mozilla تسجيل دخول غير معتاد، وأرسلت رمز إلغاء الحظر إلى $email. أدخله هنا.';
+    return 'رصدت Evolith تسجيل دخول غير معتاد، وأرسلت رمز إلغاء الحظر إلى $email. أدخله هنا.';
   }
 
   @override
@@ -358,7 +358,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return 'افتح رابط التأكيد الذي أرسلته Mozilla إلى $email. ستستمر العملية تلقائيًا.';
+    return 'افتح رابط التأكيد الذي أرسلته Evolith إلى $email. ستستمر العملية تلقائيًا.';
   }
 
   @override
@@ -373,7 +373,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signInNoAccountHint =>
-      'تحقق من البريد الإلكتروني، أو أنشئ به Firefox Account مجانيًا على موقع Mozilla، وأكّده من بريدك، ثم أضفه هنا.';
+      'تحقق من البريد الإلكتروني، أو أنشئ به Firefox Account مجانيًا على موقع Evolith، وأكّده من بريدك، ثم أضفه هنا.';
 
   @override
   String get createAccountButton => 'إنشاء Firefox Account';
@@ -394,11 +394,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signInUnblockRejected =>
-      'لم يُقبل رمز إلغاء الحظر. استخدم الرمز من أحدث رسالة من Mozilla.';
+      'لم يُقبل رمز إلغاء الحظر. استخدم الرمز من أحدث رسالة من Evolith.';
 
   @override
   String get signInWrongCode =>
-      'الرمز خاطئ أو منتهي الصلاحية. استخدم الرمز من أحدث رسالة من Mozilla؛ يتوقف الرمز القديم عن العمل عند إرسال رمز جديد.';
+      'الرمز خاطئ أو منتهي الصلاحية. استخدم الرمز من أحدث رسالة من Evolith؛ يتوقف الرمز القديم عن العمل عند إرسال رمز جديد.';
 
   @override
   String get signInWrongTotp =>
@@ -414,7 +414,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signInNetwork =>
-      'تعذّر الوصول إلى Mozilla. تحقق من الإنترنت وأعد المحاولة.';
+      'تعذّر الوصول إلى Evolith. تحقق من الإنترنت وأعد المحاولة.';
 
   @override
   String get coreConnecting => 'جارٍ الاتصال بالنواة…';
@@ -540,7 +540,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openFolder => 'فتح المجلد';
 
   @override
-  String get unofficialNote => 'عميل غير رسمي. لا صلة له بـ Mozilla.';
+  String get unofficialNote => 'عميل غير رسمي. لا صلة له بـ Evolith.';
 
   @override
   String get closeTitle => 'إغلاق النافذة؟';
@@ -653,7 +653,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'بروكسي Mozilla لا يتصل بالمنفذ $port. لا تمر عبر VPN إلا المنافذ 80 و443 و8080 و8443.';
+    return 'بروكسي Evolith لا يتصل بالمنفذ $port. لا تمر عبر VPN إلا المنافذ 80 و443 و8080 و8443.';
   }
 
   @override
@@ -674,7 +674,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get modeFastest => 'الأسرع';
 
   @override
-  String get modeRecommendedHint => 'تختار Mozilla الموقع نيابةً عنك.';
+  String get modeRecommendedHint => 'تختار Evolith الموقع نيابةً عنك.';
 
   @override
   String get modeFastestHint => 'الموقع الأقل تأخيرًا عند كل اتصال.';
@@ -703,7 +703,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noServers =>
-      'لا توجد خوادم بعد. ستظهر بمجرد وصول النواة إلى Mozilla.';
+      'لا توجد خوادم بعد. ستظهر بمجرد وصول النواة إلى Evolith.';
 
   @override
   String get levelAll => 'الكل';
@@ -750,7 +750,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get browserSignInBlocked =>
-      'لم تُكمل Mozilla الخطوة الأخيرة لإضافة الحساب (خطأ HTTP 406).';
+      'لم تُكمل Evolith الخطوة الأخيرة لإضافة الحساب (خطأ HTTP 406).';
 
   @override
   String get browserSignInFallback => 'تسجيل الدخول بالبريد وكلمة المرور';
@@ -920,7 +920,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get portRefusedNote => 'بروكسي Mozilla لا يتصل بهذا المنفذ.';
+  String get portRefusedNote => 'بروكسي Evolith لا يتصل بهذا المنفذ.';
 
   @override
   String get sectionAdvanced => 'متقدم';
@@ -954,7 +954,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tlsFragmentOffHint => 'اتصال TLS عادي';
 
   @override
-  String get sectionBypass => 'إذا كانت Mozilla محجوبة';
+  String get sectionBypass => 'إذا كانت Evolith محجوبة';
 
   @override
   String get sharedRelay => 'الترحيل المشترك';
@@ -974,7 +974,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get apiRelayHint =>
-      'Cloudflare Worker الخاص بك، أو relay.php على استضافتك.\nيُستخدم فقط عندما لا تجيب Mozilla مباشرة: يمر عبره تسجيل الدخول والحسابات وقائمة الخوادم، لا حركة VPN.';
+      'Cloudflare Worker الخاص بك، أو relay.php على استضافتك.\nيُستخدم فقط عندما لا تجيب Evolith مباشرة: يمر عبره تسجيل الدخول والحسابات وقائمة الخوادم، لا حركة VPN.';
 
   @override
   String get upstreamProxy => 'بروكسي المنبع';
@@ -990,7 +990,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get upstreamProxyHint =>
-      'يمر الاتصال بـ Mozilla عبر هذا البروكسي، للشبكات التي تحجب Mozilla أو تبطئها.\nإذا كان البروكسي يعمل على هذا الجهاز، فاستثنِه من VPN.';
+      'يمر الاتصال بـ Evolith عبر هذا البروكسي، للشبكات التي تحجب Evolith أو تبطئها.\nإذا كان البروكسي يعمل على هذا الجهاز، فاستثنِه من VPN.';
 
   @override
   String get upstreamProxyInvalid => 'أدخل عنوان البروكسي، مثل 127.0.0.1.';
@@ -1253,18 +1253,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get failUnreachable =>
-      'تعذّر الوصول إلى خوادم Mozilla. جرّب اتصال إنترنت آخر.';
+      'تعذّر الوصول إلى خوادم Evolith. جرّب اتصال إنترنت آخر.';
 
   @override
   String get failUpstreamProxy =>
-      'تعذّر الوصول إلى Mozilla عبر بروكسي المنبع. تأكد من أنه يعمل.';
+      'تعذّر الوصول إلى Evolith عبر بروكسي المنبع. تأكد من أنه يعمل.';
 
   @override
   String get failInsideVpn => 'هذا الإنترنت يمر بالفعل عبر VPN. أوقفه.';
 
   @override
   String get failRefused =>
-      'رفض خادم Mozilla الاتصال. حاول مجددًا بعد بضع دقائق.';
+      'رفض خادم Evolith الاتصال. حاول مجددًا بعد بضع دقائق.';
 
   @override
   String get failLocationRefused =>
@@ -1287,14 +1287,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get failNotEntitled =>
-      'لا تسمح Mozilla لهذا الحساب باستخدام VPN. أضف حسابًا آخر.';
+      'لا تسمح Evolith لهذا الحساب باستخدام VPN. أضف حسابًا آخر.';
 
   @override
-  String get failRegion => 'لا تقدّم Mozilla خدمتها في بلدك.';
+  String get failRegion => 'لا تقدّم Evolith خدمتها في بلدك.';
 
   @override
   String get failServer =>
-      'خدمة Mozilla بها مشكلة مؤقتة. سيعيد التطبيق المحاولة تلقائيًا.';
+      'خدمة Evolith بها مشكلة مؤقتة. سيعيد التطبيق المحاولة تلقائيًا.';
 
   @override
   String get failNoAccount => 'لا يوجد حساب جاهز. افتح صفحة الحسابات.';
@@ -1529,7 +1529,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'خدمة TUN أحدث من هذا التطبيق. حدّث التطبيق لاستخدام وضع TUN.';
 
   @override
-  String get tunBusy => 'نسخة أخرى من spider firefox vpn تستخدم وضع TUN.';
+  String get tunBusy => 'نسخة أخرى من EvolithVPN تستخدم وضع TUN.';
 
   @override
   String get tunNoDriver =>
@@ -1555,10 +1555,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tunServiceRemoved => 'أُزيلت خدمة TUN.';
 
   @override
-  String get tunInstallPrompt => 'يريد spider firefox vpn تثبيت الخدمة لوضع TUN.';
+  String get tunInstallPrompt => 'يريد EvolithVPN تثبيت الخدمة لوضع TUN.';
 
   @override
-  String get tunRemovePrompt => 'يريد spider firefox vpn إزالة خدمة وضع TUN.';
+  String get tunRemovePrompt => 'يريد EvolithVPN إزالة خدمة وضع TUN.';
 
   @override
   String tunRemoveFailed(String error) {
@@ -1573,7 +1573,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tunProgramsHint =>
-      'تتصل مباشرةً، لا عبر Mozilla. فقط للبرامج التي تعمل دون VPN.';
+      'تتصل مباشرةً، لا عبر Evolith. فقط للبرامج التي تعمل دون VPN.';
 
   @override
   String get tunProgramsEmpty => 'لا توجد برامج بعد.';
@@ -1685,7 +1685,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get relayTestHint =>
-      'يتم فحص المرحّل فقط، دون إرسال طلب إلى Mozilla أو معلومات الحساب.';
+      'يتم فحص المرحّل فقط، دون إرسال طلب إلى Evolith أو معلومات الحساب.';
 
   @override
   String get relayTestPassed => 'المرحّل جاهز';
@@ -1698,4 +1698,639 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get relayTestInterrupted => 'انتهى الاختبار قبل استلام نتيجة كاملة.';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'حسابات Firefox لديها بيانات غير محدودة حاليًا.';
+
+  @override
+  String get delayFromLastTest => 'من الاختبار السابق';
+
+  @override
+  String get settingsNoMatch => 'لا توجد نتائج';
+
+  @override
+  String get dataUsage => 'استهلاك البيانات';
+
+  @override
+  String get usageToday => 'اليوم';
+
+  @override
+  String get usageYesterday => 'أمس';
+
+  @override
+  String get usageNone => 'لم يُستهلك شيء بعد.';
+
+  @override
+  String get usageDown => 'تنزيل';
+
+  @override
+  String get usageUp => 'رفع';
+
+  @override
+  String get usageVpn => 'حركة VPN';
+
+  @override
+  String get usageDirect => 'الحركة المباشرة';
+
+  @override
+  String get usageReset => 'تصفير استهلاك البيانات';
+
+  @override
+  String get usageResetTitle => 'تصفير استهلاك البيانات';
+
+  @override
+  String get usageResetBody =>
+      'سيتم حذف إحصاءات الاستهلاك لكل الأيام، ولا يمكن التراجع عن ذلك.';
+
+  @override
+  String get usageResetConfirm => 'تصفير';
+
+  @override
+  String get usageTotal => 'المجموع';
+
+  @override
+  String get usageAll => 'الكل';
+
+  @override
+  String get usageWeek => 'آخر 7 أيام';
+
+  @override
+  String get usageMonth => 'آخر 30 يومًا';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'الصفحة $page من $pages';
+  }
+
+  @override
+  String get usageNewer => 'أيام أحدث';
+
+  @override
+  String get usageOlder => 'أيام أقدم';
+
+  @override
+  String delayProgress(int done, int total) {
+    return 'تم اختبار $done من $total';
+  }
+
+  @override
+  String get stopDelayTest => 'إيقاف';
+
+  @override
+  String get tlsFragmentAuto => 'تلقائي';
+
+  @override
+  String get tlsFragmentAutoHint =>
+      'يجرّب طرقًا أخرى إذا تعذّر إنشاء الاتصال العادي.';
+
+  @override
+  String get showAppModeSwitch => 'تبديل سريع لوضع VPN';
+
+  @override
+  String get autostartShowsWindow => 'إظهار نافذة التطبيق';
+
+  @override
+  String get monthlyData => 'البيانات';
+
+  @override
+  String get appClipboardImport => 'استيراد من الحافظة';
+
+  @override
+  String get appClipboardExport => 'تصدير إلى الحافظة';
+
+  @override
+  String get appClipboardUnavailable => 'تعذّر الوصول إلى الحافظة.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'لا توجد تطبيقات مثبّتة تطابق أسماء الحزم في الحافظة.';
+
+  @override
+  String get appClipboardMerge => 'دمج';
+
+  @override
+  String get appClipboardReplace => 'استبدال';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'عدد التطبيقات المثبّتة المطابقة هو $count. هل تريد إضافتها إلى التحديد الحالي أم استبداله بها؟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم استيراد $count من التطبيقات.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم نسخ $count من أسماء الحزم.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'كل التطبيقات';
+
+  @override
+  String get modeAllAppsHint => 'كل التطبيقات تمر عبر VPN';
+
+  @override
+  String get modeSelectedApps => 'التطبيقات المحددة';
+
+  @override
+  String get modeSelectedAppsHint => 'التطبيقات المحددة فقط';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'التطبيقات المحددة  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'كل حركة بيانات الهاتف تمر عبر VPN.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'عندما تحجب شبكتك Evolith، يمر الاتصال عبر WARP من Cloudflare.';
+
+  @override
+  String get warpUnavailable => 'WARP غير مضمّن في هذا الإصدار.';
+
+  @override
+  String get warpServer => 'خادم WARP';
+
+  @override
+  String get warpSitesSee => 'ما تراه المواقع';
+
+  @override
+  String get warpLog => 'سجل WARP';
+
+  @override
+  String get warpHelped => 'متصل عبر WARP';
+
+  @override
+  String get warpNetwork => 'شبكتك';
+
+  @override
+  String get warpTest => 'اختبار WARP';
+
+  @override
+  String get warpTesting => 'جارٍ الاختبار…';
+
+  @override
+  String get warpTestFailed => 'لم ينجح';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'مخرج WARP نفسه';
+
+  @override
+  String get warpLogCopy => 'نسخ السجل';
+
+  @override
+  String get warpLogClear => 'مسح السجل';
+
+  @override
+  String get warpPath => 'مسار الاتصال';
+
+  @override
+  String get warpOnlyWarnTitle => 'استخدام WARP فقط؟';
+
+  @override
+  String get warpOnlyWarn =>
+      'لن يُستخدم Evolith، وستمر كل الاتصالات عبر WARP. هل أنت متأكد؟';
+
+  @override
+  String get warpOnlyConfirm => 'تشغيل';
+
+  @override
+  String get failWarp => 'يبحث WARP عن طريق للاتصال. يرجى الانتظار.';
+
+  @override
+  String get upstreamProxyTest => 'اختبار';
+
+  @override
+  String get upstreamProxyWorks => 'البروكسي يعمل';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'لم يصل أي رد عبر هذا البروكسي. تحقق من العنوان والمنفذ وبيانات الدخول.';
+
+  @override
+  String get warpMode => 'وضع WARP';
+
+  @override
+  String get warpModeAuto => 'تلقائي';
+
+  @override
+  String get warpModeAutoHint =>
+      'يتصل بـ Evolith مباشرة أولا، وعبر WARP إذا فشل ذلك.';
+
+  @override
+  String get warpModeAlways => 'دائما عبر WARP';
+
+  @override
+  String get warpModeAlwaysHint => 'يمر الاتصال بـ Evolith دائما عبر WARP.';
+
+  @override
+  String get warpModeOnly => 'WARP فقط';
+
+  @override
+  String get warpModeOnlyHint => 'يتم تجاوز Evolith ويمر كل شيء عبر WARP.';
+
+  @override
+  String get warpModeOff => 'متوقف';
+
+  @override
+  String get warpModeOffHint => 'لا يُستخدم WARP.';
+
+  @override
+  String get failWarpGaveUp => 'تعذّر اتصال WARP. حاول مرة أخرى.';
+
+  @override
+  String get engineEvolith => 'Evolith';
+
+  @override
+  String get engineElectron => 'Electron';
+
+  @override
+  String get switchEngineTitle => 'تبديل وضع الاتصال؟';
+
+  @override
+  String switchEngineBody(String current, String next) {
+    return 'أنت متصل حاليًا عبر $current. هل تريد قطع الاتصال من $current والاتصال عبر $next؟';
+  }
+
+  @override
+  String get switchEngineConfirm => 'تبديل واتصال';
+
+  @override
+  String get generalElectronSettings => 'إعدادات Electron العامة';
+
+  @override
+  String get electronAccountTitle => 'الحساب';
+
+  @override
+  String get electronSettingsGroup => 'Electron (WARP MASQUE)';
+
+  @override
+  String get splitTunneling => 'التقسيم النفقي';
+
+  @override
+  String get splitTunnelingHint => 'اختر التطبيقات والمواقع التي تتجاوز VPN';
+
+  @override
+  String get splitAppsTab => 'التطبيقات';
+
+  @override
+  String get splitWebsitesTab => 'المواقع';
+
+  @override
+  String get addWebsite => 'إضافة موقع';
+
+  @override
+  String get addWebsiteHint => 'example.com';
+
+  @override
+  String get noWebsitesBypassed => 'لا توجد مواقع مستثناة بعد';
+
+  @override
+  String get infoChannel => 'قناة المعلومات';
+
+  @override
+  String get joinChannel => 'انضم إلى القناة';
+
+  @override
+  String get navTools => 'الأدوات';
+
+  @override
+  String get connectionToolsTitle => 'أدوات الاتصال';
+
+  @override
+  String get connectionToolsSubtitle => 'أدوات متقدمة لإدارة وتحسين اتصالك';
+
+  @override
+  String get hotspotSharingTitle => 'مشاركة نقطة الاتصال';
+
+  @override
+  String get hotspotSharingDesc =>
+      'شارك اتصال VPN مع الأجهزة المتصلة بنقطة اتصال هاتفك';
+
+  @override
+  String get multiLinkTitle => 'NexaNet Mergeing';
+
+  @override
+  String get multiLinkDesc =>
+      'دمج عدة اتصالات إنترنت بذكاء لتوزيع حركة البيانات';
+
+  @override
+  String get moreSettings => 'المزيد من الإعدادات';
+
+  @override
+  String get toolsStatusInactive => 'غير نشط';
+
+  @override
+  String get toolsStatusChecking => 'جارٍ فحص الشبكات';
+
+  @override
+  String get toolsStatusPreparing => 'جارٍ التحضير';
+
+  @override
+  String get toolsStatusActive => 'نشط';
+
+  @override
+  String get toolsStatusRunning => 'قيد التشغيل';
+
+  @override
+  String get toolsStatusError => 'خطأ';
+
+  @override
+  String get hotspotOffTitle => 'فعّل نقطة الاتصال أولاً';
+
+  @override
+  String get hotspotOffBody =>
+      'لاستخدام مشاركة نقطة الاتصال، شغّل نقطة اتصال جهازك في إعدادات النظام أولاً ثم فعّل هذه الميزة في Evolith.';
+
+  @override
+  String get hotspotOffGuide => 'إعدادات نقطة الاتصال';
+
+  @override
+  String get understood => 'حسنًا';
+
+  @override
+  String get vpnRequiredTitle => 'VPN غير متصل';
+
+  @override
+  String get vpnRequiredBody => 'لمشاركة اتصال VPN، اتصل بخادم Evolith أولاً.';
+
+  @override
+  String get goToHome => 'الذهاب للرئيسية';
+
+  @override
+  String get disableMultiLinkTitle => 'عطّل NexaNet Mergeing أولاً';
+
+  @override
+  String get disableMultiLinkBody =>
+      'ميزة NexaNet Mergeing نشطة حاليًا وتعمل فقط مع محرك Evolith. عطّلها أولاً لاستخدام Electron.';
+
+  @override
+  String get goToMultiLinkSettings => 'إعدادات NexaNet Mergeing';
+
+  @override
+  String get multiLinkEvolithOnlyTitle => 'متوافق مع Evolith';
+
+  @override
+  String get multiLinkEvolithOnlyBody =>
+      'بدّل محرك الاتصال إلى Evolith أولاً لاستخدام NexaNet Mergeing.';
+
+  @override
+  String get multiLinkSecondNetTitle => 'لم يتم العثور على شبكة ثانية';
+
+  @override
+  String get multiLinkSecondNetBody =>
+      'يتطلب NexaNet Mergeing وجود اتصالي إنترنت صالحين على الأقل. يرجى تفعيل اتصال آخر (مثل Wi-Fi + بيانات الهاتف).';
+
+  @override
+  String get hotspotProxySettings => 'إعدادات البروكسي';
+
+  @override
+  String get hotspotSecuritySettings => 'الأمان والمصادقة';
+
+  @override
+  String get hotspotClients => 'الأجهزة المتصلة';
+
+  @override
+  String get hotspotNoClients => 'لا توجد أجهزة بروكسي متصلة حاليًا';
+
+  @override
+  String get hotspotBehavior => 'سلوك الخدمة';
+
+  @override
+  String get hotspotAutoStopVpn => 'إيقاف تلقائي عند انقطاع VPN';
+
+  @override
+  String get hotspotAutoStopHotspot => 'إيقاف تلقائي عند إيقاف نقطة الاتصال';
+
+  @override
+  String get hotspotManualProxyNote =>
+      'الوضع بدون روت: اضبط عنوان IP والمنفذ أدناه على جهازك الآخر.';
+
+  @override
+  String get hotspotSocksPort => 'منفذ SOCKS5';
+
+  @override
+  String get hotspotHttpPort => 'منفذ HTTP CONNECT';
+
+  @override
+  String get hotspotAuthToggle => 'طلب اسم المستخدم وكلمة المرور';
+
+  @override
+  String get hotspotRandomCreds => 'إنشاء عشوائي';
+
+  @override
+  String get hotspotCopyInfo => 'نسخ معلومات الاتصال';
+
+  @override
+  String get hotspotCopied => 'تم نسخ معلومات الاتصال';
+
+  @override
+  String get multiLinkNetworks => 'الشبكات المتاحة';
+
+  @override
+  String get multiLinkMode => 'وضع التوزيع';
+
+  @override
+  String get multiLinkModeSmart => 'ذكي';
+
+  @override
+  String get multiLinkModeSmartHint =>
+      'يوزع الاتصالات الجديدة حسب زمن الاستجابة وحالة الرابط';
+
+  @override
+  String get multiLinkModeBalanced => 'متوازن';
+
+  @override
+  String get multiLinkModeBalancedHint =>
+      'يوزع الاتصالات بالتساوي عبر الشبكات المحددة';
+
+  @override
+  String get multiLinkModePriority => 'الأولوية';
+
+  @override
+  String get multiLinkModePriorityHint =>
+      'يستخدم الشبكة الأساسية وينتقل تلقائيًا عند انقطاعها';
+
+  @override
+  String get multiLinkMobileData => 'إدارة بيانات الهاتف';
+
+  @override
+  String get multiLinkUseMobileData =>
+      'استخدام بيانات الهاتف في NexaNet Mergeing';
+
+  @override
+  String get multiLinkMobileLimit => 'حد بيانات الهاتف (MB، 0 = غير محدود)';
+
+  @override
+  String get multiLinkPerConnectionNote =>
+      'يوزع NexaNet Mergeing الاتصالات المتوازية المستقلة عبر الروابط النشطة (التحويل أحادي المسار يستخدم رابطًا واحدًا).';
+
+  @override
+  String get pressBackAgainToExit => 'اضغط رجوع مرة أخرى للخروج';
+
+  @override
+  String get userAccountSection => 'حساب المستخدم';
+
+  @override
+  String get accountCardTitle => 'الحساب';
+
+  @override
+  String get setTokenLabel => 'تعيين الرمز';
+
+  @override
+  String get buyTokenLabel => 'شراء رمز';
+
+  @override
+  String get changeTokenLabel => 'تغيير الرمز';
+
+  @override
+  String get tokenIdLabel => 'معرّف الرمز';
+
+  @override
+  String get remainingTimeLabel => 'الوقت المتبقي';
+
+  @override
+  String get timeLabel => 'الوقت';
+
+  @override
+  String get daysUnit => 'أيام';
+
+  @override
+  String get unlimitedLabel => 'غير محدود';
+
+  @override
+  String get proUpgradeTitle => 'يلزم اشتراك Pro';
+
+  @override
+  String get proUpgradeBody =>
+      'لفتح جميع الخوادم المميزة ووضع Electron وNexaNet Mergeing، يرجى تفعيل رمز Pro في الإعدادات.';
+
+  @override
+  String get goToSettingsLabel => 'الذهاب للإعدادات';
+
+  @override
+  String get modeViewOnlyNotice =>
+      'وضع الاتصال هذا مضبوط حاليًا للعرض فقط من قِبل المسؤول.';
+
+  @override
+  String get setTokenIdTitle => 'إدخال معرّف الرمز';
+
+  @override
+  String get submitLabel => 'إرسال';
+
+  @override
+  String get changeTokenConfirmTitle => 'تغيير الرمز؟';
+
+  @override
+  String get changeTokenConfirmBody =>
+      'هل أنت متأكد أنك تريد استبدال الرمز النشط حاليًا؟';
+
+  @override
+  String get confirmLabel => 'تأكيد';
+
+  @override
+  String get tokenNotFoundError =>
+      'لم يتم العثور على الرمز المطلوب / تحقق من رمز التفعيل';
+
+  @override
+  String get tokenExpiredError => 'انتهت صلاحية هذا الرمز';
+
+  @override
+  String get tokenDisabledError => 'تم تعطيل هذا الرمز';
+
+  @override
+  String get tokenNetworkError =>
+      'خطأ في الاتصال — يرجى التحقق من الإنترنت والمحاولة مرة أخرى';
+
+  @override
+  String get chooseLanguageTitle => 'اختر اللغة';
+
+  @override
+  String get chooseLanguageSubtitle => 'اختر لغتك المفضلة لتطبيق Evolith VPN';
+
+  @override
+  String get hotspotIpLabel => 'عنوان IP لنقطة الاتصال';
+
+  @override
+  String get hotspotUsernameLabel => 'اسم المستخدم';
+
+  @override
+  String get hotspotPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get blockLabel => 'حظر';
+
+  @override
+  String get unblockLabel => 'إلغاء الحظر';
+
+  @override
+  String get multiLinkDualSimTitle =>
+      'استخدام بيانات الشريحتين (SIM 1 و SIM 2)';
+
+  @override
+  String get multiLinkDualSimDesc =>
+      'إبقاء الشريحتين نشطتين مع شبكة Wi-Fi عند دعم الجهاز';
+
+  @override
+  String get multiLinkAutoFailoverTitle => 'التبديل التلقائي عند الفشل';
+
+  @override
+  String get multiLinkAutoFailoverDesc =>
+      'توجيه حركة المرور تلقائيًا عبر المسارات المتاحة عند انقطاع أحدها';
+
+  @override
+  String get multiLinkAutoRecoveryTitle => 'استعادة الشبكة تلقائيًا';
+
+  @override
+  String get multiLinkAutoRecoveryDesc =>
+      'إعادة إدخال الشبكات المستعادة تلقائيًا بعد التهدئة';
+
+  @override
+  String get dualSimDsdaTitle => 'وضع الشريحتين المتزامن (DSDA) نشط';
+
+  @override
+  String get dualSimDsdaDesc =>
+      'يدعم الجهاز استخدام بيانات الشريحتين معًا إلى جانب Wi-Fi.';
+
+  @override
+  String get dualSimDsdsTitle => 'عتاد شريحتين (DSDS)';
+
+  @override
+  String get dualSimDsdsDesc =>
+      'يدعم الجهاز شريحة بيانات واحدة نشطة في كل مرة إلى جانب Wi-Fi.';
+
+  @override
+  String get singleSimMultiPathTitle => 'شريحة واحدة / مسار متعدد قياسي';
+
+  @override
+  String get singleSimMultiPathDesc =>
+      'يعمل Wi-Fi وبيانات الهاتف النشطة معًا عند تفعيلهما.';
 }

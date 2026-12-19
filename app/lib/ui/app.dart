@@ -1,26 +1,20 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 import '../app_settings.dart';
 import '../core/android_core.dart';
 import '../core/core_api.dart';
 import '../core/core_controller.dart';
-import '../core/models.dart';
 import '../l10n/app_localizations.dart';
-import 'about_page.dart';
-import 'announcement_panel.dart';
-import 'accounts_page.dart';
 import 'focus_ring.dart';
-import 'format.dart';
-import 'logs_page.dart';
+import 'glass.dart';
 import 'mobile_shell.dart';
-import 'overview_page.dart';
-import 'pill_nav.dart';
+import 'mode_pages.dart';
 import 'port_dialog.dart';
-import 'servers_page.dart';
-import 'settings_page.dart';
 import 'welcome_page.dart';
 import 'widgets.dart';
 
@@ -33,18 +27,80 @@ ThemeData _theme(Brightness brightness, Locale locale) {
   // Bundled Inter for English, Vazirmatn for Persian and Arabic, and the
   // platform's typography for the remaining languages.
   final font = languageFont(locale.languageCode);
+  const fallback = ['Vazirmatn', 'Inter'];
   final theme = ThemeData(
     colorScheme: scheme,
     fontFamily: font,
+    fontFamilyFallback: fallback,
     scaffoldBackgroundColor: dark
-        ? const Color(0xFF111218)
-        : const Color(0xFFF5F5FA),
+        ? const Color(0xFF090A0F)
+        : const Color(0xFFF4F6FB),
     cardTheme: CardThemeData(
       elevation: 0,
-      color: dark ? const Color(0xFF1A1B23) : Colors.white,
+      color: dark ? const Color(0xFF161923) : Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.4)),
+        side: BorderSide(
+          color: dark
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.black.withValues(alpha: 0.06),
+        ),
+      ),
+    ),
+    listTileTheme: ListTileThemeData(
+      dense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      titleTextStyle: TextStyle(
+        fontFamily: font,
+        fontFamilyFallback: fallback,
+        fontSize: 13.5,
+        fontWeight: FontWeight.w600,
+        color: scheme.onSurface,
+      ),
+      subtitleTextStyle: TextStyle(
+        fontFamily: font,
+        fontFamilyFallback: fallback,
+        fontSize: 11.5,
+        color: scheme.onSurfaceVariant,
+      ),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) return Colors.white;
+        return dark ? const Color(0xFF9AA1B2) : const Color(0xFF6B7280);
+      }),
+      trackColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return const Color(0xFF10B981);
+        }
+        return dark
+            ? Colors.white.withValues(alpha: 0.12)
+            : Colors.black.withValues(alpha: 0.10);
+      }),
+      trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      isDense: true,
+      filled: true,
+      fillColor: dark
+          ? Colors.white.withValues(alpha: 0.05)
+          : Colors.black.withValues(alpha: 0.03),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(
+          color: dark
+              ? Colors.white.withValues(alpha: 0.10)
+              : Colors.black.withValues(alpha: 0.08),
+        ),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(
+          color: dark
+              ? Colors.white.withValues(alpha: 0.10)
+              : Colors.black.withValues(alpha: 0.08),
+        ),
       ),
     ),
   );
@@ -116,9 +172,14 @@ class VpnApp extends StatelessWidget {
         return Theme(
           data: _theme(dark ? Brightness.dark : Brightness.light, locale),
           // A clear ring around what a remote or the keyboard chose.
-          child: FocusRing(
-            atStart: Platform.isAndroid && AndroidCore.isTv,
-            child: child!,
+          child: LiquidGlassWidgets.wrap(
+            adaptiveQuality: false,
+            brightnessResolver: Theme.maybeBrightnessOf,
+            theme: EvolithGlass.themeData,
+            child: FocusRing(
+              atStart: Platform.isAndroid && AndroidCore.isTv,
+              child: child!,
+            ),
           ),
         );
       },
@@ -137,11 +198,7 @@ class Shell extends StatefulWidget {
   State<Shell> createState() => _ShellState();
 }
 
-enum _Page { overview, servers, accounts, settings, logs, about }
-
 class _ShellState extends State<Shell> {
-  _Page _page = _Page.overview;
-
   @override
   void initState() {
     super.initState();
@@ -163,199 +220,33 @@ class _ShellState extends State<Shell> {
     if (t != null) widget.settings.countTraffic(t.up + t.down);
   }
 
-  /// The settings section the home page opened (Connection), until another
-  /// page is chosen.
-  SettingsSection? _settingsOpening;
-
   void _openHome() {
     Navigator.of(context).popUntil((route) => route.isFirst);
-    setState(() {
-      _page = _Page.overview;
-      _settingsOpening = null;
-    });
   }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.core,
     builder: (context, _) {
-      final l = AppLocalizations.of(context);
       final core = widget.core;
       final status = core.status;
-      final needsAttention = (core.accounts?.accounts ?? const [])
-          .where((a) => a.enabled && a.needsSignIn)
-          .length;
+      final electronMode =
+          widget.settings.engineMode == EngineMode.electron;
       if (widget.settings.firstRun && status != null) {
         return WelcomePage(core: core, settings: widget.settings);
       }
-      final pages = [
-        _Page.overview,
-        _Page.servers,
-        _Page.accounts,
-        _Page.settings,
-        _Page.logs,
-        _Page.about,
-      ];
-      final page = pages.contains(_page) ? _page : _Page.overview;
-      // Each page's icons and name, for the side menu and the bottom bar.
-      final items = [
-        for (final page in pages)
-          switch (page) {
-            _Page.overview => (
-              const Icon(Icons.home_outlined),
-              const Icon(Icons.home_rounded),
-              l.navHome,
-            ),
-            _Page.servers => (
-              const Icon(Icons.public_outlined),
-              const Icon(Icons.public_rounded),
-              l.navServers,
-            ),
-            _Page.accounts => (
-              const Icon(Icons.people_outline_rounded),
-              const Icon(Icons.people_rounded),
-              l.navAccounts,
-            ),
-            _Page.settings => (
-              const Icon(Icons.settings_outlined),
-              const Icon(Icons.settings_rounded),
-              l.navSettings,
-            ),
-            _Page.logs => (
-              const Icon(Icons.receipt_long_outlined),
-              const Icon(Icons.receipt_long_rounded),
-              l.navLogs,
-            ),
-            _Page.about => (
-              const Icon(Icons.info_outline_rounded),
-              const Icon(Icons.info_rounded),
-              l.navAbout,
-            ),
-          },
-      ];
-      final content = Column(
-        children: [
-          if (core.unavailable != null && status != null) const _LostBanner(),
-          Expanded(
-            child: status == null
-                ? _NoCore(core: core)
-                : switch (page) {
-                    // Its cards open the pages beside it.
-                    _Page.overview => OverviewPage(
-                      core: core,
-                      settings: widget.settings,
-                      onOpenServers: () =>
-                          setState(() => _page = _Page.servers),
-                      onOpenAccounts: () =>
-                          setState(() => _page = _Page.accounts),
-                      onOpenConnection: () => setState(() {
-                        _page = _Page.settings;
-                        _settingsOpening = SettingsSection.connection;
-                      }),
-                      onOpenAbout: () => setState(() => _page = _Page.about),
-                      onOpenUpstreamProxy: () => setState(() {
-                        _page = _Page.settings;
-                        _settingsOpening = SettingsSection.upstreamProxy;
-                      }),
-                    ),
-                    _Page.servers => ServersPage(
-                      core: core,
-                      settings: widget.settings,
-                    ),
-                    _Page.accounts => AccountsPage(
-                      core: core,
-                      settings: widget.settings,
-                    ),
-                    _Page.settings => SettingsPage(
-                      key: ValueKey(_settingsOpening),
-                      core: core,
-                      settings: widget.settings,
-                      opening: _settingsOpening,
-                      onOpenLogs: () => setState(() => _page = _Page.logs),
-                    ),
-                    _Page.logs => LogsPage(
-                      core: core,
-                      settings: widget.settings,
-                    ),
-                    _Page.about => AboutPage(core: core),
-                  },
-          ),
-        ],
-      );
-      // The side menu's pages: Home, Servers, Accounts, Settings, Logs.
-      const menu = [
-        _Page.overview,
-        _Page.servers,
-        _Page.accounts,
-        _Page.settings,
-        _Page.logs,
-      ];
-      void select(int i) => setState(() {
-        _page = pages[i];
-        _settingsOpening = null;
-      });
-      // Android (a phone, or a tablet in either orientation) and a narrow
-      // window: the phone layout, Home and Settings. The computer layout
-      // offers computer-only choices, such as Windows' system proxy.
-      if (Platform.isAndroid || MediaQuery.sizeOf(context).width < 640) {
-        return MobileShell(
-          core: core,
-          settings: widget.settings,
-          banner: core.unavailable != null && status != null
-              ? const _LostBanner()
-              : null,
-          noCore: status == null ? _NoCore(core: core) : null,
-        );
-      }
-      return Scaffold(
-        body: AnnouncementOverlay(
-          settings: widget.settings,
-          onOpenUpdates: () => setState(() => _page = _Page.about),
-          child: Row(
-            children: [
-              // Home, Servers, Accounts, Settings and Logs; the account at
-              // the bottom. About opens from the home page.
-              _PillNav(
-                items: [
-                  for (final pg in menu) items[pages.indexOf(pg)],
-                ],
-                selected: menu.indexOf(page),
-                onSelected: (i) => select(pages.indexOf(menu[i])),
-                attention: needsAttention,
-                attentionIndex: menu.indexOf(_Page.accounts),
-                accountLabel: status?.activeAccount?.email.split('@').first ?? '',
-                accountsSelected: page == _Page.accounts,
-                onAccounts: () => setState(() {
-                  _page = _Page.accounts;
-                  _settingsOpening = null;
-                }),
-              ),
-              // A maximized window: the pages stay as wide as reads well; the
-              // home page, centered by itself, keeps its colors to the edges.
-              Expanded(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 600),
-                  transitionBuilder: PillNavBar.swapTransition,
-                  child: KeyedSubtree(
-                    key: ValueKey(page),
-                    child:
-                        page == _Page.overview || status == null
-                            ? content
-                            : Align(
-                                alignment: Alignment.topCenter,
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    maxWidth: 1000,
-                                  ),
-                                  child: content,
-                                ),
-                              ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+      // Desktop and mobile share the exact same MobileShell layout. The
+      // Electron engine carries the traffic on its own service, so a core
+      // that cannot start must not replace its pages with "no core".
+      return MobileShell(
+        core: core,
+        settings: widget.settings,
+        banner: !electronMode && core.unavailable != null && status != null
+            ? const _LostBanner()
+            : null,
+        noCore: !electronMode && status == null
+            ? _NoCore(core: core, settings: widget.settings)
+            : null,
       );
     },
   );
@@ -379,31 +270,64 @@ class _LostBanner extends StatelessWidget {
   );
 }
 
-class _NoCore extends StatelessWidget {
-  const _NoCore({required this.core});
+class _NoCore extends StatefulWidget {
+  const _NoCore({required this.core, required this.settings});
 
   final CoreController core;
+  final AppSettings settings;
+
+  @override
+  State<_NoCore> createState() => _NoCoreState();
+}
+
+class _NoCoreState extends State<_NoCore> {
+  /// A core that was started a while ago and still does not answer is not
+  /// "starting": the page says so, with Retry, instead of a splash that
+  /// waits for good.
+  bool _slow = false;
+  Timer? _timer;
+  static const _slowAfter = Duration(seconds: 25);
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(_slowAfter, () {
+      if (mounted) setState(() => _slow = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final core = widget.core;
     final problem = core.unavailable;
     final portTaken =
         problem != null &&
         (problem.problem == CoreProblem.portInUse ||
             problem.problem == CoreProblem.refused);
+    final starting =
+        problem == null || problem.problem == CoreProblem.starting;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 460),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (problem == null || problem.problem == CoreProblem.starting) ...[
+            if (starting && !_slow) ...[
               const CircularProgressIndicator(),
               const SizedBox(height: 16),
               Text(l.startingCore, style: theme.textTheme.titleMedium),
             ] else ...[
+              // A core that cannot start, or started and still does not
+              // answer after a while: the page names the problem and offers
+              // Retry rather than waiting for good.
               Icon(
                 Icons.power_off_rounded,
                 size: 48,
@@ -413,7 +337,9 @@ class _NoCore extends StatelessWidget {
               Text(l.cantReachCore, style: theme.textTheme.titleLarge),
               const SizedBox(height: 8),
               Text(
-                describeProblem(l, problem),
+                starting
+                    ? l.errNotAnswering
+                    : describeProblem(l, problem),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
@@ -448,6 +374,14 @@ class _NoCore extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 24),
+              // The Electron engine carries its own traffic and does not
+              // need this core: a core that will not start must not take
+              // that choice away from the user.
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 320),
+                child: EngineModeSelector(settings: widget.settings),
+              ),
             ],
           ],
         ),
@@ -456,119 +390,3 @@ class _NoCore extends StatelessWidget {
   }
 }
 
-/// The computer's side menu: a dark capsule of Home, Servers, Accounts,
-/// Settings and Logs, the chosen one grown into a green pill with its name
-/// sliding out, and the account (its page) at the bottom.
-class _PillNav extends StatelessWidget {
-  const _PillNav({
-    required this.items,
-    required this.selected,
-    required this.onSelected,
-    required this.attention,
-    required this.attentionIndex,
-    required this.accountLabel,
-    required this.accountsSelected,
-    required this.onAccounts,
-  });
-
-  /// Each entry's icon, chosen icon and name.
-  final List<(Widget, Widget, String)> items;
-  final int selected;
-  final ValueChanged<int> onSelected;
-
-  /// Accounts that need signing in again.
-  final int attention;
-
-  /// The entry carrying the attention badge.
-  final int? attentionIndex;
-
-  /// The account's name under its picture ("Accounts" when empty).
-  final String accountLabel;
-  final bool accountsSelected;
-  final VoidCallback onAccounts;
-
-  static const _green = Color(0xFF1FBF84);
-  static const _idle = Color(0xFF9AA0AE);
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 0, 16),
-      child: Center(
-        child: Container(
-          width: 92,
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-          decoration: BoxDecoration(
-            color: const Color(0xFF0F0F13),
-            borderRadius: BorderRadius.circular(46),
-            border: Border.all(color: const Color(0x22FFFFFF)),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x40000000),
-                blurRadius: 24,
-                offset: Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              PillNavBar(
-                items: items,
-                selected: selected,
-                onSelected: onSelected,
-                axis: Axis.vertical,
-                attentionIndex: attentionIndex,
-                attention: attention,
-                capsule: false,
-              ),
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-                child: Divider(height: 1, color: Color(0x22FFFFFF)),
-              ),
-              Tooltip(
-                message: l.navAccounts,
-                child: InkWell(
-                  onTap: onAccounts,
-                  borderRadius: BorderRadius.circular(30),
-                  child: Padding(
-                    padding: const EdgeInsets.all(4),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(2),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: accountsSelected
-                                  ? _green
-                                  : const Color(0x33FFFFFF),
-                              width: 2,
-                            ),
-                          ),
-                          child: const AppLogo(size: 40),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          accountLabel.isEmpty ? l.navAccounts : accountLabel,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 10,
-                            color: accountsSelected ? _green : _idle,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}

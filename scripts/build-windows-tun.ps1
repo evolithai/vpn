@@ -7,7 +7,7 @@
 # the service accepts updates signed with it, and arman-vpn-tun.exe.sig is
 # written beside the executable. Without a key the service takes no
 # updates: a newer one is installed again, with the administrator prompt.
-#Requires -Version 7
+# PowerShell 5.1+ / 7+ compatible.
 param(
     [Parameter(Mandatory)][string]$Version,
     [Parameter(Mandatory)][string]$Out,
@@ -26,7 +26,7 @@ try {
     # windowsgui: no console window when the app or Setup starts it.
     $ldflags = "-s -w -H windowsgui -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=$Version"
     if ($public) { $ldflags += " -X github.com/armanlife/arman-vpn-client/core/internal/signing.Key=$public" }
-    $exe = Join-Path $Out 'arman-vpn-tun.exe'
+    $exe = Join-Path $Out 'evolith-vpn-tun.exe'
     go build -tags with_gvisor -trimpath -ldflags $ldflags -o $exe ./cmd/arman-vpn-tun
     if ($LASTEXITCODE -ne 0) { throw 'go build failed (arman-vpn-tun)' }
     if ($public) {

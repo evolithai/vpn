@@ -132,20 +132,61 @@ class AndroidCore {
   Future<CoreApi> connect() async {
     if (await _channel.invokeMethod<bool>('isRunning') != true) {
       await _channel.invokeMethod<void>('startCore');
-      throw const CoreUnavailable(CoreProblem.starting);
-    }
-    try {
-      final api = CoreApi(await CoreLocator.locate(_dataDir));
-      try {
-        await api.status();
-        return api;
-      } on Exception {
-        api.close();
-        rethrow;
+      for (var i = 0; i < 12; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+        if (await _channel.invokeMethod<bool>('isRunning') == true) break;
       }
-    } on CoreUnavailable {
-      // Started, and its API is still coming up.
-      throw const CoreUnavailable(CoreProblem.starting);
+      if (await _channel.invokeMethod<bool>('isRunning') != true) {
+        // The core could not start (its API port is taken, its data folder
+        // is not writable, a native library is missing): say why, with the
+        // page's Retry, instead of a splash that waits for good.
+        final reason = await lastError();
+        throw reason.isEmpty
+            ? const CoreUnavailable(CoreProblem.starting)
+            : CoreUnavailable(CoreProblem.exited, reason);
+      }
+    }
+    for (var attempt = 0; attempt < 8; attempt++) {
+      try {
+        final addr = await _dashboardAddress();
+        if (addr.isEmpty) {
+          throw const CoreUnavailable(CoreProblem.starting);
+        }
+        final api = CoreApi(await CoreLocator.locate(_dataDir, listen: addr));
+        try {
+          await api.status();
+          return api;
+        } on Exception {
+          api.close();
+          rethrow;
+        }
+      } on CoreUnavailable {
+        if (attempt < 7) {
+          await Future<void>.delayed(const Duration(milliseconds: 150));
+          continue;
+        }
+        // Started, and its API is still coming up.
+        throw const CoreUnavailable(CoreProblem.starting);
+      }
+    }
+    throw const CoreUnavailable(CoreProblem.starting);
+  }
+
+  static Future<String> _dashboardAddress() async {
+    try {
+      return await _channel.invokeMethod<String>('dashboardAddress') ?? '';
+    } on PlatformException {
+      return '';
+    }
+  }
+
+  /// Why the core last stopped by itself or could not start, or "".
+  static Future<String> lastError() async {
+    try {
+      return await _channel.invokeMethod<String>('lastError') ?? '';
+    } on PlatformException {
+      // An older shell keeps no reason: the page says only that it waits.
+      return '';
     }
   }
 

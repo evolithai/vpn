@@ -56,7 +56,7 @@ func TestMigrateRenamesSetupsEntryAndRemovesThePlaceholder(t *testing.T) {
 	if err := Migrate(app); err != nil {
 		t.Fatal(err)
 	}
-	if value("DisplayName") != "Arman VPN" || value("DisplayIcon") != filepath.Join(app, "arman-vpn.exe") {
+	if value("DisplayName") != "Arman VPN" || value("DisplayIcon") != filepath.Join(app, "evolith-vpn.exe") {
 		t.Fatalf("entry: %q, %q", value("DisplayName"), value("DisplayIcon"))
 	}
 	if _, err := os.Stat(placeholder); err != nil {

@@ -20,10 +20,12 @@ import (
 
 	"github.com/armanlife/arman-vpn-client/core/internal/config"
 	"github.com/armanlife/arman-vpn-client/core/internal/logx"
+	"github.com/armanlife/arman-vpn-client/core/internal/multilink"
 	"github.com/armanlife/arman-vpn-client/core/internal/netstate"
 	"github.com/armanlife/arman-vpn-client/core/internal/securefile"
 	"github.com/armanlife/arman-vpn-client/core/internal/service"
 	"github.com/armanlife/arman-vpn-client/core/internal/tun"
+	"github.com/armanlife/arman-vpn-client/core/internal/warp"
 )
 
 var (
@@ -36,6 +38,9 @@ var (
 	// itself (Run returned without Stop).
 	stopErr   error
 	stoppedAt time.Time
+	// startErr is why Start last failed: the app shows it, and offers a
+	// retry, instead of waiting for a core that will never come.
+	startErr error
 )
 
 // restartPause is how soon after stopping by itself the core may start
@@ -67,7 +72,51 @@ const tunMaxSessions = 3000
 // Start runs the daemon with its data in dataDir (created when missing),
 // with the proxy on or off (SetOn). It returns once the daemon is started;
 // Run continues in the background.
+// SetTimeZone sets the core's local time to the phone's: Go on Android does
+// not read the phone's time zone and keeps UTC, so a day (the data usage,
+// the logs) would start at UTC midnight (03:30 in Tehran). name is the IANA
+// zone (Asia/Tehran), found in Android's own time zone data; offsetSeconds,
+// the zone's offset now, stands in when it is not there.
+func SetTimeZone(name string, offsetSeconds int32) {
+	if loc, err := time.LoadLocation(name); err == nil {
+		time.Local = loc
+		return
+	}
+	time.Local = time.FixedZone(name, int(offsetSeconds))
+}
+
+// SetWarpEngine tells the core where the WARP engine is: the app's native
+// library folder's libaether.so. Called before Start; an empty path, or a
+// file that is not there, leaves WARP unavailable.
+func SetWarpEngine(path string) { warp.SetBinary(path) }
+
+// SocketBinder binds an outbound socket fd to a specific Android Network ID.
+// Declared in package mobile so gomobile bind exports mobile.SocketBinder.
+type SocketBinder interface {
+	BindSocket(fd int32, netID string) bool
+}
+
+// SetNetworkBinder registers Android's ConnectivityManager socket binder for
+// Multi-Link outbound connection distribution.
+func SetNetworkBinder(b SocketBinder) { multilink.SetBinder(b) }
+
+// UpdatePhysicalNetworks updates the list of active physical networks reported
+// by Android's ConnectivityManager for Multi-Link.
+func UpdatePhysicalNetworks(rawJSON string) { multilink.UpdatePhysicalNetworks(rawJSON) }
+
 func Start(dataDir string, on bool) error {
+	err := start(dataDir, on)
+	mu.Lock()
+	if err != nil {
+		startErr = err
+	} else {
+		startErr = nil
+	}
+	mu.Unlock()
+	return err
+}
+
+func start(dataDir string, on bool) error {
 	mu.Lock()
 	defer mu.Unlock()
 	if running != nil {
@@ -99,9 +148,8 @@ func Start(dataDir string, on bool) error {
 	if err != nil {
 		return err
 	}
-	// Every app on the phone can reach its loopback: the API answers only
-	// this app (the local token) and a browser it signs in.
-	d.RequireLocalToken()
+	// Each Android user gets its own listener, protected by its local token.
+	d.UsePrivateDashboard()
 	if !on {
 		d.Off()
 	}
@@ -194,14 +242,29 @@ func NetworkChanged(connected bool) {
 	netstate.Report(connected)
 }
 
-// LastError is why the core last stopped by itself, or "".
+// LastError is why the core last stopped by itself or could not start, or
+// "". The app shows it with a Retry rather than a splash that never ends.
 func LastError() string {
 	mu.Lock()
 	defer mu.Unlock()
-	if stopErr == nil {
+	if stopErr != nil {
+		return stopErr.Error()
+	}
+	if startErr != nil {
+		return startErr.Error()
+	}
+	return ""
+}
+
+// DashboardAddress is the local API's address, or empty until it is ready.
+func DashboardAddress() string {
+	mu.Lock()
+	d := running
+	mu.Unlock()
+	if d == nil {
 		return ""
 	}
-	return stopErr.Error()
+	return d.PrivateDashboardAddress()
 }
 
 // DirectApps lists, one per line, the apps of the routing region that the

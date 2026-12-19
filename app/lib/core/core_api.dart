@@ -103,7 +103,7 @@ abstract final class CoreLocator {
   };
 
   /// The folder name under the per-user data location (Linux).
-  static const linuxFolder = 'arman-vpn';
+  static const linuxFolder = 'evolith-vpn';
 
   /// Moves the data folder of a version before 1.0.9 to [dir] when only the
   /// old one exists (the core does the same: MoveLegacyDataDir in
@@ -148,7 +148,7 @@ abstract final class CoreLocator {
     };
   }
 
-  static Future<CoreEndpoint> locate(String dataDir) async {
+  static Future<CoreEndpoint> locate(String dataDir, {String? listen}) async {
     final sep = Platform.pathSeparator;
     final tokenPath = File('$dataDir$sep$tokenFile');
     String token;
@@ -160,8 +160,10 @@ abstract final class CoreLocator {
     if (token.isEmpty) {
       throw CoreUnavailable(CoreProblem.notAnswering, tokenPath.path);
     }
-    final listen = await dashboardListen(dataDir);
-    return CoreEndpoint(listenUri(listen), token);
+    final effectiveListen = (listen != null && listen.isNotEmpty)
+        ? listen
+        : await dashboardListen(dataDir);
+    return CoreEndpoint(listenUri(effectiveListen), token);
   }
 
   /// The loopback URL that reaches a listen address; a wildcard host
@@ -244,6 +246,32 @@ class CoreApi {
   /// Runs the connection test; the proxy must be running (409 otherwise).
   Future<ConnectionTest> test() async => ConnectionTest.fromJson(
     await _json('POST', '/api/test', const {}, _slow),
+  );
+
+  /// WARP's state and its engine's last log lines.
+  Future<WarpInfo> warp() async =>
+      WarpInfo.fromJson(await _json('GET', '/api/warp'));
+
+  /// Tests an upstream proxy as the form holds it, saved or not.
+  Future<UpstreamTest> upstreamProxyTest({
+    required String type,
+    required String address,
+    required String username,
+    required String password,
+  }) async => UpstreamTest.fromJson(
+    await _json('POST', '/api/upstream-proxy/test', {
+      'type': type,
+      'address': address,
+      'username': username,
+      'password': password,
+    }, _slow),
+  );
+
+  Future<void> clearWarpLog() => _json('POST', '/api/warp/clear', const {});
+
+  /// Sends one request through WARP, starting it for the test if needed.
+  Future<WarpTest> warpTest() async => WarpTest.fromJson(
+    await _json('POST', '/api/warp/test', const {}, _slowest),
   );
 
   /// Measures the delay again; [status] shows it.
@@ -339,6 +367,12 @@ class CoreApi {
 
   Future<void> saveSettings(Map<String, Object?> config) =>
       _json('PUT', '/api/settings', {'config': config});
+
+  Future<Map<String, Object?>> multiLink() async =>
+      await _json('GET', '/api/multilink');
+
+  Future<Map<String, Object?>> setMultiLink(Map<String, Object?> cfg) async =>
+      await _json('POST', '/api/multilink', cfg);
 
   /// Sets system_proxy.mode: set or clear.
   Future<void> setSystemProxy(String mode) =>
@@ -549,7 +583,7 @@ class CoreApi {
       final disposition = res.headers.value('content-disposition') ?? '';
       final name =
           RegExp(r'filename="([^"]+)"').firstMatch(disposition)?.group(1) ??
-          'Arman-VPN-backup.zip';
+          'evolith-vpn-backup.zip';
       return (name: name, bytes: bytes);
     } on SocketException catch (e) {
       throw CoreUnavailable(

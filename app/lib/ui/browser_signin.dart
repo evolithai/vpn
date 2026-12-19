@@ -20,7 +20,10 @@ import 'widgets.dart';
 /// (WebView2 on Windows, the system WebView on Android, WKWebView on
 /// macOS).
 bool get browserSignInSupported =>
-    Platform.isWindows || Platform.isAndroid || Platform.isMacOS;
+    Platform.isWindows ||
+    Platform.isAndroid ||
+    Platform.isMacOS ||
+    Platform.isIOS;
 
 /// The Windows browser views share one WebView2 environment, made once per
 /// run of the app with the sign-in proxy it is given then; the core is

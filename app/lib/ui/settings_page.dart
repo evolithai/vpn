@@ -18,6 +18,7 @@ import 'connection_mode.dart';
 import 'format.dart';
 import 'port_dialog.dart';
 import 'relay_test_dialog.dart';
+import 'warp_details.dart';
 import 'widgets.dart';
 
 /// The program file the user picks in the system's open dialog (title, the
@@ -75,6 +76,7 @@ class SettingsPage extends StatefulWidget {
 enum SettingsSection {
   general,
   connection,
+  warp,
   relay,
   upstreamProxy,
   fragment,
@@ -108,7 +110,8 @@ List<(String, List<SettingsEntry>)> settingsGroups(
   (
     l.sectionBypass,
     [
-      (SettingsSection.relay, Icons.cloud_outlined, l.apiRelay),
+      (SettingsSection.warp, Icons.cloud_outlined, l.warp),
+      (SettingsSection.relay, Icons.cloud_sync_outlined, l.apiRelay),
       (SettingsSection.fragment, Icons.content_cut_rounded, l.tlsFragment),
       (SettingsSection.upstreamProxy, Icons.lan_outlined, l.upstreamProxy),
     ],
@@ -135,21 +138,29 @@ class SettingsGroup extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(8, 20, 8, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(6, 4, 6, 6),
           child: Text(
             title,
-            style: theme.textTheme.labelLarge?.copyWith(
+            style: theme.textTheme.labelMedium?.copyWith(
               color: theme.colorScheme.primary,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.3,
             ),
           ),
         ),
-        Card(
-          margin: EdgeInsets.zero,
-          clipBehavior: Clip.antiAlias,
+        Panel(
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
           child: Column(
             children: [
               for (var i = 0; i < tiles.length; i++) ...[
-                if (i > 0) const Divider(height: 1, indent: 56),
+                if (i > 0)
+                  Divider(
+                    height: 1,
+                    indent: 52,
+                    color: theme.colorScheme.outlineVariant.withValues(
+                      alpha: 0.3,
+                    ),
+                  ),
                 tiles[i],
               ],
             ],
@@ -405,6 +416,7 @@ class _SettingsPageState extends State<SettingsPage> {
             else
               switch (open) {
                 SettingsSection.connection => _connection(l),
+                SettingsSection.warp => _warp(l),
                 SettingsSection.relay => _bypass(l),
                 SettingsSection.upstreamProxy => _upstreamProxy(l),
                 SettingsSection.fragment => _fragment(l),
@@ -773,6 +785,7 @@ class _SettingsPageState extends State<SettingsPage> {
     ownListen: _str(['proxy', 'listen']),
     onSave: (enabled, address, username, password) => _save({
       ['network', 'upstream_proxy_enabled']: enabled,
+      ['network', 'upstream_proxy_type']: '',
       ['network', 'upstream_proxy']: address,
       ['network', 'upstream_proxy_username']: username,
       ['network', 'upstream_proxy_password']: password,
@@ -781,6 +794,83 @@ class _SettingsPageState extends State<SettingsPage> {
       ['network', 'upstream_proxy_enabled']: false,
     }),
   );
+
+  /// Cloudflare's WARP as the way to Mozilla, for a network that blocks
+  /// Mozilla's servers (network.warp_enabled).
+  Widget _warp(AppLocalizations l) {
+    final available = _core.status?.warpAvailable ?? false;
+    final mode = _bool(['network', 'warp_only'])
+        ? 'only'
+        : !_bool(['network', 'warp_enabled'])
+        ? 'off'
+        : _bool(['network', 'warp_always'])
+        ? 'always'
+        : 'auto';
+    return Panel(
+      title: l.warp,
+      icon: Icons.cloud_outlined,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.warpHint, style: Theme.of(context).textTheme.bodyMedium),
+          const SizedBox(height: 8),
+          _Choice<String>(
+            icon: Icons.tune_rounded,
+            title: l.warpMode,
+            value: mode,
+            onChanged: _saving || !available ? null : _setWarpMode,
+            options: [
+              ('auto', l.warpModeAuto, null),
+              ('always', l.warpModeAlways, null),
+              ('only', l.warpModeOnly, null),
+              ('off', l.warpModeOff, null),
+            ],
+            hints: [
+              l.warpModeAutoHint,
+              l.warpModeAlwaysHint,
+              l.warpModeOnlyHint,
+              l.warpModeOffHint,
+            ],
+          ),
+          const SizedBox(height: 12),
+          WarpDetails(core: _core),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _setWarpMode(String mode) async {
+    if (mode == 'only') {
+      final l = AppLocalizations.of(context);
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          icon: Icon(
+            Icons.warning_amber_rounded,
+            color: Theme.of(context).colorScheme.error,
+          ),
+          title: Text(l.warpOnlyWarnTitle),
+          content: Text(l.warpOnlyWarn),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l.warpOnlyConfirm),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
+    await _save({
+      ['network', 'warp_enabled']: mode != 'off',
+      ['network', 'warp_always']: mode == 'always',
+      ['network', 'warp_only']: mode == 'only',
+    });
+  }
 
   /// How the TLS connections to Mozilla and the relay start, for a network
   /// that filters by server name (network.hello_split).
@@ -1332,7 +1422,6 @@ class _SettingsPageState extends State<SettingsPage> {
     final theme = Theme.of(context);
     final error = theme.colorScheme.error;
     final appListen = _str(['dashboard', 'listen']);
-    final dashboard = CoreLocator.listenUri(appListen).replace(path: '/app/');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1345,17 +1434,6 @@ class _SettingsPageState extends State<SettingsPage> {
                 label: l.appPort,
                 listen: appListen,
                 onChange: () => _changePort(appListen, _core.setAppPort),
-              ),
-              _Row(
-                icon: Icons.dashboard_outlined,
-                label: l.webDashboard,
-                // An address reads left to right in a right-to-left language.
-                value: ltr('$dashboard'),
-                child: const Icon(Icons.open_in_new_rounded, size: 20),
-                onTap: () => runShowingErrors(
-                  context,
-                  () async => openUrl('${await _core.dashboardLink()}'),
-                ),
               ),
             ],
           ),
@@ -1550,6 +1628,7 @@ class _Choice<T> extends StatelessWidget {
     required this.value,
     required this.options,
     required this.onChanged,
+    this.hints,
   });
 
   final IconData icon;
@@ -1559,6 +1638,7 @@ class _Choice<T> extends StatelessWidget {
   /// Each value with its label and the label's style (a language in its
   /// own font).
   final List<(T, String, TextStyle?)> options;
+  final List<String>? hints;
   final ValueChanged<T>? onChanged;
 
   Future<void> _open(BuildContext context) async {
@@ -1567,6 +1647,7 @@ class _Choice<T> extends StatelessWidget {
       title: title,
       value: value,
       options: options,
+      hints: hints,
     );
     if (picked != null && picked != value) onChanged?.call(picked);
   }

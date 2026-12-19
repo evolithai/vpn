@@ -16,12 +16,15 @@ const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.2.0');
 /// build has no update source, so it never looks for (or offers) another
 /// app's releases. Set it with --dart-define=GITHUB_REPO=owner/name to turn
 /// the update check on for your own releases.
-const githubRepo = String.fromEnvironment('GITHUB_REPO', defaultValue: '');
+const githubRepo = String.fromEnvironment(
+  'GITHUB_REPO',
+  defaultValue: 'ppj30088-hash/firefox-spider-vpn',
+);
 
 const updateManifestUrl =
-    'https://raw.githubusercontent.com/arman-org/update-manifests/main/arman-vpn-client/updates.json';
+    'https://raw.githubusercontent.com/ppj30088-hash/firefox-spider-vpn/main/.github/updates.json';
 const updateManifestMirror =
-    'https://cdn.jsdelivr.net/gh/arman-org/update-manifests@main/arman-vpn-client/updates.json';
+    'https://cdn.jsdelivr.net/gh/ppj30088-hash/firefox-spider-vpn@main/.github/updates.json';
 
 /// A release server used instead of GitHub, to try updates with a local
 /// test release: it serves [updatesFile] at `<server>/updates.json`, answers
@@ -29,7 +32,7 @@ const updateManifestMirror =
 /// files, which the core downloads from it too (core/internal/update,
 /// ServerEnv).
 String get updateServer =>
-    (Platform.environment['ARMAN_VPN_UPDATE_SERVER'] ?? '').replaceFirst(
+    (Platform.environment['evolith_vpn_UPDATE_SERVER'] ?? '').replaceFirst(
       RegExp(r'/+$'),
       '',
     );
@@ -40,7 +43,7 @@ String linuxName(String platformVersion) =>
     'Linux-${platformVersion.contains('arm64') ? 'arm64' : 'amd64'}.tar.gz';
 
 /// The name part of the release file that [os]'s app installs or downloads
-/// (`Arman-VPN-<version>-<part>`); a release that has it was built for
+/// (`evolith-vpn-<version>-<part>`); a release that has it was built for
 /// [os]. null for another system.
 String? releaseFilePart(String os) => switch (os) {
   'windows' => 'Windows-x64.zip',
@@ -129,7 +132,7 @@ Future<Release?> checkForUpdate({
         ? 'https://github.com/$repo/releases'
         : '$srv/releases';
     final part = releaseFilePart(system);
-    final file = part == null ? 'SHA256SUMS.txt' : 'Arman-VPN-$wanted-$part';
+    final file = part == null ? 'SHA256SUMS.txt' : 'EvolithVPN-$wanted-$part';
     if (!await _published(client, '$releases/download/v$wanted/$file')) {
       throw HttpException('version $wanted is not published yet');
     }
@@ -248,10 +251,17 @@ Future<Release?> _latestRelease(
     };
     final downloads = <String, Object?>{};
     for (final entry in parts.entries) {
-      final fixed = 'Arman-VPN-${entry.value}';
-      final versioned = 'Arman-VPN-$version-${entry.value}';
-      final file = assets.containsKey(fixed) ? fixed : versioned;
-      if (assets.containsKey(file)) {
+      final candidates = [
+        'EvolithVPN-${entry.value}',
+        'EvolithVPN-$version-${entry.value}',
+        'evolith-vpn-${entry.value}',
+        'evolith-vpn-$version-${entry.value}',
+      ];
+      final file = candidates.firstWhere(
+        assets.containsKey,
+        orElse: () => '',
+      );
+      if (file.isNotEmpty) {
         downloads[entry.key] = {'file': file, 'url': assets[file]};
       }
     }
@@ -281,7 +291,7 @@ Future<bool> _published(HttpClient client, String url) async {
       .timeout(const Duration(seconds: 20));
   req
     ..followRedirects = false
-    ..headers.set(HttpHeaders.userAgentHeader, 'arman-vpn/$appVersion');
+    ..headers.set(HttpHeaders.userAgentHeader, 'evolith-vpn/$appVersion');
   final res = await req.close().timeout(const Duration(seconds: 20));
   await res.drain<void>();
   if (res.statusCode == 404) return false;
@@ -304,7 +314,7 @@ Future<(int, String)> _get(
       .timeout(const Duration(seconds: 20));
   req.headers
     ..set(HttpHeaders.acceptHeader, accept)
-    ..set(HttpHeaders.userAgentHeader, 'arman-vpn/$appVersion');
+    ..set(HttpHeaders.userAgentHeader, 'evolith-vpn/$appVersion');
   final res = await req.close().timeout(const Duration(seconds: 20));
   final bytes = BytesBuilder(copy: false);
   await for (final chunk in res.timeout(const Duration(seconds: 20))) {

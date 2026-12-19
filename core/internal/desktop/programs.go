@@ -13,6 +13,8 @@ import (
 var ownPrograms = map[string]bool{
 	"arman-vpn.exe": true, "arman-vpn-core.exe": true, "arman-vpn-tun.exe": true,
 	"arman-vpn": true, "arman-vpn-core": true, "arman-vpn-tun": true,
+	"evolith-vpn.exe": true, "evolith-vpn-core.exe": true, "evolith-vpn-tun.exe": true,
+	"evolith-vpn": true, "evolith-vpn-core": true, "evolith-vpn-tun": true,
 }
 
 // runningPrograms are the programs running on this computer, for the TUN
