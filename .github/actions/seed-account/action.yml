@@ -1,0 +1,26 @@
+name: Add bundled account
+description: Writes the bundled seed account assets from repository secrets before the app build.
+inputs:
+  credentials:
+    description: Contents of app/assets/seed_account/credentials.json
+    required: true
+  secret_key:
+    description: Contents of app/assets/seed_account/secret.key
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Write seed account assets
+      shell: bash
+      env:
+        SEED_CREDENTIALS: ${{ inputs.credentials }}
+        SEED_SECRET_KEY: ${{ inputs.secret_key }}
+      run: |
+        if [ -z "$SEED_CREDENTIALS" ] || [ -z "$SEED_SECRET_KEY" ]; then
+          echo "::error::SEED_ACCOUNT_CREDENTIALS_JSON or SEED_ACCOUNT_SECRET_KEY is not set"
+          exit 1
+        fi
+        mkdir -p app/assets/seed_account
+        printf '%s' "$SEED_CREDENTIALS" > app/assets/seed_account/credentials.json
+        printf '%s' "$SEED_SECRET_KEY" > app/assets/seed_account/secret.key
+        ls -l app/assets/seed_account

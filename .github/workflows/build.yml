@@ -162,6 +162,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/seed-account
+        with:
+          credentials: ${{ secrets.SEED_ACCOUNT_CREDENTIALS_JSON }}
+          secret_key: ${{ secrets.SEED_ACCOUNT_SECRET_KEY }}
       - uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
@@ -201,6 +205,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/seed-account
+        with:
+          credentials: ${{ secrets.SEED_ACCOUNT_CREDENTIALS_JSON }}
+          secret_key: ${{ secrets.SEED_ACCOUNT_SECRET_KEY }}
       - uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
@@ -300,6 +308,10 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/seed-account
+        with:
+          credentials: ${{ secrets.SEED_ACCOUNT_CREDENTIALS_JSON }}
+          secret_key: ${{ secrets.SEED_ACCOUNT_SECRET_KEY }}
       - uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
@@ -367,6 +379,10 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/seed-account
+        with:
+          credentials: ${{ secrets.SEED_ACCOUNT_CREDENTIALS_JSON }}
+          secret_key: ${{ secrets.SEED_ACCOUNT_SECRET_KEY }}
       - uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod

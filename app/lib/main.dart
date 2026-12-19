@@ -99,8 +99,10 @@ Future<void> runAndroid() async {
   }
   if (settings.firstRun) {
     settings.update(firstRun: false);
-    await ensureSeedAccount(dataDir);
   }
+  // Always check: repairs a data folder where an older build could not place
+  // the bundled account (its credential assets were missing from the build).
+  await ensureSeedAccount(dataDir);
   await AndroidCore.loadMode();
   await AndroidCore.prepareFirstRunRouting(
     settings,
