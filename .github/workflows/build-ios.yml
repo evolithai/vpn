@@ -1,0 +1,72 @@
+name: Build iOS Unsigned IPA
+
+# Builds an unsigned iOS .ipa on a macOS runner (no Mac needed on your side)
+# and uploads it as a workflow artifact named EvolithVPN-iOS-unsigned-ipa.
+# The .ipa is not signed: install it with your own Apple account and a
+# signing tool (Sideloadly, AltStore, ...). See the README.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'app/**'
+      - 'core/**'
+      - 'scripts/build-ios-unsigned.sh'
+      - '.github/workflows/build-ios.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GOMOBILE_VERSION: v0.0.0-20260908204917-8b95e45f8d3e
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+
+      - name: Install gomobile
+        run: |
+          go install "golang.org/x/mobile/cmd/gomobile@$GOMOBILE_VERSION"
+          go install "golang.org/x/mobile/cmd/gobind@$GOMOBILE_VERSION"
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          gomobile init
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Build unsigned iOS IPA
+        run: |
+          chmod +x scripts/build-ios-unsigned.sh
+          ./scripts/build-ios-unsigned.sh
+
+      - name: Check the IPA
+        run: |
+          ls -lh dist/EvolithVPN-*-iOS-unsigned.ipa
+          unzip -l dist/EvolithVPN-*-iOS-unsigned.ipa | head -20
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EvolithVPN-iOS-unsigned-ipa
+          path: dist/EvolithVPN-*-iOS-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
