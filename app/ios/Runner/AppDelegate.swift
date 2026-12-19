@@ -55,7 +55,7 @@ import Core
 
     case "isRunning":
       #if canImport(Core)
-      result(MobileIsRunning())
+      result(MobileIsOn())
       #else
       result(coreStarted)
       #endif
@@ -131,16 +131,15 @@ import Core
     let dir = dataDirectoryPath()
     #if canImport(Core)
     DispatchQueue.global(qos: .userInitiated).async {
-      do {
-        try MobileStart(dir, false)
-        DispatchQueue.main.async {
+      var err: NSError?
+      let ok = MobileStart(dir, false, &err)
+      DispatchQueue.main.async {
+        if ok {
           self.coreStarted = true
           self.lastStartError = ""
           result(nil)
-        }
-      } catch {
-        DispatchQueue.main.async {
-          self.lastStartError = error.localizedDescription
+        } else {
+          self.lastStartError = err?.localizedDescription ?? "core start failed"
           result(FlutterError(code: "core_start_failed", message: self.lastStartError, details: nil))
         }
       }
